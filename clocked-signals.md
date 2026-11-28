@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v55
+subtitle: Spécification, brouillon v56
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1086,16 +1086,29 @@ C'est ce que le calcul permet. La réalisation relève de la génération de cod
 
 # État de l'implémentation
 
-Un prototype est en cours dans le dépôt `orlarey/faust-ondemand`, sur la branche `ondemand-prototype`, au-dessus de `master-dev-certification-7`. Trois choses existent.
+Un prototype est en cours dans le dépôt `orlarey/faust-ondemand`, sur la branche `ondemand-prototype`, au-dessus de `master-dev-certification-7`. Voici ce qui existe.
 
 L'interpréteur de référence
-:   Dans le dépôt de ce document, sous `interpreter/`. Il applique à la lettre les équations de `clocks.md` et de ce document, et en rejoue les tableaux, les lois et les exemples. C'est le juge des sorties du code généré, indépendant du compilateur.
+:   Dans le dépôt de ce document, sous `interpreter/`. Il applique à la lettre les équations de `clocks.md` et de ce document, et en rejoue les tableaux, les lois et les exemples. C'est le juge des arbres que le compilateur propage, et ce sera celui des sorties du code généré.
 
 Les tests de réponse impulsionnelle
-:   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double.
+:   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double. Tant que le code d'une région n'est pas généré, seule la cible `clocks` s'applique : elle compile les enrobages en vérifiant les règles d'horloge après chaque passe de la forme normale.
 
 Le front-end des trois régions et de `framed`
-:   Mots réservés, boîtes, typage, impression, schéma. La propagation les refuse encore.
+:   Mots réservés, boîtes, typage, impression, schéma.
+
+L'horloge dans les signaux
+:   `Mem`, `Delay`, `Prefix`, `Fir`, `Iir`, `Irm`, `Waveform` et `WRTbl` portent leur horloge, qui est leur première branche ; la signature algébrique reçoit `Clock<T>`. Pour un programme sans région, le code émis est resté identique à celui de la base, sur 106 programmes et 13 jeux d'options.
+
+La propagation d'`ondemand`
+:   L'horloge courante, la sortie `Up` et la règle de la région. Les arbres propagés sont ceux de l'interpréteur. La propagation refuse encore `upsampling`, `downsampling` et `framed`.
+
+Les règles d'horloge
+:   Le compilateur les vérifie après la propagation et après la forme normale, et sur demande après chaque passe. L'horloge d'un groupe récursif est trouvée par itération : chaque groupe part de l'horloge racine, et prend à chaque tour la plus profonde des horloges de ses définitions, jusqu'à stabilité ; le dernier tour est la dérivation.
+
+Les générateurs de code refusent encore un programme qui a une région. Restent à faire : les attributs de valeur de `Up` et l'obligation (clk) sur la forme normale, le code scalaire d'un `ondemand`, puis `framed`, `upsampling` et `downsampling`. Deux écarts avec ce document : un générateur de table reste sur l'horloge des échantillons, l'horloge propre à une table n'étant pas introduite ; une fonction étrangère sans argument ne porte pas encore son horloge, et est refusée dans une région.
+
+**Ce que les règles d'horloge ont trouvé.** Appliquées au corpus enrobé, elles ont révélé trois défauts du prototype, tous de la même espèce. L'identité d'une horloge est une identité d'arbre, et la cadence qu'elle porte est un signal, que chaque transformation réécrit comme les autres. Une transformation qui réécrit une occurrence d'une horloge et en laisse une autre intacte sépare donc une opération de sa région : l'opération porte l'ancienne horloge, sa sortie la nouvelle. Les trois cas étaient un repli de constantes fait sur un seul nœud pendant la propagation, et deux réécritures de la forme normale qui donnaient au nœud construit l'horloge du nœud d'origine au lieu de son image. Une cadence récursive les montre aussitôt, parce qu'une récursion est renommée à chaque réécriture. D'où une règle pour toute transformation : l'horloge d'un nœud construit est l'image, par cette transformation, de l'horloge du nœud dont il vient.
 
 Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame-cncm/faust` au-dessus de `master-dev-certification-4`, n'ont pas d'autre suite. L'étape 1 (`dc1d83c1d`) était ce front-end, rejoué tel quel dans le prototype. L'étape 0 (`c3a3f794a`), une `ClockAlgebra` restreinte à trois niveaux et calculée à côté de la variabilité, n'est pas reprise : les règles d'horloge de ce document la remplacent.
 
@@ -1134,6 +1147,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - Deux horloges sont égales quand elles ont le même parent et la même cadence, comparée par identité d'arbre après mise en forme normale.
 - Un générateur de table ne capture que des signaux de l'horloge racine. C'est la seule erreur d'horloge possible pour l'utilisateur ; les règles d'horloge la détectent à la propagation.
 - Une fois la propagation réussie, les règles d'horloge vérifient un invariant que chaque transformation doit préserver ; sa vérification est une obligation de certification, et une violation est un défaut du compilateur.
+- Une transformation réécrit toutes les occurrences d'une horloge de la même façon : l'horloge d'un nœud qu'elle construit est l'image de l'horloge du nœud dont il vient.
 - Les projections d'un groupe partagent une horloge, la plus profonde de celles de ses définitions. Un groupe récursif ne porte pas d'horloge : c'est le `Mem` qui ferme sa boucle qui la porte, dès que cette boucle est effectivement lue.
 - Spécifier d'abord ; l'implémentation dans `master-dev` attend sa bascule. Entre-temps, un prototype dans un dépôt à part éprouve la spécification.
 
