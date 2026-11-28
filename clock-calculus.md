@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v60)
+subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v61)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -40,7 +40,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v51) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v60) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v61) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.

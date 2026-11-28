@@ -374,6 +374,137 @@ def _group_clock(W, hyps):
 
 
 # ---------------------------------------------------------------------------------
+# The zones (clocked-signals.md, « Les zones de calcul »)
+# ---------------------------------------------------------------------------------
+
+_RANKS = {}
+
+
+def rank(s, c):
+    """rg(s), the rank of the signal s in the clock c: the largest number of exits of c
+    crossed by a path of immediate dependencies that leads to s. s is any signal of the
+    program, of the clock c or not."""
+    return _rank(s, c, set())
+
+
+def clock_rank(d, c):
+    """(rg-horloge): the rank in c of the clock d is the rank of its cadences."""
+    return _clock_rank(d, c, set())
+
+
+def _clock_rank(d, c, open_):
+    if d is ROOT:
+        return 0
+    return max(_clock_rank(parent(d), c, open_), _rank(cadence(d), c, open_))
+
+
+def _rank(s, c, open_):
+    key = (s, c)
+    if key in _RANKS:
+        return _RANKS[key]
+    if key in open_:
+        raise ClockError("%s depends on itself in the same instant" % show(s))
+    open_.add(key)
+    tag, a = s.tag, s.args
+
+    def rg(x):
+        return _rank(x, c, open_) if isinstance(x, Node) else 0
+
+    if tag in ("const", "slider", "count", "tblrate", "sr", "input", "gen"):  # (rg-feuille)
+        k = 0  # (the content of a table is computed before the samples)
+    elif tag in ("op", "rdtbl", "rotbl"):  # (rg-op)
+        k = max([rg(x) for x in a] + [0])
+    elif tag in ("up", "braid"):
+        ys = a[1] if tag == "braid" else (a[1],)
+        k = max(rg(y) for y in ys)
+        if a[0] is c:  # (rg-sortie), the only rule that adds a detour
+            k += 1
+        else:  # (rg-autre-sortie)
+            k = max(k, _clock_rank(a[0], c, open_))
+    elif tag == "delay":  # (rg-mem): the amount, and the signal when the delay may be null
+        k = max(_clock_rank(a[0], c, open_), rg(a[2]))
+        if not (is_const(a[2]) and a[2].args[0] >= 1):
+            k = max(k, rg(a[1]))
+    elif tag == "prefix":  # (rg-mem): the initial value is read at the first instant
+        k = max(_clock_rank(a[0], c, open_), rg(a[1]))
+    elif tag == "wrtbl":  # (rg-mem): the index and the value written
+        k = max(_clock_rank(a[0], c, open_), rg(a[3]), rg(a[4]))
+    elif tag == "unbraid":  # (rg-mem): Delay(p, x, k−1−j) seen from c
+        k = _clock_rank(a[0], c, open_)
+        if a[3] - 1 - a[2] == 0:
+            k = max(k, rg(a[1]))
+    elif tag == "proj":  # (rg-proj): well founded, a definition reads its group through a delay
+        k = rg(_GROUPS[a[1]][a[0]])
+    else:
+        raise ClockError("not a signal: " + tag)
+    open_.discard(key)
+    _RANKS[key] = k
+    return k
+
+
+def zone(s):
+    """The zone of the signal s: its clock and its ranks, in that clock and in each of its
+    ancestors below the clock of the samples, the deepest first. The zone of a signal of S,
+    or of the root clock, is ()."""
+    z, c = [], clock(s)
+    while c is not ROOT and c is not S:
+        z.append((c, rank(s, c)))
+        c = parent(c)
+    return tuple(z)
+
+
+def is_selection(c):
+    """A clock whose cadence is at most 1. Read on the form of the cadence: the cadence of a
+    subdivision is a constant larger than 1, the one of an upsampling."""
+    r = cadence(c)
+    return not (is_const(r) and r.args[0] > 1)
+
+
+def unexit(signals):
+    """The signals where an exit of a selection, read from its own clock or from a descendant
+    clock, is replaced by its signal: Up(c, y) is worth y there. Every clock is rewritten as
+    the signals are, its cadence being one of them."""
+    done, groups = {}, {}
+
+    def read(x, k):
+        """x, read from the clock k"""
+        while isinstance(x, Node) and x.tag == "up" and is_selection(x.args[0]) and leq(k, x.args[0]):
+            x = x.args[1]
+        return rw(x)
+
+    def rw_clock(d):
+        return d if d is ROOT else derive(rw_clock(parent(d)), rw(cadence(d)))
+
+    def rw(x):
+        if not isinstance(x, Node):
+            return x
+        if x in done:
+            return done[x]
+        tag, a = x.tag, x.args
+        if tag in ("const", "slider", "count", "tblrate", "sr", "input", "gen", "group"):
+            r = x
+        elif tag == "proj":
+            W = a[1]
+            if W not in groups:
+                groups[W] = group()
+                define(groups[W], [rw(e) for e in _GROUPS[W]])
+            r = proj(a[0], groups[W])
+        elif tag in ("op", "rdtbl", "rotbl"):
+            k = clock(x)
+            r = node(tag, *[read(y, k) for y in a])
+        elif tag == "braid":
+            r = node(tag, rw_clock(a[0]), tuple(read(y, a[0]) for y in a[1]))
+        elif tag in ("up", "delay", "prefix", "wrtbl", "unbraid"):  # read from the clock they carry
+            r = node(tag, rw_clock(a[0]), *[read(y, a[0]) for y in a[1:]])
+        else:
+            raise ClockError("not a signal: " + tag)
+        done[x] = r
+        return r
+
+    return [rw(x) for x in signals]
+
+
+# ---------------------------------------------------------------------------------
 # The semantics (clocks.md « La remontée », clocked-signals.md « La sémantique »)
 # ---------------------------------------------------------------------------------
 

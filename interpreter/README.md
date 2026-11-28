@@ -31,9 +31,11 @@ Program(ondemand(ramp)).run(6, inputs=[[1, 0, 0, 1, 1, 0]])    # [[1, 1, 1, 2, 3
 
 - **`clocks.md`** : la cadence neutre, l'horloge racine, les deux tableaux de la remontée, les étapes du programme, l'arbre des ancêtres, la cadence nulle.
 - **`clocked-signals.md`** : les vues et la sortie, le slider retardé, `1@2` dans les trois régions, les tables, l'entrelacement et son équivalence avec `Delay` et `Up`, les règles d'horloge, les lois, les exemples.
+- **Les zones de calcul** : le rang d'un signal dans une horloge (`rank`), sa zone (`zone`), le détour par un filtre du parent et le code à deux blocs qu'il impose, les situations qui n'en sont pas, la sortie relue depuis sa propre horloge (`unexit`) : le signal lui-même pour une sélection, la valeur du dernier sous-instant pour une subdivision.
 - **Les enrobages de `tests/impulse-tests/Make.od`** du prototype (`twin`, `one`, `half`, `down`, `up`, `updown`), sur un petit programme : la réponse attendue par chaque mode y est déduite des équations.
 
 ## Ce qui appartient à l'interpréteur, et non aux documents
 
 - **Les groupes récursifs sont nommés** : un symbole par groupe. La propagation est mémorisée, si bien que le même circuit propagé deux fois, avec les mêmes entrées et sous la même horloge, donne les mêmes signaux. Cela tient lieu de l'identité d'arbre du compilateur.
+- **La demande d'un `ondemand` est lue telle quelle** : l'interpréteur n'a pas de types, et ne fait pas la conversion en entier que la règle de la région ajoute à une demande flottante. Ses demandes sont des entiers.
 - **Un index hors de sa table est refusé**, et non saturé : un juge signale l'obligation qui échoue.

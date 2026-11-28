@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v60
+subtitle: Spécification, brouillon v61
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -328,7 +328,7 @@ Ici x est un signal de k, qui donne le nombre d'exécutions voulu. Un circuit tr
 
 ## La règle de la région
 
-Le premier signal d'entrée donne la cadence, et le corps est propagé avec l'horloge courante prolongée par cette cadence. Pour `ondemand` et `upsampling`, ce signal est la cadence r elle-même ; pour `downsampling`, r vaut 1 quand le compteur modulo N que ce signal détermine vaut 0, et 0 sinon.
+Le premier signal d'entrée donne la cadence, et le corps est propagé avec l'horloge courante prolongée par cette cadence. Pour `upsampling`, ce signal est la cadence r elle-même. Pour `ondemand`, r est ce signal h converti en entier, int(h) : la conversion ne change rien à une demande déjà entière, et permet d'écrire directement une demande flottante, comme un bouton. Pour `downsampling`, r vaut 1 quand le compteur modulo N que ce signal détermine vaut 0, et 0 sinon.
 
 ```math
 ⟦\mathsf{region}(C)⟧_k(r, x_1, x_2, …) = (\mathsf{Up}(k · r, y_1), \mathsf{Up}(k · r, y_2), …)
@@ -792,7 +792,7 @@ Deux jugements : ⊢ s : c se lit « s est un signal d'horloge c », et ⊢ c ok
 - (mem) et (up) sont écrites avec l'horloge c elle-même, et non avec p · r : le parent d'une sortie est parent(c), ce qui n'a qu'un sens puisque c n'est pas l'horloge racine et que sa cadence n'est donc pas la cadence 1.
 - (proj) et (hyp) : e₁, e₂, … sont les définitions du groupe W. Elles se réfèrent au groupe ; on les vérifie donc sous l'hypothèse W : c, que (hyp) permet d'utiliser, puis on contrôle que c est bien la plus profonde de leurs horloges. Ce n'est pas une itération : dès que la boucle de retour est effectivement lue, c est l'horloge que porte le `Mem` qui la ferme. Γ rassemble les hypothèses sur les groupes qui englobent W ; les autres règles le transmettent sans le lire, et il n'y est pas écrit.
 - (proj) : les projections d'un groupe partagent une horloge, comme elles partagent une variabilité (« le groupe est couplé »). **[D]**
-- (clk) : r entier, positif ou nul, est une obligation de certification, prise sur la forme normale. Pour une région du langage, elle demande en plus que la cadence soit une sélection ou une subdivision, ce qui se lit dans son intervalle : h dans [0, 1] pour `ondemand`, N constant et ≥ 1 pour `upsampling` et `downsampling`.
+- (clk) : r entier, positif ou nul, est une obligation de certification, prise sur la forme normale. Pour une région du langage, elle demande en plus que la cadence soit une sélection ou une subdivision, ce qui se lit dans un intervalle : N constant et ≥ 1 pour `upsampling` et `downsampling` ; pour `ondemand`, la demande h dans [0, 1], avant sa conversion en entier. **[D]** Une demande flottante est donc permise : le compilateur vérifie son intervalle et ajoute la conversion. Une demande de 0.5 vaut 0, et la région ne s'exécute pas.
 - **[D] Si cette preuve échoue, la certification échoue.** Il n'y a pas de repli pour une cadence, à la différence d'un index de table ou du sélecteur de `switch` (voir l'exemple « Aiguillage »), qui sont saturés : une cadence corrigée en silence changerait le nombre d'exécutions d'une région.
 - Toutes les règles demandent des arguments visibles depuis l'horloge où ils sont lus. À la propagation, elles ne peuvent échouer que d'une façon : un générateur de table qui capture un signal hors de l'horloge racine. C'est une erreur de l'utilisateur.
 - Dans un programme dont la propagation a réussi, leurs conditions de visibilité ne peuvent plus échouer : sous l'horloge courante k, tout signal lu au niveau de k a pour horloge un ancêtre de k, et ces ancêtres forment une chaîne. C'est un invariant que chaque transformation doit préserver. Sa vérification est une obligation de certification ; une violation est alors un défaut du compilateur. **[D]**
@@ -1248,7 +1248,7 @@ La cadence simplifiée en 1
 :   Quand la forme normale simplifie la cadence d'une région en la constante 1, l'horloge de la région devient son parent, et la sortie disparaît avec elle : `ondemand(_')(_ <: ==)` est `_'`. La décision est prise sur les cadences, avant que l'horloge soit écrite : une fois écrite p, la sortie serait lue comme celle de p vers son propre parent.
 
 L'obligation (clk)
-:   Elle est lue sur le type de la cadence dans la forme normale : un entier, dont l'intervalle vaut pour tous les instants et tient dans [0, 1]. Quand la preuve échoue, la compilation échoue. Sont prouvées une comparaison, un entier borné par `max(0) : min(1)`, la constante 0. Sont refusés un signal réel (un bouton, une entrée audio), un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)` ou `button("go") != 0`.
+:   Elle est lue sur le type de la demande dans la forme normale : son intervalle doit valoir pour tous les instants et tenir dans [0, 1]. La règle de la région d'`ondemand` écrit la cadence int(h), que la forme normale réduit à h quand h est entier. Quand la preuve échoue, la compilation échoue. Sont prouvés un bouton, une comparaison, un signal borné par `max(0) : min(1)`, la constante 0. Sont refusés une entrée audio, un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)`.
 
 Les générateurs de code refusent encore un programme qui a une région. Restent à faire : le code scalaire d'un `ondemand`, puis `framed`, `upsampling` et `downsampling`. Deux écarts avec ce document : un générateur de table reste sur l'horloge des échantillons, l'horloge propre à une table n'étant pas introduite ; une fonction étrangère sans argument ne porte pas encore son horloge, et est refusée dans une région.
 
@@ -1293,6 +1293,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - Une fois la propagation réussie, les règles d'horloge vérifient un invariant que chaque transformation doit préserver ; sa vérification est une obligation de certification, et une violation est un défaut du compilateur.
 - Une transformation réécrit toutes les occurrences d'une horloge de la même façon : l'horloge d'un nœud qu'elle construit est l'image de l'horloge du nœud dont il vient.
 - Les projections d'un groupe partagent une horloge, la plus profonde de celles de ses définitions. Un groupe récursif ne porte pas d'horloge : c'est le `Mem` qui ferme sa boucle qui la porte, dès que cette boucle est effectivement lue.
+- La demande d'un `ondemand` est un signal de l'intervalle [0, 1], entier ou flottant. Le compilateur vérifie cet intervalle, et convertit lui-même une demande flottante en entier : un bouton s'écrit directement. Quand l'intervalle n'est pas prouvé pour tous les instants, la compilation échoue ; c'est le cas de la bascule `(1-_)~_`, qu'il faut écrire `(1-_)~_ : !=(0)`.
 - Les calculs sont rangés dans des zones par un ordonnancement en quatre étapes : placer, relier, ordonner, émettre. Une zone est un ensemble de calculs d'une même horloge exécutés d'un seul tenant ; vue de la zone qui la contient, elle compte pour un seul nœud.
 - Une horloge demande plusieurs zones quand un calcul doit, dans le même instant, sortir de la zone, passer par un calcul du parent et y revenir. Le rang d'un signal dans une horloge compte ces détours ; il se trouve par des règles, comme l'horloge, la sortie de cette horloge étant la seule à en ajouter un.
 - La zone d'un signal est donnée par son horloge et par ses rangs, dans cette horloge et dans ses ancêtres. C'est le plus petit nombre de zones.
@@ -1309,4 +1310,3 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 ## Ouvertes
 
 - **Un signal partagé par deux zones d'une subdivision.** Deux boucles successives d'une même horloge ne peuvent pas lire le même signal au même sous-instant : la première est achevée quand la seconde commence. Il faut le dupliquer, état compris, ou le garder dans un tampon de N valeurs. À trancher pour `upsampling`.
-- **La demande d'un `ondemand` doit-elle être écrite par l'utilisateur comme un entier de [0, 1] ?** L'obligation (clk), appliquée telle quelle, refuse `ondemand(C)(button("go"))` : un bouton est un signal réel. Elle refuse aussi une bascule `(1-_)~_`, dont l'intervalle n'est pas prouvé pour tous les instants. L'utilisateur doit écrire `button("go") != 0`. L'autre possibilité est que la règle de la région d'`ondemand` écrive elle-même la comparaison : ⟦`ondemand(C)`⟧ₖ(h, x…) prendrait l'horloge k · (h ≠ 0). Ce ne serait pas corriger une cadence en silence, mais définir la demande comme « h est non nul » ; toute demande serait alors prouvée par construction, et un bouton ou une bascule s'écriraient directement. La cadence d'un `upsampling` ou d'un `downsampling`, elle, resterait un entier constant écrit par l'utilisateur.

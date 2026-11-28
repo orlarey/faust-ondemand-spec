@@ -6,6 +6,7 @@ Each test names the section it replays. Run it with: python3 test_documents.py
 import random
 import unittest
 
+import clocked
 from clocked import *  # noqa: F403
 
 # -- a few circuits -----------------------------------------------------------------
@@ -664,6 +665,121 @@ class Examples(unittest.TestCase):
         # each circuit keeps its state, frozen when it is not chosen
         self.assertEqual(run.seen(o, S, 10), [1, 2, 10, 100, 20, 30, 3, 200, 300, 4])
 
+
+
+def cone(signals):
+    """Every signal the signals depend on, through the clocks and the definitions of the groups"""
+    seen, work = [], list(signals)
+    while work:
+        x = work.pop()
+        if isinstance(x, tuple):
+            work.extend(x)
+        elif isinstance(x, Node) and x not in seen:
+            seen.append(x)
+            work.extend(x.args)
+            if x.tag == "proj":
+                work.extend(clocked._GROUPS[x.args[1]])
+    return [x for x in seen if x.tag not in ("derive", "root", "group")]
+
+
+class Zones(unittest.TestCase):
+    """« Les zones de calcul » : the rank of a signal in a clock, and its zone."""
+
+    ACC = rec(ADD, WIRE)  # + ~ _ : the sum of its input
+
+    def between(self, middle):
+        """ondemand(RAMP)(h) : middle : ondemand(ACC)(h), and the clock c = S · h"""
+        both = route(1, (0, 0))  # h, for the two regions
+        first = seq(par(ondemand(RAMP), WIRE), par(middle, WIRE), route(2, (1, 0)))
+        return Program(seq(both, first, ondemand(self.ACC))), derive(S, inp(0))
+
+    def test_one_zone(self):
+        # ondemand(+(1)~_)(h) * x : R is in the zone of c, the product in the zone of S
+        P = Program(seq(par(ondemand(RAMP), WIRE), MUL))
+        c = derive(S, inp(0))
+        (out,) = P.outputs
+        u = out.args[1]
+        self.assertEqual((u.tag, u.args[0]), ("up", c))
+        self.assertEqual(zone(u.args[1]), ((c, 0),))
+        self.assertEqual(zone(out), ())
+        self.assertEqual(rank(out, c), 1)  # the product is reached through an exit of c
+
+    def test_detour(self):
+        # ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h) : a is of rank 0, the filter and b of rank 1
+        P, c = self.between(ONE_POLE)
+        (out,) = P.outputs
+        b = out.args[1]
+        exits = [x for x in cone([b]) if x.tag == "up"]
+        (u,) = exits
+        a = u.args[1]
+        f = next(x for x in cone([b]) if x.tag == "proj" and clock(x) is S)
+        self.assertEqual([rank(a, c), rank(u, c), rank(f, c), rank(b, c)], [0, 1, 1, 1])
+        self.assertEqual([zone(a), zone(f), zone(b)], [((c, 0),), (), ((c, 1),)])
+        # the code of the section : two blocks, the filter between them
+        h = some(40, seed=5)
+        va = vf = vb = u_ = v_ = 0
+        expected = []
+        for demand in h:
+            if demand:
+                va += 1
+                u_ = va
+            vf = u_ + 0.5 * vf
+            if demand:
+                vb += vf
+                v_ = vb
+            expected.append(v_)
+        self.assertEqual(P.run(40, [h]), [expected])
+
+    def test_no_detour(self):
+        c = derive(S, inp(0))
+        # two regions that do not depend on each other
+        P = Program(seq(route(1, (0, 0)), par(ondemand(RAMP), ondemand(RAMP)), ADD))
+        self.assertEqual(sorted({rank(x, c) for x in cone(P.outputs) if x.tag != "up" and clock(x) is c}), [0])
+        # a delay : b reads the exit at the previous instant
+        P, c = self.between(apply(DELAY, WIRE, num(1)))
+        self.assertEqual(rank(P.outputs[0].args[1], c), 0)
+
+    def test_exit_read_back_from_a_selection(self):
+        # ondemand(A)(h) : ondemand(B)(h) : read from c, Up(c, a) is a
+        P, c = self.between(WIRE)
+        (out,) = P.outputs
+        self.assertEqual(rank(out.args[1], c), 1)
+        (simple,) = unexit(P.outputs)
+        b = simple.args[1]
+        self.assertEqual(rank(b, c), 0)
+        self.assertEqual([x for x in cone([b]) if x.tag == "up"], [])
+        h = some(40, seed=6)
+        run = Run(blocks=[40], inputs=[h])
+        self.assertEqual(run.seen(simple, S, 40), P.run(40, [h])[0])
+
+    def test_exit_read_back_from_a_subdivision(self):
+        # upsampling(A)(2) : upsampling(B)(2) : read from c, Up(c, a) is a at the last sub-instant
+        c = derive(S, const(2))
+        P = Program(seq(apply(upsampling(RAMP), num(2)), apply(upsampling(self.ACC), num(2))))
+        self.assertFalse(is_selection(c))
+        (out,) = P.outputs
+        (same,) = unexit(P.outputs)  # nothing is rewritten : the exit read by B stays
+        self.assertEqual(len([x for x in cone([same.args[1]]) if x.tag == "up"]), 1)
+        self.assertEqual(rank(out.args[1], c), 1)
+        # two successive loops : A gives 2, 4, 6, 8 ; B adds each one twice
+        self.assertEqual(P.run(4), [[4, 12, 24, 40]])
+        # one loop, where B would read A at the same sub-instant, is another program
+        W = group()
+        a = next(x for x in cone([out.args[1]]) if x.tag == "up").args[1]
+        define(W, [op("+", a, delay(c, proj(0, W), const(1)))])
+        self.assertEqual(Run(blocks=[4]).seen(up(c, proj(0, W)), S, 4), [3, 10, 21, 36])
+
+    def test_nested(self):
+        # ondemand(ondemand(A)(h2) : B)(h) : the exit of the inner region is no detour for c
+        inner = seq(par(ondemand(RAMP)), self.ACC)
+        P = Program(ondemand(inner))
+        c = derive(S, inp(0))
+        c2 = derive(c, inp(1))
+        (out,) = P.outputs
+        b = out.args[1]
+        a = next(x for x in cone([b]) if x.tag == "up").args[1]
+        self.assertEqual(zone(b), ((c, 0),))
+        self.assertEqual(zone(a), ((c2, 0), (c, 0)))
 
 
 class ImpulseTestWrappers(unittest.TestCase):
