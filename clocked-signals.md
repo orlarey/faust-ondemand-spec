@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v58
+subtitle: Spécification, brouillon v59
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -51,7 +51,7 @@ language: fr
   - **Les deux formes** — forme normale et forme de calcul.
   - **Les groupes récursifs** — ils ne portent pas d'horloge, et leur horloge n'est pas un point fixe.
 - **Où le code est exécuté** — horloge d'un signal et horloge d'exécution.
-  - **Les zones de calcul** — l'unité d'exécution, ses projections, le graphe hiérarchique.
+  - **Les zones de calcul** — ranger les calculs dans des zones : l'ordonnancement, le détour, les règles du rang.
   - **Une boucle par horloge** — ce que le calcul permet au mode vectoriel.
 - **État de l'implémentation** — le prototype, son juge et ses tests.
 - **Décisions et questions** — ce qui est pris, en attente, ouvert.
@@ -1079,61 +1079,140 @@ Une région d'horloge est un nœud du graphe de son parent : la section suivante
 
 *Cette section est une proposition, à valider.*
 
-L'horloge est un repère de temps. La **zone** est une unité d'exécution : un ensemble de calculs d'une même horloge c que le code exécute d'un seul tenant, à chaque instant de c. C'est le corps d'un `if` pour une sélection, celui d'un `for` pour une subdivision ; la zone de l'horloge des échantillons est le corps de la boucle d'échantillons. L'horloge appartient à la sémantique, la zone au compilateur.
+Les règles d'horloge disent sur quelle horloge un signal est calculé. Il reste à ranger les calculs dans des **zones**. Une zone est un ensemble de calculs d'une même horloge c que le code exécute d'un seul tenant, à chaque instant de c : le corps d'un `if` pour une sélection, celui d'un `for` pour une subdivision. Le compilateur range déjà les calculs dans trois zones, l'initialisation, le bloc et la boucle d'échantillons ; les horloges dérivées en ajoutent, emboîtées dans cette boucle.
 
-Une zone a une interface, faite de trois choses :
+L'ordonnancement a quatre étapes.
 
-- sa cadence, lue dans la zone qui la contient ;
-- ses entrées, les signaux des horloges ancêtres que ses calculs lisent : ce sont les vues ;
-- ses sorties, les signaux y₁, …, yₙ de c dont une sortie `Up(c, yᵢ)` est lue en dehors.
+1. **Placer.** Chaque signal va dans une zone de son horloge. Les zones s'emboîtent comme les horloges : une zone de c = p · h est dans une zone de p.
+2. **Relier.** Dans une zone, les dépendances sont les dépendances immédiates entre ses signaux, comme aujourd'hui ; une lecture retardée n'en est pas une. Vue de la zone qui la contient, une zone fille compte pour un seul nœud : elle dépend de sa cadence et des signaux du parent qu'elle lit, et une sortie `Up(c, y)` lue par le parent dépend d'elle.
+3. **Ordonner.** Chaque zone est triée seule, par un tri topologique de son graphe.
+4. **Émettre.** Le code d'une zone suit l'ordre trouvé. Au nœud d'une zone fille, on émet son bloc, `if (h) { … }`, avec son contenu.
 
-**La sortie est une projection.** Le graphe des dépendances est un graphe de signaux, et une zone est un ensemble de signaux. Elle y entre comme un groupe récursif y entre déjà : par un nœud qui représente l'ensemble, et par des projections qui en désignent les membres. `Up(c, yᵢ)` est cette projection, « la sortie i de la zone ». La forme normale n'a pas besoin du nœud de la zone : chaque `Up` y est un signal comme un autre, avec son type et son intervalle. C'est la forme de calcul qui le fait apparaître :
+Avec `process = ondemand(+(1)~_)(h) * x` et c = **S** · h :
+
+| signal | horloge |
+| :--- | :--- |
+| h, x | **S** |
+| R = 1 + `Delay(c, R, 1)` | c |
+| u = `Up(c, R)` | **S** |
+| u * x | **S** |
+
+La zone de **S** contient h, x, u, le produit, et un nœud pour la zone de c, qui contient R. L'ordre dans **S** est h, la zone de c, u, le produit.
+
+```cpp
+for (int i = 0; i < count; i++) {
+    h = …;
+    if (h) { R = 1 + R1; u = R; R1 = R; }     // la zone de c
+    output0[i] = u * x;
+}
+```
+
+**Le détour.** Une horloge a le plus souvent une seule zone. Elle en demande plusieurs quand, dans le même instant, un calcul doit sortir de la zone, passer par un calcul du parent, et y revenir. C'est un **détour**. Dans
+
+```faust
+process = ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h);
+```
+
+A et B sont sur la même horloge c = **S** · h, et le filtre est une opération à horloge de **S**, exécutée à chaque échantillon :
+
+| signal | horloge | lit |
+| :--- | :--- | :--- |
+| a, le résultat de A | c | … |
+| u = `Up(c, a)` | **S** | a |
+| f = u + 0.5 · `Delay(S, f, 1)` | **S** | u |
+| b, le résultat de B | c | f |
+
+Pour calculer b il faut f, un calcul de **S** ; pour f il faut u, donc a, un calcul de c. L'ordre imposé dans l'instant est a, puis f, puis b : on part de c, on passe par **S**, on revient dans c. Le filtre doit s'exécuter entre a et b, qui ne peuvent donc pas être dans le même bloc.
+
+```cpp
+for (int i = 0; i < count; i++) {
+    h = …;
+    if (h) { a = …; u = a; }           // zone de c, rang 0
+    f = u + 0.5 * f1;                   // le filtre, dans la zone de S
+    if (h) { b = … f …; v = b; }       // zone de c, rang 1
+    output0[i] = v;
+    f1 = f;
+}
+```
+
+Trois situations n'en sont pas.
+
+- **Deux régions indépendantes**, `ondemand(A)(h), ondemand(B)(h)` : b ne lit rien qui vienne de a.
+- **Une sortie lue sans calcul intermédiaire**, `ondemand(A)(h) : ondemand(B)(h)`. Pour une sélection, une sortie relue depuis sa propre horloge redonne le signal : à l'instant n de c, `Up(c, y)` vaut y(fait(π(n)) − 1) = y(n). Lu par un signal de c ou d'une horloge descendante, `Up(c, y)` se réécrit donc en y, et b lit a.
+- **Un retard**, `ondemand(A)(h) : mem : ondemand(B)(h)` : b lit la valeur de u à l'instant précédent. Il n'y a pas d'ordre à respecter dans l'instant.
+
+Ce qui fait le détour n'est pas de sortir de la zone : c'est qu'un calcul du parent, fait dans le même instant, soit sur le chemin entre deux calculs de la zone.
+
+**Le rang.** Le **rang** d'un signal dans une horloge c est le nombre de détours par le parent de c qu'il faut faire pour le calculer : c'est le plus grand nombre de sorties de c traversées par un chemin de dépendances immédiates qui mène à lui. Comme l'horloge, il se trouve par des règles, une pour chaque sorte de signal. Elles donnent rg(s), le rang de s dans c, pour tout signal s du programme, qu'il soit de l'horloge c ou non : c'est par le rang des signaux du parent que le détour se transmet.
+
+```inference (rg-feuille)
+---
+rg(v) = 0 \qquad rg(x) = 0
+```
+
+```inference (rg-op)
+rg(s1) = k1; rg(s2) = k2; …
+---
+rg(⋆(s1, s2, …)) = max(k1, k2, …)
+```
+
+```inference (rg-sortie)
+rg(y) = k
+---
+rg(Up(c, y)) = k + 1
+```
+
+```inference (rg-autre-sortie)
+rg(y) = k; rg(d) = j; d ≠ c
+---
+rg(Up(d, y)) = max(k, j)
+```
+
+```inference (rg-mem)
+rg(d) = j; rg(s1) = k1; rg(s2) = k2; …
+---
+rg(op(d, …)) = max(j, k1, k2, …)
+```
+
+```inference (rg-proj)
+rg(e) = k
+---
+rg(Proj(i, W)) = k
+```
+
+```inference (rg-horloge)
+rg(p) = k; rg(r) = j
+---
+rg(⊤) = 0 \qquad rg(p · r) = max(k, j)
+```
+
+- (rg-feuille) : une constante, un slider, une entrée.
+- (rg-sortie) est la seule règle qui ajoute un détour : elle traverse une sortie de c.
+- (rg-autre-sortie) : d est une autre horloge que c. Sa sortie ne compte pas dans le rang dans c.
+- (rg-mem) : d est l'horloge que porte l'opération, c ou une autre ; s₁, s₂, … sont les arguments lus à l'instant courant. `Mem(d, x)` n'en a pas. `Delay(d, x, n)` lit n, et x si le retard peut être nul. Un `Fir` lit ses coefficients, et son entrée si son premier coefficient n'est pas nul ; un `Iir` et un `Irm` lisent leur entrée et leurs coefficients. Une lecture retardée ne transmet pas de rang.
+- (rg-proj) : e est la définition i du groupe W. La règle est bien fondée, une définition ne lisant son groupe qu'à travers un retard.
+- (rg-horloge) : le rang d'une horloge est celui de ses cadences. Un signal exécuté sur d dépend de la cadence de d : une opération à horloge ne peut pas être calculée avant elle.
+
+Dans l'exemple du filtre, rg(a) = 0, rg(u) = 1 par (rg-sortie), rg(f) = 1 par (rg-op), le retard n'apportant rien, et rg(b) = 1.
+
+**La zone d'un signal.** Un signal s d'horloge c est dans la zone de c qui a son rang, rg(s) dans c. Cette zone est elle-même dans la zone du parent p qui a le rang de s dans p, et ainsi de suite jusqu'à l'horloge des échantillons. Deux signaux sont dans la même zone quand ils ont la même horloge et les mêmes rangs, dans cette horloge et dans ses ancêtres.
+
+Ce découpage donne le plus petit nombre de zones. On peut le voir comme une fusion. Les plus petites zones possibles s'obtiennent en partant de chaque sortie `Up(c, y)` et en descendant tant que l'horloge reste c. Deux zones d'une même horloge peuvent être fusionnées quand aucune ne dépend de l'autre à travers un calcul du parent : fusionner deux nœuds d'un graphe n'y crée un cycle que si un chemin va de l'un à l'autre par un troisième nœud. Deux signaux de même rang ne sont jamais reliés par un tel chemin, qui traverserait une sortie de c ; et fusionner ne change pas les valeurs calculées, mais remplace plusieurs tests par un seul.
+
+**Sélection et subdivision.** Pour une sélection, le découpage en zones est libre : les zones d'une même horloge s'exécutent sous la même cadence, lue une fois par instant du parent, et le rang ne sert qu'à l'ordre. Pour une subdivision, il porte une sémantique. fait(t) − 1 = N·t + N − 1 : une sortie relue depuis sa propre horloge donne la valeur du dernier sous-instant, et non le signal. La réécriture de `Up(c, y)` en y n'a donc pas lieu, et deux zones de rangs différents sont deux boucles successives, la première achevée avant que la seconde commence.
+
+**L'état d'une zone.** Chaque horloge a son compteur d'instants, et ses lignes à retard avancent à la fin de son instant. Une ligne appartient à l'horloge de l'opération qui lit le passé, non à celle du signal retardé : c'est le `DelayLine(clk, x, n)` de la forme de calcul. Une sortie coûte une variable, qui garde la dernière valeur calculée.
+
+**La zone dans le graphe.** Le graphe des dépendances est un graphe de signaux, et une zone est un ensemble de signaux. Elle y entre comme un groupe récursif y entre déjà : par un nœud qui représente l'ensemble, et par des projections qui en désignent les membres. `Up(c, y)` est cette projection, « la sortie y de la zone ». La forme normale n'a pas besoin du nœud de la zone ; c'est la forme de calcul qui le fait apparaître, les zones étant une décision d'exécution :
 
 ```adt
 Sig ::= Zone(Clock, y1, …, yn)
       | Out(Zone, i)
 ```
 
-- `Zone(c, y₁, …, yₙ)` est la zone d'horloge c qui calcule les signaux y₁, …, yₙ.
-- `Out(Z, i)` remplace `Up(c, yᵢ)` : c'est la variable qui garde la dernière valeur de yᵢ calculée par Z.
+`Zone(c, y₁, …, yₙ)` est une zone d'horloge c qui calcule y₁, …, yₙ, et `Out(Z, i)` remplace `Up(c, yᵢ)` : c'est la variable qui garde la dernière valeur de yᵢ calculée par Z.
 
-Regrouper les sorties en zones est une décision d'exécution, prise à l'abaissement, comme le choix d'une ligne à retard. La propagation n'écrit pas de zone : deux `ondemand` de même cadence partagent une horloge, et peuvent partager une zone, donc un seul `if`.
-
-**Le graphe hiérarchique.** Chaque zone a son graphe. Ses nœuds sont les signaux exécutés dans la zone, et ses zones filles, chacune pour un seul nœud. Ses arcs sont les dépendances immédiates :
-
-- une projection `Out(Z, i)` dépend de sa zone Z ;
-- une zone dépend de sa cadence et de ses entrées ;
-- une lecture retardée n'est pas un arc, comme aujourd'hui.
-
-Le graphe propre à Z est le cône de ses yᵢ, coupé aux signaux des horloges ancêtres, qui sont ses entrées, et aux zones filles, qui y sont des nœuds à leur tour. Chaque graphe est ordonnancé seul ; le code d'une zone fille est émis à la place de son nœud. L'arbre des zones suit l'arbre des horloges : une zone d'horloge c est fille d'une zone de parent(c).
-
-**La zone d'un signal.** Une opération à horloge est dans une zone de son horloge. Une opération sans mémoire a une latitude, celle des puces ci-dessus : entre son horloge et le plus proche ancêtre commun des zones de ses lecteurs. Le choix proposé est ce dernier, l'appel par nécessité : un calcul lu seulement dans une sélection n'est fait que quand elle s'exécute.
-
-**Plusieurs zones pour une horloge.** Une horloge peut demander plus d'une zone. Dans
-
-```faust
-process = ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h);
-```
-
-A et B sont sur la même horloge c = **S** · h, et le filtre qui les sépare est une opération à horloge de **S** : il s'exécute à chaque échantillon, sur la sortie de A. Une zone unique pour c dépendrait du filtre, qui dépend d'elle. Il en faut deux, de part et d'autre :
-
-```cpp
-for (int i = 0; i < count; i++) {
-    h = …;
-    if (h) { a = …; outA = a; }           // zone de c, rang 0
-    f = outA + 0.5 * f1;                   // le filtre, sur S
-    if (h) { b = … f …; outB = b; }       // zone de c, rang 1
-    output0[i] = outB;
-    …                                      // fin de l'instant : les lignes avancent
-}
-```
-
-Le **rang** d'un signal exécuté sur c est le plus grand nombre de sorties de c traversées par un chemin de dépendances immédiates qui mène à lui. Les signaux d'une horloge qui ont le même rang, dans la même zone parente, forment une zone. Sans chemin qui sorte de c pour y revenir, tout est de rang 0 : c'est une seule zone.
-
-- **Pour une sélection, ce découpage ne change rien.** Une sortie relue depuis sa propre horloge redonne le signal : à l'instant n de c, `Up(c, y)` vaut y(fait(π(n)) − 1) = y(n). Les zones d'une même horloge s'exécutent sous la même cadence, lue une fois par instant du parent.
-- **Pour une subdivision, il est imposé par la sémantique.** fait(t) − 1 = N·t + N − 1 : la sortie relue donne la valeur du dernier sous-instant. Les deux zones sont deux boucles successives, la première achevée avant que la seconde commence.
-
-**L'état d'une zone.** Chaque horloge a son compteur d'instants, et ses lignes à retard avancent à la fin de son instant. Une ligne appartient à l'horloge de l'opération qui lit le passé, non à celle du signal retardé : c'est le `DelayLine(clk, x, n)` de la forme de calcul. Une sortie coûte une variable, qui garde la dernière valeur calculée.
+**Une latitude.** Placer un signal dans une zone de son horloge est le choix le plus simple. Une opération sans mémoire peut aussi descendre dans la zone de ses lecteurs, quand ils sont tous dans une même zone fille : c'est l'appel par nécessité des puces du début de ce chapitre, et une optimisation à faire ensuite.
 
 ## Une boucle par horloge
 
@@ -1227,6 +1306,6 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## Ouvertes
 
-- **Les zones de calcul.** La section du même nom est une proposition : la zone comme notion de la forme de calcul, `Up` comme projection d'une zone, le graphe hiérarchique déduit des horloges, le découpage d'une horloge en zones par rang. À valider avant la génération du code d'un `ondemand`.
+- **Les zones de calcul.** La section du même nom est une proposition : l'ordonnancement en quatre étapes, le détour, les règles du rang, la zone d'un signal donnée par son horloge et ses rangs, la réécriture d'une sortie relue depuis une sélection. À valider avant la génération du code d'un `ondemand`.
 - **Un signal partagé par deux zones d'une subdivision.** Deux boucles successives d'une même horloge ne peuvent pas lire le même signal au même sous-instant : la première est achevée quand la seconde commence. Il faut le dupliquer, état compris, ou le garder dans un tampon de N valeurs. À trancher pour `upsampling`.
 - **La demande d'un `ondemand` doit-elle être écrite par l'utilisateur comme un entier de [0, 1] ?** L'obligation (clk), appliquée telle quelle, refuse `ondemand(C)(button("go"))` : un bouton est un signal réel. Elle refuse aussi une bascule `(1-_)~_`, dont l'intervalle n'est pas prouvé pour tous les instants. L'utilisateur doit écrire `button("go") != 0`. L'autre possibilité est que la règle de la région d'`ondemand` écrive elle-même la comparaison : ⟦`ondemand(C)`⟧ₖ(h, x…) prendrait l'horloge k · (h ≠ 0). Ce ne serait pas corriger une cadence en silence, mais définir la demande comme « h est non nul » ; toute demande serait alors prouvée par construction, et un bouton ou une bascule s'écriraient directement. La cadence d'un `upsampling` ou d'un `downsampling`, elle, resterait un entier constant écrit par l'utilisateur.
