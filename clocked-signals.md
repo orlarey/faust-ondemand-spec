@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v54
+subtitle: Spécification, brouillon v55
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -32,7 +32,7 @@ language: fr
   - **Ce qu'un générateur peut capturer** — les signaux de l'horloge racine, et eux seuls.
   - **L'initialisation comme un tout** — l'ensemble ordonné des tables, sous un parent commun.
   - **Un slider dans un générateur** — sa valeur par défaut.
-- **L'entrelacement** — la primitive interleave, pour le traitement par trames.
+- **L'entrelacement** — la primitive framed, pour le traitement par trames.
   - **La primitive** — un circuit exécuté une fois par trame.
   - **Détresser et tresser** — les deux opérations Unbraid et Braid.
   - **La règle de l'entrelacement** — la propagation.
@@ -58,7 +58,7 @@ language: fr
 
 # Objet et statut
 
-Ce document pose les signaux de Faust sur les horloges définies dans `clocks.md`. Il donne leur sémantique, la propagation qui fait naître les horloges, le traitement des tables, les règles d'horloge et les lois, pour servir de base à `ondemand`, `upsampling`, `downsampling` et `interleave` sur la lignée `master-dev-certification`.
+Ce document pose les signaux de Faust sur les horloges définies dans `clocks.md`. Il donne leur sémantique, la propagation qui fait naître les horloges, le traitement des tables, les règles d'horloge et les lois, pour servir de base à `ondemand`, `upsampling`, `downsampling` et `framed` sur la lignée `master-dev-certification`.
 
 Décision du 13 novembre : on spécifie, on n'implémente pas. L'implémentation ne commencera qu'après la bascule de `master-dev` sur la branche de certification. Le but de la spécification est d'être simple, régulière, et de proposer les bonnes abstractions.
 
@@ -483,7 +483,7 @@ Une sortie `Up` ne garderait que la dernière des L valeurs. La table les garde 
 
 `Gen` est à la table ce que `Up` est à la région : `Up(p · r, y)` rend la dernière valeur, `Gen(⊤ · τ(L, G), g)` les rend toutes.
 
-**[D]** Il n'y a pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`. Le traitement par trames passe par la primitive `interleave`, dont l'entrée range une trame et dont la sortie la déroule (voir « L'entrelacement »).
+**[D]** Il n'y a pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`. Le traitement par trames passe par la primitive `framed`, dont l'entrée range une trame et dont la sortie la déroule (voir « L'entrelacement »).
 
 Le compilateur a déjà les constructeurs `sigGen(g)`, `sigRDTbl(table, index)` et `sigWRTbl(size, gen, wi, ws)`. Ce dernier sert aujourd'hui aux deux tables, celle en lecture seule étant sa forme sans écriture. Le calcul leur donne deux noms, `ROTbl` et `WRTbl`, parce que ce sont deux opérations : la première est un signal de l'horloge racine, la seconde une mémoire sur l'horloge courante. `sigGen` et `sigWRTbl` gagnent une horloge.
 
@@ -601,11 +601,13 @@ Un slider est visible depuis le repère d'une table, et il y vaut sa valeur par 
 
 # L'entrelacement
 
-`interleave(n, m, C)` sert au traitement par trames, et en particulier au traitement spectral. Ce chapitre a ses propres lettres : n et m sont des nombres d'entrées et de sorties, k la taille d'une trame. La lettre k étant prise, l'horloge courante y est notée p ; t est un instant de p, q un instant de l'horloge de C.
+`framed(n, m, C)` sert au traitement par trames, et en particulier au traitement spectral. Ce chapitre a ses propres lettres : n et m sont des nombres d'entrées et de sorties, k la taille d'une trame. La lettre k étant prise, l'horloge courante y est notée p ; t est un instant de p, q un instant de l'horloge de C.
 
 ## La primitive
 
-**[D]** `interleave(n, m, C)` transforme un circuit C à k·n entrées et k·m sorties en un circuit à n entrées et m sorties, dont chaque signal porte k signaux entrelacés. La taille k se déduit des arités de C : les deux quotients doivent être entiers et égaux, sinon la construction est refusée. C s'exécute une fois tous les k instants, quand une trame est complète.
+**[D]** `framed(n, m, C)` transforme un circuit C à k·n entrées et k·m sorties en un circuit à n entrées et m sorties, dont chaque signal porte k signaux entrelacés. La taille k se déduit des arités de C : les deux quotients doivent être entiers et égaux, sinon la construction est refusée. C s'exécute une fois tous les k instants, quand une trame est complète.
+
+**[D] Le mot-clé est `framed`** : C est calculé par trames. Le mot `interleave`, d'abord envisagé, n'est pas disponible : `routes.lib` définit déjà `ro.interleave(R, C)`, une permutation de fils sans horloge, que les librairies standard utilisent. En faire un mot réservé les casserait.
 
 Avec n = m = 1 et k = 4, (a0, b0, c0, d0) étant les sorties de C pour la première trame :
 
@@ -644,7 +646,7 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 ## La règle de l'entrelacement
 
 ```
-⟦interleave(n, m, C)⟧ₚ(x₀ … xₙ₋₁) = (o₀ … oₘ₋₁)
+⟦framed(n, m, C)⟧ₚ(x₀ … xₙ₋₁) = (o₀ … oₘ₋₁)
 
   c        = p · r,   r la cadence de trame de taille k
   (y_b,j)  = ⟦C⟧_c( … Unbraid(c, x_e, j, k) … )    e < n,  j < k
@@ -652,10 +654,10 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 ```
 
 - **L'horloge de C** est une sélection périodique de p.
-- **La fréquence d'échantillonnage vue par C** est celle de l'extérieur. **[D]** C traite des trames : ses k entrées sont k échantillons successifs du signal, pris à cette fréquence, et c'est elle qui donne leur sens aux grandeurs d'un traitement spectral, comme la largeur SR / k d'une bande. La cadence de trame est une sélection, mais `interleave` n'est pas un `downsampling` : celui-ci ne garde qu'un échantillon sur k, alors qu'ici aucun n'est perdu.
+- **La fréquence d'échantillonnage vue par C** est celle de l'extérieur. **[D]** C traite des trames : ses k entrées sont k échantillons successifs du signal, pris à cette fréquence, et c'est elle qui donne leur sens aux grandeurs d'un traitement spectral, comme la largeur SR / k d'une bande. La cadence de trame est une sélection, mais `framed` n'est pas un `downsampling` : celui-ci ne garde qu'un échantillon sur k, alors qu'ici aucun n'est perdu.
 - **L'entrée** numéro e·k + j de C est `Unbraid(c, x_e, j, k)` : les k échantillons de la trame de la première entrée, puis ceux de la deuxième, etc.
 - **La sortie** numéro b tresse les k sorties de C de numéros b·k à b·k + k − 1.
-- **Avec k = 1**, la cadence de trame est la cadence 1 : il n'y a pas de région, et `interleave(n, m, C)` est C.
+- **Avec k = 1**, la cadence de trame est la cadence 1 : il n'y a pas de région, et `framed(n, m, C)` est C.
 
 ## L'équivalence avec les autres opérations
 
@@ -674,7 +676,7 @@ Cette écriture est une définition, et un moyen de vérification : un interpré
 ## Ce que la primitive ne règle pas
 
 - **Le corps reste un circuit scalaire.** C a k·n entrées : pour une FFT de taille k, le code émis grandit avec k. La taille jusqu'à laquelle cela reste praticable est à mesurer.
-- **Les trames ne se recouvrent pas.** Un traitement spectral à trames fenêtrées qui se chevauchent s'écrit autour de la primitive : deux `interleave` en parallèle, l'un sur le signal retardé d'une demi-trame, puis une somme.
+- **Les trames ne se recouvrent pas.** Un traitement spectral à trames fenêtrées qui se chevauchent s'écrit autour de la primitive : deux `framed` en parallèle, l'un sur le signal retardé d'une demi-trame, puis une somme.
 
 # Les règles d'horloge
 
@@ -1092,8 +1094,8 @@ L'interpréteur de référence
 Les tests de réponse impulsionnelle
 :   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double.
 
-Le front-end des trois primitives
-:   Mots réservés, boîtes, typage, impression, schéma. La propagation refuse encore une région.
+Le front-end des trois régions et de `framed`
+:   Mots réservés, boîtes, typage, impression, schéma. La propagation les refuse encore.
 
 Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame-cncm/faust` au-dessus de `master-dev-certification-4`, n'ont pas d'autre suite. L'étape 1 (`dc1d83c1d`) était ce front-end, rejoué tel quel dans le prototype. L'étape 0 (`c3a3f794a`), une `ClockAlgebra` restreinte à trois niveaux et calculée à côté de la variabilité, n'est pas reprise : les règles d'horloge de ce document la remplacent.
 
@@ -1117,8 +1119,9 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - La sortie d'une région est un signal de l'horloge parente.
 - La sortie rend la dernière valeur calculée par la région.
 - Pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`.
-- `interleave(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
-- La fréquence d'échantillonnage vue dans un `interleave` est celle de l'extérieur.
+- `framed(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
+- La fréquence d'échantillonnage vue dans un `framed` est celle de l'extérieur.
+- Le mot-clé de cette primitive est `framed`, et non `interleave`, que `routes.lib` définit déjà.
 - Une entrée vue d'un `upsampling` garde sa valeur pendant les N instants : il n'y a pas d'insertion de zéros, à la différence de l'implémentation précédente.
 - Un index de table et le sélecteur de `switch` sont traités de même : une obligation de certification, et une saturation quand la preuve échoue.
 - Dans le domaine d'horizon, chaque forme affine est écrite dans le temps de l'horloge de son signal ; seules la vue et la sortie convertissent.
@@ -1136,7 +1139,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## En attente
 
-- La mesure de la taille du code du corps d'un `interleave` quand la trame grandit, et l'écriture d'un exemple spectral à trames qui se chevauchent.
+- La mesure de la taille du code du corps d'un `framed` quand la trame grandit, et l'écriture d'un exemple spectral à trames qui se chevauchent.
 - Les règles du domaine d'horizon (encadrements, horizon d'une horloge, conversions de la vue et de la sortie) sont proposées ; elles sont à valider contre `HorizonAlgebra` lors de l'implémentation.
 - La vectorisation des régions : une boucle par horloge (voir « Où le code est exécuté »). À réaliser après le mode scalaire.
 - La primitive `switch(C₀, …, Cₘ₋₁)`, à introduire à terme, pour le code et pour l'intervalle de sa sortie. Même traitement : le calcul la définit par traduction (voir les exemples).

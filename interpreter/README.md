@@ -18,7 +18,7 @@ Il ne demande que Python 3, sans aucune dépendance.
 | la propagation | `Propagation` : ⟦C⟧ indicé par k, avec la règle de la région, celle de la table et celle de l'entrelacement |
 | un programme | `Program(process)` : `process` propagé sous l'horloge des échantillons, puis exécuté |
 
-Les circuits s'écrivent avec des constructeurs Python : `seq`, `par`, `split`, `merge`, `rec`, `ondemand`, `upsampling`, `downsampling`, `interleave`, `rdtable`, `rwtable`. Par exemple, `ondemand(+(1) ~ _)` :
+Les circuits s'écrivent avec des constructeurs Python : `seq`, `par`, `split`, `merge`, `rec`, `ondemand`, `upsampling`, `downsampling`, `framed`, `rdtable`, `rwtable`. Par exemple, `ondemand(+(1) ~ _)` :
 
 ```python
 ramp = rec(apply(prim("+"), num(1)), WIRE)

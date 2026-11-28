@@ -618,8 +618,8 @@ def downsampling(C):
     return node("c:downsampling", C)
 
 
-def interleave(n, m, C):
-    return node("c:interleave", n, m, C)
+def framed(n, m, C):
+    return node("c:framed", n, m, C)
 
 
 def rdtable(L, G):
@@ -688,7 +688,7 @@ def _arity(C):
     if tag in ("c:ondemand", "c:upsampling", "c:downsampling"):
         i, o = arity(a[0])
         return (i + 1, o)
-    if tag == "c:interleave":
+    if tag == "c:framed":
         n, m, body = a
         frame_size(C)
         return (n, m)
@@ -700,11 +700,11 @@ def _arity(C):
 
 
 def frame_size(C):
-    """The size k of the frames of interleave(n, m, C): deduced from the arities of C."""
+    """The size k of the frames of framed(n, m, C): deduced from the arities of C."""
     n, m, body = C.args
     i, o = arity(body)
     if n == 0 or m == 0 or i % n or o % m or i // n != o // m:
-        raise ValueError("interleave(%d, %d, C), with a circuit C of %d inputs and %d outputs" % (n, m, i, o))
+        raise ValueError("framed(%d, %d, C), with a circuit C of %d inputs and %d outputs" % (n, m, i, o))
     return i // n
 
 
@@ -781,8 +781,8 @@ class Propagation:
             return tuple(proj(i, W) for i in range(len(ys)))
         if tag in ("c:ondemand", "c:upsampling", "c:downsampling"):
             return self._region(tag, a[0], k, sr, xs)
-        if tag == "c:interleave":
-            return self._interleave(C, k, sr, xs)
+        if tag == "c:framed":
+            return self._framed(C, k, sr, xs)
         if tag == "c:rdtable":  # « La règle de la table »
             L, G = a
             return (rdtbl(rotbl(L, self._generator(L, G)), xs[0]),)
@@ -820,7 +820,7 @@ class Propagation:
             return self(C, k, sr, xs)
         return tuple(up(c, y) for y in self(C, c, inside, xs))
 
-    def _interleave(self, C, p, sr, xs):
+    def _framed(self, C, p, sr, xs):
         """« La règle de l'entrelacement »"""
         n, m, body = C.args
         k = frame_size(C)
