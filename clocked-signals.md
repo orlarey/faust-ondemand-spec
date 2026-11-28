@@ -1,8 +1,8 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v53
+subtitle: Spécification, brouillon v54
 author: Yann Orlarey
-date: 15 novembre 2026
+date: 28 novembre 2026
 document-style: article-a4
 language: fr
 ---
@@ -52,7 +52,7 @@ language: fr
   - **Les groupes récursifs** — ils ne portent pas d'horloge, et leur horloge n'est pas un point fixe.
 - **Où le code est exécuté** — horloge d'un signal et horloge d'exécution.
   - **Une boucle par horloge** — ce que le calcul permet au mode vectoriel.
-- **État de l'implémentation** — ce qui existe, sans effet sur le code généré.
+- **État de l'implémentation** — le prototype, son juge et ses tests.
 - **Décisions et questions** — ce qui est pris, en attente, ouvert.
 :::
 
@@ -61,6 +61,8 @@ language: fr
 Ce document pose les signaux de Faust sur les horloges définies dans `clocks.md`. Il donne leur sémantique, la propagation qui fait naître les horloges, le traitement des tables, les règles d'horloge et les lois, pour servir de base à `ondemand`, `upsampling`, `downsampling` et `interleave` sur la lignée `master-dev-certification`.
 
 Décision du 13 novembre : on spécifie, on n'implémente pas. L'implémentation ne commencera qu'après la bascule de `master-dev` sur la branche de certification. Le but de la spécification est d'être simple, régulière, et de proposer les bonnes abstractions.
+
+Depuis le 28 novembre, un prototype accompagne la spécification, dans un dépôt à part (voir « État de l'implémentation ») : il sert à vérifier que ses abstractions tiennent jusqu'au code exécuté.
 
 L'idée directrice : il n'y a pas de temps global. La sémantique de Faust garde sa forme ; son crochet reçoit seulement un indice, l'horloge d'où l'on regarde.
 
@@ -139,6 +141,8 @@ C'est une simple composition. Elle ne demande aucune opération dans le programm
 - une entrée audio vue d'un `upsampling` par N y garde sa valeur pendant N instants.
 
 Depuis une subdivision, on voit toutes les valeurs du signal, chacune répétée. Depuis une sélection, on ne voit que certaines d'entre elles.
+
+**[D] Aucune valeur n'est insérée.** Une entrée vue d'un `upsampling` est répétée : il n'y a pas d'insertion de zéros. C'est la règle de vue, sans cas particulier pour la subdivision. L'implémentation précédente d'`upsampling` insérait des zéros entre les valeurs. Ce comportement s'écrit dans le corps de la région, en multipliant l'entrée par un signal qui vaut 1 à l'un des N instants et 0 aux autres ; l'inverse, retrouver la valeur maintenue à partir de l'entrée à zéros, demanderait une mémoire.
 
 ## Sortir un signal vers le repère parent
 
@@ -617,14 +621,14 @@ La latence est de k − 1 instants : une trame n'est traitée qu'une fois compl�
 
 Deux opérations font le travail à la frontière de la région. Elles portent l'horloge c de C. C'est c = p · r, où r est la **cadence de trame** de taille k : elle vaut 1 au dernier instant de chaque trame, quand t mod k = k − 1, et 0 aux autres instants.
 
-`Unbraid(c, x, j)`
-:   L'entrée qui détresse. x est un signal du parent. `Unbraid(c, x, j)` est le signal de c qui vaut, à chaque instant de c, l'échantillon numéro j de la trame qui vient de se terminer, pour 0 ≤ j < k.
+`Unbraid(c, x, j, k)`
+:   L'entrée qui détresse. x est un signal du parent. `Unbraid(c, x, j, k)` est le signal de c qui vaut, à chaque instant de c, l'échantillon numéro j de la trame qui vient de se terminer, pour 0 ≤ j < k.
 
 `Braid(c, y₀, …, yₖ₋₁)`
 :   La sortie qui tresse. Les yⱼ sont des signaux de c. `Braid(c, y₀, …, yₖ₋₁)` est le signal du parent qui les déroule un par un, pendant les k instants qui suivent leur calcul.
 
 ```math
-⟦\mathsf{Unbraid}(c, x, j)⟧_c(q) = ⟦x⟧_p(k·q + j) \qquad\text{pour } q ≥ 0
+⟦\mathsf{Unbraid}(c, x, j, k)⟧_c(q) = ⟦x⟧_p(k·q + j) \qquad\text{pour } q ≥ 0
 ```
 
 ```math
@@ -635,18 +639,21 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 
 **[D]** `Braid` est une sortie, comme `Up` et `Gen` : son résultat est sur le parent de l'horloge qu'elle porte. `Unbraid` est la seule entrée explicite du calcul : son résultat est sur l'horloge qu'elle porte, et son argument doit être visible depuis le parent. Les deux portent une horloge, puisqu'elle ne se déduit pas de leurs arguments.
 
+**[D]** Les deux portent aussi la taille k de la trame, dont leurs équations ont besoin : `Unbraid` par son dernier argument, `Braid` par le nombre de ses arguments. Elle figure donc deux fois, dans la cadence de trame et dans l'opération, comme la taille L d'une table figure dans sa cadence et dans `ROTbl` ou `WRTbl`.
+
 ## La règle de l'entrelacement
 
 ```
 ⟦interleave(n, m, C)⟧ₚ(x₀ … xₙ₋₁) = (o₀ … oₘ₋₁)
 
   c        = p · r,   r la cadence de trame de taille k
-  (y_b,j)  = ⟦C⟧_c( … Unbraid(c, x_e, j) … )       e < n,  j < k
+  (y_b,j)  = ⟦C⟧_c( … Unbraid(c, x_e, j, k) … )    e < n,  j < k
   o_b      = Braid(c, y_b,0, …, y_b,k−1)           b < m
 ```
 
 - **L'horloge de C** est une sélection périodique de p.
-- **L'entrée** numéro e·k + j de C est `Unbraid(c, x_e, j)` : les k échantillons de la trame de la première entrée, puis ceux de la deuxième, etc.
+- **La fréquence d'échantillonnage vue par C** est celle de l'extérieur. **[D]** C traite des trames : ses k entrées sont k échantillons successifs du signal, pris à cette fréquence, et c'est elle qui donne leur sens aux grandeurs d'un traitement spectral, comme la largeur SR / k d'une bande. La cadence de trame est une sélection, mais `interleave` n'est pas un `downsampling` : celui-ci ne garde qu'un échantillon sur k, alors qu'ici aucun n'est perdu.
+- **L'entrée** numéro e·k + j de C est `Unbraid(c, x_e, j, k)` : les k échantillons de la trame de la première entrée, puis ceux de la deuxième, etc.
 - **La sortie** numéro b tresse les k sorties de C de numéros b·k à b·k + k − 1.
 - **Avec k = 1**, la cadence de trame est la cadence 1 : il n'y a pas de région, et `interleave(n, m, C)` est C.
 
@@ -655,7 +662,7 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 Les deux opérations n'ajoutent aucun concept : elles s'expriment avec celles que l'on a déjà.
 
 Unbraid
-:   `Unbraid(c, x, j)` est le retard `Delay(p, x, k−1−j)`, pris dans le parent et vu depuis c. À l'instant q de c, la vue lit le parent à l'instant k·q + k − 1, où ce retard vaut x(k·q + j) : les k retards font la trame.
+:   `Unbraid(c, x, j, k)` est le retard `Delay(p, x, k−1−j)`, pris dans le parent et vu depuis c. À l'instant q de c, la vue lit le parent à l'instant k·q + k − 1, où ce retard vaut x(k·q + j) : les k retards font la trame.
 
 Braid
 :   `Braid(c, y₀, …, yₖ₋₁)` vaut, à l'instant t du parent, la sortie `Up(c, yⱼ)` pour j = (t + 1) mod k. À l'instant t = k·q + k − 1 + j, c'est yⱼ(q).
@@ -699,7 +706,7 @@ process = ramp, ondemand(ramp);   // deux rampes distinctes
 | `WRTbl(k, L, gen, w, x)` | de même : w et x peuvent être des sliders |
 | `Up(p · r, y)` | la cadence r n'est nulle part ailleurs |
 | `Gen(T, g)` | g peut être une constante, sur l'horloge racine |
-| `Unbraid(c, x, j)` | x est un signal du parent, non de c |
+| `Unbraid(c, x, j, k)` | x est un signal du parent, non de c |
 | `Braid(c, y₀, …, yₖ₋₁)` | les yⱼ peuvent venir d'un ancêtre de c |
 
 `ROTbl(L, gen)` n'en porte pas : son horloge est celle de ses arguments, l'horloge racine. La condition « aucune opération à horloge sur l'horloge racine » reste ainsi sans exception.
@@ -778,7 +785,7 @@ Deux jugements : ⊢ s : c se lit « s est un signal d'horloge c », et ⊢ c ok
 
 - v est une constante, u un slider, x une entrée de `process` ; count et τ(L, G) sont les cadences des repères de base.
 - (op) : les horloges des arguments doivent être compatibles deux à deux, ce que note compat(c₁, c₂, …) : elles forment alors une chaîne. L'horloge du résultat est la plus profonde, notée c₁ ⊓ c₂ ⊓ …. Si deux arguments sont sur des horloges incompatibles, la règle échoue. Elle est analogue à la règle de temporalité de `ATTRIBUTES.md`, qui prend le join des arguments consultés : l'ordre y est écrit dans l'autre sens, la variabilité croissant avec la profondeur. Mais ce join existe toujours, alors que la règle (op) échoue quand il n'y a pas de plus profonde.
-- (mem) est écrite pour `Delay` ; elle vaut pour toute opération à horloge, `WRTbl` comprise. (up) vaut aussi pour `Gen`, dont le résultat est sur l'horloge racine, parent de l'horloge de la table, et pour `Braid`. `Unbraid(c, x, j)` suit (mem), avec une condition plus forte : x doit être visible depuis le parent de c.
+- (mem) est écrite pour `Delay` ; elle vaut pour toute opération à horloge, `WRTbl` comprise. (up) vaut aussi pour `Gen`, dont le résultat est sur l'horloge racine, parent de l'horloge de la table, et pour `Braid`. `Unbraid(c, x, j, k)` suit (mem), avec une condition plus forte : x doit être visible depuis le parent de c.
 - (mem) et (up) sont écrites avec l'horloge c elle-même, et non avec p · r : le parent d'une sortie est parent(c), ce qui n'a qu'un sens puisque c n'est pas l'horloge racine et que sa cadence n'est donc pas la cadence 1.
 - (proj) et (hyp) : e₁, e₂, … sont les définitions du groupe W. Elles se réfèrent au groupe ; on les vérifie donc sous l'hypothèse W : c, que (hyp) permet d'utiliser, puis on contrôle que c est bien la plus profonde de leurs horloges. Ce n'est pas une itération : dès que la boucle de retour est effectivement lue, c est l'horloge que porte le `Mem` qui la ferme. Γ rassemble les hypothèses sur les groupes qui englobent W ; les autres règles le transmettent sans le lire, et il n'y est pas écrit.
 - (proj) : les projections d'un groupe partagent une horloge, comme elles partagent une variabilité (« le groupe est couplé »). **[D]**
@@ -800,7 +807,7 @@ Conséquence à garder en tête : une valeur sortie d'un `ondemand` a 0 dans son
 
 Pour les attributs de temporalité, la sortie consulte y et r : leurs deux temporalités entrent dans celle du résultat.
 
-Pour un entrelacement, `Unbraid(c, x, j)` a les attributs de valeur de x, et `Braid(c, y₀, …, yₖ₋₁)` l'union de ceux des yⱼ, unie à 0.
+Pour un entrelacement, `Unbraid(c, x, j, k)` a les attributs de valeur de x, et `Braid(c, y₀, …, yₖ₋₁)` l'union de ceux des yⱼ, unie à 0.
 
 L'horloge d'une opération à horloge n'entre dans aucun de ces attributs de valeur. Le domaine d'horizon, ci-dessous, est plus fin : la cadence y entre par son intervalle, et l'horloge par son horizon.
 
@@ -1004,7 +1011,7 @@ Sig ::= Up(Clock, y)
       | Irm(Clock, x, coef)
       | Waveform(Clock, w)
       | FFun0(Clock, f)
-      | Unbraid(Clock, x, j)
+      | Unbraid(Clock, x, j, k)
       | Braid(Clock, y0, y1, …)
       | ROTbl(L, gen)
       | Count
@@ -1077,13 +1084,18 @@ C'est ce que le calcul permet. La réalisation relève de la génération de cod
 
 # État de l'implémentation
 
-Rien n'est implémenté au-delà de deux étapes sans effet sur le code généré, sur la branche `ccr-faae028d-7grw0l` de `grame-cncm/faust`, au-dessus de `master-dev-certification-4`.
+Un prototype est en cours dans le dépôt `orlarey/faust-ondemand`, sur la branche `ondemand-prototype`, au-dessus de `master-dev-certification-7`. Trois choses existent.
 
-Étape 0 (`c3a3f794a`)
-:   `ClockAlgebra` restreinte à trois niveaux (constante, bloc, échantillon), calculée à côté de la variabilité, et un test de concordance sous `FAUST_CHECK_CLOCKS`. Aucune divergence sur la suite d'impulsions (103 programmes, quatre jeux d'options) ni sur les exemples (259 programmes, environ 206 000 signaux). Code généré identique à la référence sur 2 678 compilations. Elle a été écrite quand l'horloge distinguait la constante du bloc ; dans le modèle présent les deux sont sur l'horloge racine, et l'étape est à revoir.
+L'interpréteur de référence
+:   Dans le dépôt de ce document, sous `interpreter/`. Il applique à la lettre les équations de `clocks.md` et de ce document, et en rejoue les tableaux, les lois et les exemples. C'est le juge des sorties du code généré, indépendant du compilateur.
 
-Étape 1 (`dc1d83c1d`, `314a6dc05`)
-:   Le front-end des trois primitives (mots réservés, boîtes, typage, impression, schéma). La propagation les refuse. Le parser est régénéré par bison 3.8.2 au lieu de 2.3, dans un commit séparé.
+Les tests de réponse impulsionnelle
+:   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double.
+
+Le front-end des trois primitives
+:   Mots réservés, boîtes, typage, impression, schéma. La propagation refuse encore une région.
+
+Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame-cncm/faust` au-dessus de `master-dev-certification-4`, n'ont pas d'autre suite. L'étape 1 (`dc1d83c1d`) était ce front-end, rejoué tel quel dans le prototype. L'étape 0 (`c3a3f794a`), une `ClockAlgebra` restreinte à trois niveaux et calculée à côté de la variabilité, n'est pas reprise : les règles d'horloge de ce document la remplacent.
 
 # Décisions et questions
 
@@ -1105,7 +1117,9 @@ Rien n'est implémenté au-delà de deux étapes sans effet sur le code génér�
 - La sortie d'une région est un signal de l'horloge parente.
 - La sortie rend la dernière valeur calculée par la région.
 - Pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`.
-- `interleave(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
+- `interleave(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
+- La fréquence d'échantillonnage vue dans un `interleave` est celle de l'extérieur.
+- Une entrée vue d'un `upsampling` garde sa valeur pendant les N instants : il n'y a pas d'insertion de zéros, à la différence de l'implémentation précédente.
 - Un index de table et le sélecteur de `switch` sont traités de même : une obligation de certification, et une saturation quand la preuve échoue.
 - Dans le domaine d'horizon, chaque forme affine est écrite dans le temps de l'horloge de son signal ; seules la vue et la sortie convertissent.
 - Le facteur N d'un `upsampling` ou d'un `downsampling` est un signal constant ; seule la demande d'un `ondemand` varie.
@@ -1118,7 +1132,7 @@ Rien n'est implémenté au-delà de deux étapes sans effet sur le code génér�
 - Un générateur de table ne capture que des signaux de l'horloge racine. C'est la seule erreur d'horloge possible pour l'utilisateur ; les règles d'horloge la détectent à la propagation.
 - Une fois la propagation réussie, les règles d'horloge vérifient un invariant que chaque transformation doit préserver ; sa vérification est une obligation de certification, et une violation est un défaut du compilateur.
 - Les projections d'un groupe partagent une horloge, la plus profonde de celles de ses définitions. Un groupe récursif ne porte pas d'horloge : c'est le `Mem` qui ferme sa boucle qui la porte, dès que cette boucle est effectivement lue.
-- Spécifier d'abord ; implémenter après la bascule de `master-dev`.
+- Spécifier d'abord ; l'implémentation dans `master-dev` attend sa bascule. Entre-temps, un prototype dans un dépôt à part éprouve la spécification.
 
 ## En attente
 

@@ -418,6 +418,11 @@ class Interleaving(unittest.TestCase):
         ups = [run.seen(up(c, y), S, 41) for y in ys]
         self.assertEqual(braided, [ups[(t + 1) % k][t] for t in range(41)])
 
+    def test_sampling_rate_seen(self):
+        # « La règle de l'entrelacement » : the sampling rate seen by C is the one of the outside
+        C = seq(par(CUT, CUT), par(SRC, SRC))
+        self.assertEqual(Program(interleave(1, 1, C)).run(4, [[0] * 4], sr=48000), [[0, 48000, 48000, 48000]])
+
     def test_frame_of_one(self):
         # with k = 1 there is no region : interleave(n, m, C) is C
         self.assertEqual(Program(interleave(1, 1, ONE_POLE)).outputs, Program(ONE_POLE).outputs)

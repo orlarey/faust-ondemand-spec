@@ -36,6 +36,4 @@ Program(ondemand(ramp)).run(6, inputs=[[1, 0, 0, 1, 1, 0]])    # [[1, 1, 1, 2, 3
 ## Ce qui appartient à l'interpréteur, et non aux documents
 
 - **Les groupes récursifs sont nommés** : un symbole par groupe. La propagation est mémorisée, si bien que le même circuit propagé deux fois, avec les mêmes entrées et sous la même horloge, donne les mêmes signaux. Cela tient lieu de l'identité d'arbre du compilateur.
-- **`Unbraid` porte la taille k de la trame.** Son équation en a besoin ; les documents la lisent dans la cadence de son horloge.
 - **Un index hors de sa table est refusé**, et non saturé : un juge signale l'obligation qui échoue.
-- **La fréquence d'échantillonnage vue dans un `interleave`** est celle de l'extérieur. Les documents ne la fixent pas.

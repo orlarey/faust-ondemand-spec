@@ -17,8 +17,7 @@ Two things are not in the documents and belong to the interpreter:
   is remembered, so that the same circuit propagated twice with the same inputs
   under the same clock gives the same signals: this stands for the identity of the
   trees of the compiler;
-- `Unbraid` carries the size k of the frame, that its equation needs and that the
-  documents read in the cadence of its clock.
+- an index out of its table is refused, where the compiler saturates it.
 """
 
 import math
