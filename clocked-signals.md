@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v61
+subtitle: Spécification, brouillon v62
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1230,7 +1230,7 @@ L'interpréteur de référence
 :   Dans le dépôt de ce document, sous `interpreter/`. Il applique à la lettre les équations de `clocks.md` et de ce document, et en rejoue les tableaux, les lois et les exemples. C'est le juge des arbres que le compilateur propage, et ce sera celui des sorties du code généré.
 
 Les tests de réponse impulsionnelle
-:   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double. Tant que le code d'une région n'est pas généré, seule la cible `clocks` s'applique : elle compile les enrobages en vérifiant les règles d'horloge après chaque passe de la forme normale.
+:   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double. Les trois enrobages d'`ondemand` sont compilés et exécutés ; ceux d'`upsampling` et de `downsampling` attendent leur propagation. La cible `clocks` compile les enrobages en vérifiant les règles d'horloge après chaque passe de la forme normale.
 
 Le front-end des trois régions et de `framed`
 :   Mots réservés, boîtes, typage, impression, schéma.
@@ -1250,7 +1250,10 @@ La cadence simplifiée en 1
 L'obligation (clk)
 :   Elle est lue sur le type de la demande dans la forme normale : son intervalle doit valoir pour tous les instants et tenir dans [0, 1]. La règle de la région d'`ondemand` écrit la cadence int(h), que la forme normale réduit à h quand h est entier. Quand la preuve échoue, la compilation échoue. Sont prouvés un bouton, une comparaison, un signal borné par `max(0) : min(1)`, la constante 0. Sont refusés une entrée audio, un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)`.
 
-Les générateurs de code refusent encore un programme qui a une région. Restent à faire : le code scalaire d'un `ondemand`, puis `framed`, `upsampling` et `downsampling`. Deux écarts avec ce document : un générateur de table reste sur l'horloge des échantillons, l'horloge propre à une table n'étant pas introduite ; une fonction étrangère sans argument ne porte pas encore son horloge, et est refusée dans une région.
+Le code scalaire d'un `ondemand`
+:   Le générateur `-lang ocpp`, en mode scalaire, compile la région d'un `ondemand` selon « Les zones de calcul ». Chaque horloge dérivée a une garde, une variable calculée une fois par échantillon à partir de sa cadence et de la garde de son parent ; le corps d'une zone est le bloc d'un `if` sur cette garde. La sortie `Up(c, y)` est une variable qui garde la dernière valeur calculée, affectée dans la région ; vue du parent c'est un signal comme un autre, qui peut y avoir sa ligne à retard. Une ligne à retard avance avec son horloge, et les lignes en anneau sont indexées par un compteur d'instants propre à l'horloge. Là où une opération de l'horloge c lit le passé d'un signal x d'une autre horloge, la vue est écrite, `Delay(c, x, 0)` : sa ligne est remplie aux instants de c. Le corpus enrobé rend ses réponses de référence dans les trois enrobages d'`ondemand` : deux copies du programme dans deux régions (104 programmes), une région qui s'exécute un échantillon sur deux (103), une région de cadence 1 (104, et le même code que sans région). Huit petits programmes couvrent ce que le corpus n'atteint pas : une région dans une région, un détour par un filtre du parent, une sortie retardée au dehors, un signal du dehors retardé dedans, un long retard, une récursion à travers la frontière, deux horloges, un bouton.
+
+Les autres générateurs et les modes vectoriels refusent encore un programme qui a une région. Restent à faire : `framed`, `upsampling` et `downsampling`. Deux points de « Les zones de calcul » ne sont pas réalisés, sans effet sur les valeurs calculées : la sortie d'une sélection relue depuis sa propre horloge n'est pas réécrite en son signal, les deux zones qui en résultent étant de toute façon émises sous la même garde ; une opération sans mémoire reste dans une zone de son horloge.
 
 **Ce que les règles d'horloge ont trouvé.** Appliquées au corpus enrobé, elles ont révélé trois défauts du prototype, tous de la même espèce. L'identité d'une horloge est une identité d'arbre, et la cadence qu'elle porte est un signal, que chaque transformation réécrit comme les autres. Une transformation qui réécrit une occurrence d'une horloge et en laisse une autre intacte sépare donc une opération de sa région : l'opération porte l'ancienne horloge, sa sortie la nouvelle. Les trois cas étaient un repli de constantes fait sur un seul nœud pendant la propagation, et deux réécritures de la forme normale qui donnaient au nœud construit l'horloge du nœud d'origine au lieu de son image. Une cadence récursive les montre aussitôt, parce qu'une récursion est renommée à chaque réécriture. D'où une règle pour toute transformation : l'horloge d'un nœud construit est l'image, par cette transformation, de l'horloge du nœud dont il vient.
 

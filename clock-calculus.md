@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v61)
+subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v62)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -30,6 +30,7 @@ language: en
 - **Values and laws** — what an exit is worth, and what can be rewritten.
 - **Examples** — six short programs.
 - **In the compiler** — the clock in the algebraic signature, and the state of the prototype.
+  - **Computation zones** — where each computation is executed: the scheduling, the detour, the rank.
 - **Decisions** — taken, pending.
 :::
 
@@ -40,7 +41,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v51) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v61) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v62) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -265,7 +266,7 @@ The recursive composition writes its feedback loop with the current clock: for A
 
 | Primitive | Cadence | Nature | Sampling rate seen inside |
 | :--- | :--- | :--- | :--- |
-| `ondemand(C)(h)` | h, worth 0 or 1 | selection | SR |
+| `ondemand(C)(h)` | int(h), the demand h being in [0, 1] | selection | SR |
 | `downsampling(C)(N)` | 1 one instant out of N, 0 otherwise | selection | SR / N |
 | `upsampling(C)(N)` | N | subdivision | N · SR |
 
@@ -405,6 +406,7 @@ The axioms give the root clock to constants, sliders and the cadences of the bas
 
 - **The rules verify, they do not infer.** Once the propagation has succeeded, their visibility conditions cannot fail any more: under the current clock k, every signal read has an ancestor of k as its clock. This is an invariant that each transformation must preserve; its verification is a certification obligation. **[D]**
 - **The cadence must be a non-negative integer**, and a selection or a subdivision for a region of the language. If the proof fails, certification fails: there is no fallback, since a cadence corrected silently would change the number of executions of a region. **[D]**
+- **The demand of an `ondemand` is a signal in [0, 1], integer or real.** The compiler checks that interval, which must hold for all time, and converts a real demand to an integer itself: a button is written as it is. **[D]** A toggle `(1-_)~_` is refused today: its interval [0, 1] is only established over the horizon of the analysis; it is written `(1-_)~_ : !=(0)`.
 
 # Values and laws
 
@@ -489,7 +491,45 @@ Clock ::= Root
 
 Each algebra receives the clock with its cadences already interpreted in its own domain: the tree algebra rebuilds the clock term, the interval algebra gets the intervals of the cadences, the nature algebra does nothing with them. The identity of a clock exists only at the level of trees.
 
-In scalar code a region is nested in the loop of its parent: an `if (h)` for an `ondemand`, a `for (j < N)` for an `upsampling`. An operation with a clock runs on its clock, without choice; an operation without memory may run on its clock or on any descendant clock where it is read. A separate loop per clock, for the vector mode, comes later.
+## Computation zones
+
+The clock rules say on which clock a signal is computed. The computations are then put in **zones**: a zone is a set of computations of one clock that the code executes in one piece, at each instant of that clock. It is the body of an `if` for a selection, of a `for` for a subdivision. The compiler already puts computations in three zones, the initialisation, the block and the loop over the samples; derived clocks add zones nested in that loop. The scheduling has four steps.
+
+1. **Place.** Each signal goes in a zone of its clock. Zones are nested as clocks are.
+2. **Link.** In a zone, the dependencies are the immediate dependencies between its signals; a delayed read is not one. Seen from the zone that contains it, a zone counts for a single node: it depends on its cadence and on the signals of the parent it reads, and an exit `Up(c, y)` read by the parent depends on it.
+3. **Order.** Each zone is sorted alone, topologically.
+4. **Emit.** The code of a zone follows that order; at the node of a child zone, its block is emitted.
+
+A clock usually has one zone. It needs several when, in one instant, a computation must leave the zone, go through a computation of the parent and come back: a **detour**. In `ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h)`, A and B are on the same clock, and the filter, an operation of the parent, runs at each sample between them:
+
+```cpp
+for (int i = 0; i < count; i++) {
+    h = …;
+    if (h) { a = …; u = a; }           // zone of c, rank 0
+    f = u + 0.5 * f1;                   // the filter, in the zone of S
+    if (h) { b = … f …; v = b; }       // zone of c, rank 1
+    output0[i] = v;
+    f1 = f;
+}
+```
+
+The **rank** of a signal in a clock c is the number of detours needed to compute it. Like the clock, it is found by rules, one for each kind of signal, and it is defined for every signal of the program, of the clock c or not: the detour is carried by the signals of the parent.
+
+| Signal | Rank in c |
+| :--- | :--- |
+| constant, slider, input | 0 |
+| operation without memory | the largest rank of its arguments |
+| exit `Up(c, y)` | rank of y, plus 1 |
+| exit `Up(d, y)` of another clock | the largest of the ranks of y and of d |
+| operation with a clock d | the largest of the rank of d and of the ranks of the arguments read at the current instant |
+| `Proj(i, W)` | the rank of its definition |
+| clock p · r | the largest of the ranks of p and of r |
+
+Only the exit of c adds a detour, and a delayed read carries none: a `mem` between two regions makes no detour. **[D]** The zone of a signal is given by its clock and by its ranks, in that clock and in each of its ancestors; this gives the smallest number of zones. Two regions that do not depend on each other, or of which one reads the exit of the other with no computation of the parent in between, share one zone.
+
+For a selection the cut into zones is free: read from its own clock, the exit of a selection is the signal itself. For a subdivision it carries a meaning: the exit read back is the value of the last sub-instant, so that two zones of different ranks are two successive loops.
+
+Each clock has its own count of instants, and its delay lines advance at the end of its instant. A line belongs to the clock of the operation that reads the past, not to the clock of the delayed signal. An exit costs one variable, which keeps the last value computed.
 
 **State of the prototype.** The prototype is in the repository `orlarey/faust-ondemand`, branch `ondemand-prototype`, on top of `master-dev-certification-7`.
 
@@ -500,7 +540,7 @@ In scalar code a region is nested in the loop of its parent: an `if (h)` for an 
 | B5 | current clock in the propagation, the exit `Up`, the rule of the region for `ondemand` | done: the propagated trees are those of the interpreter |
 | C | clock rules checked by the compiler after the propagation and after the normal form, and on request after each pass | done: every program of the corpus, wrapped in an `ondemand`, keeps its clocks through the normal form |
 | D | a cadence simplified to 1 makes no region; the obligation (clk), read on the type of the cadence in the normal form | done: a comparison is proved, a real signal or an unbounded integer is refused |
-| E | scalar code of an `ondemand` | to do |
+| E | scalar code of an `ondemand` (`-lang ocpp`): zones, guards, exits, delay lines per clock | done: the corpus wrapped in regions gives its reference responses |
 | then | `framed`, `upsampling` and `downsampling` | front end only |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
