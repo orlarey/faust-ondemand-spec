@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v59
+subtitle: Spécification, brouillon v60
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1077,8 +1077,6 @@ Une région d'horloge est un nœud du graphe de son parent : la section suivante
 
 ## Les zones de calcul
 
-*Cette section est une proposition, à valider.*
-
 Les règles d'horloge disent sur quelle horloge un signal est calculé. Il reste à ranger les calculs dans des **zones**. Une zone est un ensemble de calculs d'une même horloge c que le code exécute d'un seul tenant, à chaque instant de c : le corps d'un `if` pour une sélection, celui d'un `for` pour une subdivision. Le compilateur range déjà les calculs dans trois zones, l'initialisation, le bloc et la boucle d'échantillons ; les horloges dérivées en ajoutent, emboîtées dans cette boucle.
 
 L'ordonnancement a quatre étapes.
@@ -1295,6 +1293,10 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - Une fois la propagation réussie, les règles d'horloge vérifient un invariant que chaque transformation doit préserver ; sa vérification est une obligation de certification, et une violation est un défaut du compilateur.
 - Une transformation réécrit toutes les occurrences d'une horloge de la même façon : l'horloge d'un nœud qu'elle construit est l'image de l'horloge du nœud dont il vient.
 - Les projections d'un groupe partagent une horloge, la plus profonde de celles de ses définitions. Un groupe récursif ne porte pas d'horloge : c'est le `Mem` qui ferme sa boucle qui la porte, dès que cette boucle est effectivement lue.
+- Les calculs sont rangés dans des zones par un ordonnancement en quatre étapes : placer, relier, ordonner, émettre. Une zone est un ensemble de calculs d'une même horloge exécutés d'un seul tenant ; vue de la zone qui la contient, elle compte pour un seul nœud.
+- Une horloge demande plusieurs zones quand un calcul doit, dans le même instant, sortir de la zone, passer par un calcul du parent et y revenir. Le rang d'un signal dans une horloge compte ces détours ; il se trouve par des règles, comme l'horloge, la sortie de cette horloge étant la seule à en ajouter un.
+- La zone d'un signal est donnée par son horloge et par ses rangs, dans cette horloge et dans ses ancêtres. C'est le plus petit nombre de zones.
+- Lue depuis sa propre horloge ou une horloge descendante, la sortie d'une sélection se réécrit en son signal. Celle d'une subdivision non : ses zones de rangs différents sont des boucles successives.
 - Spécifier d'abord ; l'implémentation dans `master-dev` attend sa bascule. Entre-temps, un prototype dans un dépôt à part éprouve la spécification.
 
 ## En attente
@@ -1306,6 +1308,5 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## Ouvertes
 
-- **Les zones de calcul.** La section du même nom est une proposition : l'ordonnancement en quatre étapes, le détour, les règles du rang, la zone d'un signal donnée par son horloge et ses rangs, la réécriture d'une sortie relue depuis une sélection. À valider avant la génération du code d'un `ondemand`.
 - **Un signal partagé par deux zones d'une subdivision.** Deux boucles successives d'une même horloge ne peuvent pas lire le même signal au même sous-instant : la première est achevée quand la seconde commence. Il faut le dupliquer, état compris, ou le garder dans un tampon de N valeurs. À trancher pour `upsampling`.
 - **La demande d'un `ondemand` doit-elle être écrite par l'utilisateur comme un entier de [0, 1] ?** L'obligation (clk), appliquée telle quelle, refuse `ondemand(C)(button("go"))` : un bouton est un signal réel. Elle refuse aussi une bascule `(1-_)~_`, dont l'intervalle n'est pas prouvé pour tous les instants. L'utilisateur doit écrire `button("go") != 0`. L'autre possibilité est que la règle de la région d'`ondemand` écrive elle-même la comparaison : ⟦`ondemand(C)`⟧ₖ(h, x…) prendrait l'horloge k · (h ≠ 0). Ce ne serait pas corriger une cadence en silence, mais définir la demande comme « h est non nul » ; toute demande serait alors prouvée par construction, et un bouton ou une bascule s'écriraient directement. La cadence d'un `upsampling` ou d'un `downsampling`, elle, resterait un entier constant écrit par l'utilisateur.
