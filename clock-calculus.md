@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v56)
+subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v57)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -40,7 +40,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v51) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v56) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v57) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -499,7 +499,7 @@ In scalar code a region is nested in the loop of its parent: an `if (h)` for an 
 | B1–B4 | clocks as trees; `Mem`, `Delay`, `Prefix`, `Fir`, `Iir`, `Irm`, `Waveform` and `WRTbl` carry their clock | done: emitted code identical for programs without region |
 | B5 | current clock in the propagation, the exit `Up`, the rule of the region for `ondemand` | done: the propagated trees are those of the interpreter |
 | C | clock rules checked by the compiler after the propagation and after the normal form, and on request after each pass | done: every program of the corpus, wrapped in an `ondemand`, keeps its clocks through the normal form |
-| D | value attributes of `Up` in the normal form; the obligation (clk) on the cadences | to do |
+| D | a cadence simplified to 1 makes no region; the obligation (clk), read on the type of the cadence in the normal form | done: a comparison is proved, a real signal or an unbounded integer is refused |
 | E | scalar code of an `ondemand` | to do |
 | then | `framed`, `upsampling` and `downsampling` | front end only |
 

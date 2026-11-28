@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v56
+subtitle: Spécification, brouillon v57
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1104,9 +1104,15 @@ La propagation d'`ondemand`
 :   L'horloge courante, la sortie `Up` et la règle de la région. Les arbres propagés sont ceux de l'interpréteur. La propagation refuse encore `upsampling`, `downsampling` et `framed`.
 
 Les règles d'horloge
-:   Le compilateur les vérifie après la propagation et après la forme normale, et sur demande après chaque passe. L'horloge d'un groupe récursif est trouvée par itération : chaque groupe part de l'horloge racine, et prend à chaque tour la plus profonde des horloges de ses définitions, jusqu'à stabilité ; le dernier tour est la dérivation.
+:   Le compilateur les vérifie après la propagation et après la forme normale, et sur demande après chaque passe. L'horloge d'un groupe récursif est évaluée comme le dit « Les groupes récursifs » : un premier tour juge les définitions sous l'hypothèse de l'horloge racine et donne au groupe la plus profonde de leurs horloges ; un second tour, sous l'horloge trouvée, fait le contrôle de visibilité et est la dérivation. Chaque signal est jugé une fois par tour.
 
-Les générateurs de code refusent encore un programme qui a une région. Restent à faire : les attributs de valeur de `Up` et l'obligation (clk) sur la forme normale, le code scalaire d'un `ondemand`, puis `framed`, `upsampling` et `downsampling`. Deux écarts avec ce document : un générateur de table reste sur l'horloge des échantillons, l'horloge propre à une table n'étant pas introduite ; une fonction étrangère sans argument ne porte pas encore son horloge, et est refusée dans une région.
+La cadence simplifiée en 1
+:   Quand la forme normale simplifie la cadence d'une région en la constante 1, l'horloge de la région devient son parent, et la sortie disparaît avec elle : `ondemand(_')(_ <: ==)` est `_'`. La décision est prise sur les cadences, avant que l'horloge soit écrite : une fois écrite p, la sortie serait lue comme celle de p vers son propre parent.
+
+L'obligation (clk)
+:   Elle est lue sur le type de la cadence dans la forme normale : un entier, dont l'intervalle vaut pour tous les instants et tient dans [0, 1]. Quand la preuve échoue, la compilation échoue. Sont prouvées une comparaison, un entier borné par `max(0) : min(1)`, la constante 0. Sont refusés un signal réel (un bouton, une entrée audio), un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)` ou `button("go") != 0`.
+
+Les générateurs de code refusent encore un programme qui a une région. Restent à faire : le code scalaire d'un `ondemand`, puis `framed`, `upsampling` et `downsampling`. Deux écarts avec ce document : un générateur de table reste sur l'horloge des échantillons, l'horloge propre à une table n'étant pas introduite ; une fonction étrangère sans argument ne porte pas encore son horloge, et est refusée dans une région.
 
 **Ce que les règles d'horloge ont trouvé.** Appliquées au corpus enrobé, elles ont révélé trois défauts du prototype, tous de la même espèce. L'identité d'une horloge est une identité d'arbre, et la cadence qu'elle porte est un signal, que chaque transformation réécrit comme les autres. Une transformation qui réécrit une occurrence d'une horloge et en laisse une autre intacte sépare donc une opération de sa région : l'opération porte l'ancienne horloge, sa sortie la nouvelle. Les trois cas étaient un repli de constantes fait sur un seul nœud pendant la propagation, et deux réécritures de la forme normale qui donnaient au nœud construit l'horloge du nœud d'origine au lieu de son image. Une cadence récursive les montre aussitôt, parce qu'une récursion est renommée à chaque réécriture. D'où une règle pour toute transformation : l'horloge d'un nœud construit est l'image, par cette transformation, de l'horloge du nœud dont il vient.
 
@@ -1160,4 +1166,4 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## Ouvertes
 
-Aucune pour l'instant.
+- **La demande d'un `ondemand` doit-elle être écrite par l'utilisateur comme un entier de [0, 1] ?** L'obligation (clk), appliquée telle quelle, refuse `ondemand(C)(button("go"))` : un bouton est un signal réel. Elle refuse aussi une bascule `(1-_)~_`, dont l'intervalle n'est pas prouvé pour tous les instants. L'utilisateur doit écrire `button("go") != 0`. L'autre possibilité est que la règle de la région d'`ondemand` écrive elle-même la comparaison : ⟦`ondemand(C)`⟧ₖ(h, x…) prendrait l'horloge k · (h ≠ 0). Ce ne serait pas corriger une cadence en silence, mais définir la demande comme « h est non nul » ; toute demande serait alors prouvée par construction, et un bouton ou une bascule s'écriraient directement. La cadence d'un `upsampling` ou d'un `downsampling`, elle, resterait un entier constant écrit par l'utilisateur.
