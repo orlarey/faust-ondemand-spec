@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v62
+subtitle: Spécification, brouillon v63
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1248,12 +1248,26 @@ La cadence simplifiée en 1
 :   Quand la forme normale simplifie la cadence d'une région en la constante 1, l'horloge de la région devient son parent, et la sortie disparaît avec elle : `ondemand(_')(_ <: ==)` est `_'`. La décision est prise sur les cadences, avant que l'horloge soit écrite : une fois écrite p, la sortie serait lue comme celle de p vers son propre parent.
 
 L'obligation (clk)
-:   Elle est lue sur le type de la demande dans la forme normale : son intervalle doit valoir pour tous les instants et tenir dans [0, 1]. La règle de la région d'`ondemand` écrit la cadence int(h), que la forme normale réduit à h quand h est entier. Quand la preuve échoue, la compilation échoue. Sont prouvés un bouton, une comparaison, un signal borné par `max(0) : min(1)`, la constante 0. Sont refusés une entrée audio, un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)`.
+:   Elle est lue sur le type de la demande dans la forme normale : son intervalle doit valoir pour tous les instants et tenir dans [0, 1]. La règle de la région d'`ondemand` écrit la cadence int(h), que la forme normale réduit à h quand h est entier. Quand la preuve échoue, la compilation échoue. Sont prouvés un bouton, une comparaison, un signal borné par `max(0) : min(1)`, la constante 0. Sont refusés une entrée audio, un entier non borné, la constante 2, et la récursion `(1-_)~_` : son intervalle [0, 1] n'est établi que sur l'horizon de l'analyse, pas pour tous les instants. Il suffit d'écrire la comparaison, `(1-_)~_ : !=(0)`, ou la bascule `==(0) ~ _`. Ce refus est un manque de l'analyse d'intervalles, dans son traitement d'un `Iir` entier : la même bascule en réel, `(0.5-_)~_`, est prouvée. Il est noté pour la lignée de certification ; un contrôle d'invariant inductif le lèverait.
 
 Le code scalaire d'un `ondemand`
 :   Le générateur `-lang ocpp`, en mode scalaire, compile la région d'un `ondemand` selon « Les zones de calcul ». Chaque horloge dérivée a une garde, une variable calculée une fois par échantillon à partir de sa cadence et de la garde de son parent ; le corps d'une zone est le bloc d'un `if` sur cette garde. La sortie `Up(c, y)` est une variable qui garde la dernière valeur calculée, affectée dans la région ; vue du parent c'est un signal comme un autre, qui peut y avoir sa ligne à retard. Une ligne à retard avance avec son horloge, et les lignes en anneau sont indexées par un compteur d'instants propre à l'horloge. Là où une opération de l'horloge c lit le passé d'un signal x d'une autre horloge, la vue est écrite, `Delay(c, x, 0)` : sa ligne est remplie aux instants de c. Le corpus enrobé rend ses réponses de référence dans les trois enrobages d'`ondemand` : deux copies du programme dans deux régions (104 programmes), une région qui s'exécute un échantillon sur deux (103), une région de cadence 1 (104, et le même code que sans région). Huit petits programmes couvrent ce que le corpus n'atteint pas : une région dans une région, un détour par un filtre du parent, une sortie retardée au dehors, un signal du dehors retardé dedans, un long retard, une récursion à travers la frontière, deux horloges, un bouton.
 
-Les autres générateurs et les modes vectoriels refusent encore un programme qui a une région. Restent à faire : `framed`, `upsampling` et `downsampling`. Deux points de « Les zones de calcul » ne sont pas réalisés, sans effet sur les valeurs calculées : la sortie d'une sélection relue depuis sa propre horloge n'est pas réécrite en son signal, les deux zones qui en résultent étant de toute façon émises sous la même garde ; une opération sans mémoire reste dans une zone de son horloge.
+`framed`, par sa définition
+:   La propagation écrit `framed(n, m, C)` avec les opérations qui existent, selon « L'équivalence avec les autres opérations » : l'échantillon j d'une entrée x est `Delay(p, x, k−1−j)` vu de l'horloge des trames, et une sortie est, à l'instant t, la sortie `Up` du résultat j = (t + 1) mod k, choisie par la phase. La cadence des trames est lue sur cette phase, un compteur modulo k écrit sur l'horloge courante. Un circuit `framed` est alors compilé comme un `ondemand`. Six programmes le vérifient contre un modèle qui suit la définition : trames rendues telles quelles, trames renversées, deux entrées, un état dans le corps, des trames dans un `ondemand`, un `ondemand` dans le corps d'une trame.
+
+Ce n'est pas encore la compilation par deux tampons de trame. Mesuré sur `framed(1, 1, par(i, k, _))`, en `-double`, avec g++ 13.3 `-O3` (le retard simple `@(1023)` coûte 0,8 ns par échantillon sur la même machine) :
+
+| k | compilation | code émis | par échantillon, blocs de 4096 | par échantillon, blocs de 64 |
+| ---: | ---: | ---: | ---: | ---: |
+| 16 | 0,02 s | 7 Ko | 1,8 ns | 1,9 ns |
+| 64 | 0,04 s | 13 Ko | 3,0 ns | 2,5 ns |
+| 256 | 0,15 s | 42 Ko | 2,6 ns | 2,7 ns |
+| 1024 | 1,2 s | 159 Ko | 5,6 ns | 11,4 ns |
+
+Le coût par échantillon ne croît pas comme k : les k lectures de la ligne d'entrée n'ont lieu qu'une fois par trame, et le compilateur C++ fait de la sélection par phase un aiguillage. Ce qui croît avec k est la taille du code, et un coût par bloc : chaque sortie `Up` est une variable, copiée à l'entrée et à la sortie de chaque appel, soit 2k copies par bloc, ce qui se voit pour k = 1024 avec des blocs de 64. Deux tampons de trame, des tableaux de l'objet, supprimeraient ces copies et ramèneraient le code à une taille constante.
+
+Les autres générateurs et les modes vectoriels refusent encore un programme qui a une région. Restent à faire : les deux tampons de trame de `framed`, puis `upsampling` et `downsampling`. Deux points de « Les zones de calcul » ne sont pas réalisés, sans effet sur les valeurs calculées : la sortie d'une sélection relue depuis sa propre horloge n'est pas réécrite en son signal, les deux zones qui en résultent étant de toute façon émises sous la même garde ; une opération sans mémoire reste dans une zone de son horloge.
 
 **Ce que les règles d'horloge ont trouvé.** Appliquées au corpus enrobé, elles ont révélé trois défauts du prototype, tous de la même espèce. L'identité d'une horloge est une identité d'arbre, et la cadence qu'elle porte est un signal, que chaque transformation réécrit comme les autres. Une transformation qui réécrit une occurrence d'une horloge et en laisse une autre intacte sépare donc une opération de sa région : l'opération porte l'ancienne horloge, sa sortie la nouvelle. Les trois cas étaient un repli de constantes fait sur un seul nœud pendant la propagation, et deux réécritures de la forme normale qui donnaient au nœud construit l'horloge du nœud d'origine au lieu de son image. Une cadence récursive les montre aussitôt, parce qu'une récursion est renommée à chaque réécriture. D'où une règle pour toute transformation : l'horloge d'un nœud construit est l'image, par cette transformation, de l'horloge du nœud dont il vient.
 
@@ -1305,7 +1319,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## En attente
 
-- La mesure de la taille du code du corps d'un `framed` quand la trame grandit, et l'écriture d'un exemple spectral à trames qui se chevauchent.
+- Les deux tampons de trame de `framed`, à la place de sa compilation par sa définition : la mesure est dans « État de l'implémentation ». L'écriture d'un exemple spectral à trames qui se chevauchent.
 - Les règles du domaine d'horizon (encadrements, horizon d'une horloge, conversions de la vue et de la sortie) sont proposées ; elles sont à valider contre `HorizonAlgebra` lors de l'implémentation.
 - La vectorisation des régions : une boucle par horloge (voir « Où le code est exécuté »). À réaliser après le mode scalaire.
 - La primitive `switch(C₀, …, Cₘ₋₁)`, à introduire à terme, pour le code et pour l'intervalle de sa sortie. Même traitement : le calcul la définit par traduction (voir les exemples).

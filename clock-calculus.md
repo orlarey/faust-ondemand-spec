@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v62)
+subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v63)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -41,7 +41,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v51) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v62) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v63) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -541,7 +541,8 @@ Each clock has its own count of instants, and its delay lines advance at the end
 | C | clock rules checked by the compiler after the propagation and after the normal form, and on request after each pass | done: every program of the corpus, wrapped in an `ondemand`, keeps its clocks through the normal form |
 | D | a cadence simplified to 1 makes no region; the obligation (clk), read on the type of the cadence in the normal form | done: a comparison is proved, a real signal or an unbounded integer is refused |
 | E | scalar code of an `ondemand` (`-lang ocpp`): zones, guards, exits, delay lines per clock | done: the corpus wrapped in regions gives its reference responses |
-| then | `framed`, `upsampling` and `downsampling` | front end only |
+| F1 | `framed`, propagated by its definition (a delay per sample of a frame, an exit per result) | done: six programs give the samples of their model; the two frame buffers remain |
+| then | `upsampling` and `downsampling` | front end only |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
 
