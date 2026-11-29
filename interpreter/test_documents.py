@@ -769,6 +769,31 @@ class Zones(unittest.TestCase):
         define(W, [op("+", a, delay(c, proj(0, W), const(1)))])
         self.assertEqual(Run(blocks=[4]).seen(up(c, proj(0, W)), S, 4), [3, 10, 21, 36])
 
+    def test_signal_read_by_two_loops(self):
+        # upsampling(ramp)(2) : (+ ~ *(0.5)) : upsampling(+(ramp) : + ~ _)(2) : the two regions have
+        # one clock, and their two ramps are one signal, of rank 0, that the second region,
+        # of rank 1, reads at each sub-instant. The semantics gives its values : the ramp is
+        # worth n + 1 at the instant n of the clock, whatever loop computes it.
+        c = derive(S, const(2))
+        body = seq(par(WIRE, RAMP), ADD, self.ACC)
+        P = Program(seq(apply(upsampling(RAMP), num(2)), ONE_POLE, apply(upsampling(body), num(2))))
+        (out,) = P.outputs
+        ramps = {x for x in cone([out]) if x.tag == "proj" and clock(x) is c and rank(x, c) == 0}
+        self.assertEqual(len(ramps), 1)  # one signal for the two regions
+        self.assertEqual(rank(out.args[1], c), 1)
+        a = f = acc = 0
+        expected = []
+        for t in range(8):
+            values = []
+            for _ in range(2):
+                a += 1
+                values.append(a)
+            f = a + 0.5 * f
+            for r in values:
+                acc += f + r
+            expected.append(acc)
+        self.assertEqual(P.run(8), [expected])
+
     def test_nested(self):
         # ondemand(ondemand(A)(h2) : B)(h) : the exit of the inner region is no detour for c
         inner = seq(par(ondemand(RAMP)), self.ACC)
