@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v68)
+subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v69)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -31,6 +31,7 @@ language: en
 - **Examples** — six short programs.
 - **In the compiler** — the clock in the algebraic signature, and the state of the prototype.
   - **Computation zones** — where each computation is executed: the scheduling, one zone per clock, the rank as a check.
+  - **Vector mode** — one loop per zone, and the crossing from a zone to its parent by cadence.
 - **Decisions** — taken, pending.
 :::
 
@@ -41,7 +42,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v52) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v68) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v69) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -534,6 +535,16 @@ With clocks of occurrence it is 0 for every signal of c and of its descendants. 
 **What the occurrence removed.** With clocks identified by their parent and cadence only, two regions of the same cadence had one clock, and the same expression written in both was one signal needed in two places. The places had then to be separated again: ranks, several zones for one clock, two successive loops for one `upsampling`, a signal carried from one to the other, and two refused cases. All of it came from a clock that did not say the place.
 
 Each clock has its own count of instants, and its delay lines advance at the end of its instant. A line belongs to the clock of the operation that reads the past, not to the clock of the delayed signal. An exit costs one variable, which keeps the last value computed.
+
+## Vector mode
+
+The vector mode splits the computation into several loops that each run over the whole block and communicate through buffers. A loop runs over the instants of one clock, so it lies within one zone; the zones, convex with clocks of occurrence, are a hierarchy in the sense of `HIERARCHY-SPEC.md` (DirectedGraph), and within each zone the super-node partition and the loop fusion of `LOOPMERGING.md` (loop-splitting) apply as today. Crossing from a zone to its parent depends on the cadence:
+
+- **constant cadence N** (`upsampling`): separate loops over N·count instants; a view reads index j ÷ N, an exit takes index N·t + N − 1;
+- **periodic cadence** (`downsampling`): loops over about count ÷ N instants, with strides of N;
+- **variable cadence** (`ondemand`): **[D]** by default the *nested* form, the region under an `if` in a loop of its parent, correct in every case and mandatory when a recursion crosses the boundary; the *compacted* form, where the parent collects the instants of the region (π and done) and the region runs over them without a test, is an optimisation for heavy regions.
+
+A demand at block rate, from a button or a checkbox, is the first case to optimise: the region runs at all the instants of a block or at none, the test leaves the loop, a disabled module costs nothing and an enabled one runs in full loops. It is the case of a modular synthesiser, where many modules are present and few are used.
 
 **State of the prototype.** The prototype is in the repository `orlarey/faust-ondemand`, branch `ondemand-prototype`, on top of `master-dev-certification-7`.
 

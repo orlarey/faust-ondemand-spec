@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v68
+subtitle: Spécification, brouillon v69
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -53,7 +53,7 @@ language: fr
   - **Les groupes récursifs** — ils ne portent pas d'horloge, et leur horloge n'est pas un point fixe.
 - **Où le code est exécuté** — horloge d'un signal et horloge d'exécution.
   - **Les zones de calcul** — ranger les calculs dans des zones : l'ordonnancement, une zone par horloge, le rang comme vérification.
-  - **Une boucle par horloge** — ce que le calcul permet au mode vectoriel.
+  - **Le mode vectoriel des régions** — les zones, le découpage en boucles, et le passage d'une zone à l'autre selon la cadence.
 - **État de l'implémentation** — le prototype, son juge et ses tests.
 - **Décisions et questions** — ce qui est pris, en attente, ouvert.
 :::
@@ -1206,15 +1206,65 @@ Sig ::= Zone(Clock, y1, …, yn)
 
 **Une latitude.** Placer un signal dans une zone de son horloge est le choix le plus simple. Une opération sans mémoire peut aussi descendre dans la zone de ses lecteurs, quand ils sont tous dans une même zone fille : c'est l'appel par nécessité des puces du début de ce chapitre, et une optimisation à faire ensuite.
 
-## Une boucle par horloge
+## Le mode vectoriel des régions
 
-Dans le code scalaire, une région est emboîtée dans la boucle de son parent : un `if (h)` pour un `ondemand`, un `for (j < N)` pour un `upsampling`. Le calcul permet une autre forme, celle du mode `-vec` : une boucle séparée par horloge.
+Dans le code scalaire, une région est emboîtée dans la boucle de son parent : un `if (h)` pour un `ondemand`, un `for (j < N)` pour un `upsampling`. Le mode vectoriel découpe le calcul en plusieurs boucles, qui parcourent chacune le bloc entier et communiquent par des tampons ; chacune est simple, régulière, et le compilateur C++ peut la vectoriser. Cette section dit comment les régions s'y placent. Elle compose trois objets.
 
-- **Une horloge se prête à une boucle par bloc.** Tous les signaux d'une horloge c partagent le même temps : ils peuvent être calculés par une boucle sur les instants de c écoulés pendant le bloc. La vue lit le tampon du parent à l'indice π(n) ; la sortie y écrit la valeur d'indice fait(t) − 1.
-- **Une cadence constante rend ces indices explicites.** C'est le cas de tout `upsampling`. Pour une cadence N, π(n) = n ÷ N et fait(t) − 1 = N·t + N − 1. La boucle de la région est régulière, sur un tampon N fois plus long, et vectorisable. Pour une cadence variable, il faudrait deux tampons d'indices remplis par la boucle du parent, ou garder la forme emboîtée.
-- **La séparation n'est pas toujours permise.** Si une récursion traverse la frontière, la région et son parent dépendent l'un de l'autre à chaque instant : ils restent dans la même boucle. C'est la règle actuelle du mode `-vec`, où une boucle est une composante fortement connexe du graphe des dépendances ; elle s'étend telle quelle.
+Les zones
+:   Données par les horloges (« Les zones de calcul ») : une zone par horloge, emboîtées comme les horloges. Avec les horloges d'occurrence, une zone est convexe dans le graphe instantané : aucun chemin n'en sort pour y revenir dans le même instant. C'est la condition d'un groupe dans la hiérarchie de `HIERARCHY-SPEC.md` (dépôt DirectedGraph) : une partie du graphe exécutable d'un bloc. Les zones forment donc une hiérarchie, la première.
 
-C'est ce que le calcul permet. La réalisation relève de la génération de code, et vient après le mode scalaire.
+Le découpage en boucles
+:   Dans chaque zone, la partition en super-nœuds (`superNodes.hh`) : les signaux matérialisés, leurs composantes fortement connexes, un quotient sans cycle ; puis la fusion, qui réunit des boucles quand elle y gagne (`LOOPMERGING.md`, dépôt loop-splitting). C'est la hiérarchie d'implémentation de `LE-GROUPEMENT-HIERARCHIQUE.md` (faust-migration).
+
+Le passage d'une zone à l'autre
+:   Une boucle parcourt les instants d'une seule horloge. Toute boucle tient donc dans une zone, et le passage d'une zone à sa zone parente se fait selon la cadence de l'horloge, comme suit.
+
+**Une cadence constante : une boucle séparée.** Une horloge de cadence N, celle d'un `upsampling`, a exactement N instants par instant du parent. Sa zone a ses propres boucles, sur N·count instants, et les indices se calculent : la vue de l'instant j de la région lit le tampon du parent à l'indice π(j) = j ÷ N ; la sortie de l'instant t du parent est la valeur d'indice fait(t) − 1 = N·t + N − 1. Les boucles de la région sont régulières, sur des tampons N fois plus longs.
+
+**Une cadence périodique : presque aussi régulière.** Les instants d'un `downsampling` par N sont espacés de N ; seule leur position dans le premier bloc dépend du compteur, lu une fois par bloc. Ses boucles parcourent environ count ÷ N instants, et ses indices sont des pas de N.
+
+**Une cadence variable : deux formes.** La demande d'un `ondemand` varie à l'exécution : sur un bloc, la région peut tourner 0 fois, quelques fois, ou à chaque instant, à des instants imprévisibles.
+
+Forme emboîtée
+:   La région ne forme pas de boucle à part : elle reste dans une boucle de son parent, sous un `if`, comme en mode scalaire. Elle lit ses entrées directement, `x[i]`, et écrit sa sortie, tenue, à chaque instant du parent. Elle est correcte dans tous les cas.
+
+Forme compactée
+:   La région a ses propres boucles, qui ne parcourent que ses instants, en trois étapes. Le parent repère les instants de la région : `idx[k] = i` pour chacun, et `done[i]` le nombre de ceux qui ont eu lieu ; ce sont les fonctions π et fait de `clocks.md`. La région tourne sur ses k instants, sans test, en lisant ses entrées par `x[idx[j]]`. Les sorties sont remises sur les instants du parent, `out[i] = y[done[i] − 1]`, ou la dernière valeur du bloc précédent quand `done[i]` est nul.
+
+```cpp
+k = 0;                                             // 1. les instants de la région
+for (i = 0; i < count; i++) { if (h[i]) idx[k++] = i; done[i] = k; }
+for (j = 0; j < k; j++) y[j] = … x[idx[j]] …;      // 2. la région, sur ses k instants
+for (i = 0; i < count; i++)                        // 3. les sorties, tenues
+    out[i] = (done[i] > 0) ? y[done[i] - 1] : last;
+```
+
+```tsv
+	forme emboîtée	forme compactée
+travail de la région	un test par instant du parent, le calcul aux instants demandés	le calcul aux seuls instants demandés, sans test
+vectorisation du corps	non : il est sous un if, dans une boucle du parent	oui : ses boucles sont régulières
+découpage du corps	non	oui : super-nœuds et fusion s'y appliquent
+tampons en plus	aucun	deux tableaux d'indices, et les tampons de la région
+lecture des entrées	directe	indirecte, par idx
+récursion à travers la frontière	permise	interdite : la région et son parent forment une composante fortement connexe
+```
+
+**[D]** La forme emboîtée est celle par défaut : elle est correcte dans tous les cas, et elle est obligatoire quand une récursion traverse la frontière, la région et son parent dépendant alors l'un de l'autre à chaque instant. C'est la règle actuelle du mode `-vec`, où une boucle est une composante fortement connexe ; elle s'étend telle quelle. La forme compactée est une optimisation, à choisir quand la région est assez lourde pour gagner à être vectorisée ou découpée, et à mesurer comme les autres options de découpage.
+
+**Une demande au rythme du bloc.** Un cas sera à optimiser en premier : l'`ondemand` qui allume ou éteint des parties d'un programme plus gros, pour ne calculer que ce qui sert. Dans un synthé modulaire, de nombreux modules sont présents, et seuls quelques-uns sont utilisés. La demande vient alors d'un bouton ou d'une case à cocher : elle ne change qu'entre deux blocs, et le typage le sait (sa variabilité est celle du bloc). La région tourne alors à tous les instants du bloc, ou à aucun. Le test sort de la boucle : un module éteint ne coûte rien, ses sorties gardent leur dernière valeur, et un module allumé tourne en boucles pleines, sans indices, comme le reste du programme.
+
+```cpp
+if (h) {                                           // une fois par bloc
+    for (i = 0; i < count; i++) y[i] = … x[i] …;  // la région, en boucles pleines
+    last = y[count - 1];
+} else {
+    for (i = 0; i < count; i++) y[i] = last;       // ou rien, si la sortie est lue tenue
+}
+```
+
+C'est la forme compactée dans son cas le plus simple, k vaut 0 ou count, sans tableau d'indices. La même sortie du test hors de la boucle vaut en mode scalaire.
+
+C'est ce que le calcul permet. La réalisation suit l'ordre de cette section : les boucles séparées d'abord, pour `upsampling` et `downsampling`, avec la forme emboîtée pour `ondemand` ; puis la demande au rythme du bloc ; puis la forme compactée.
 
 # État de l'implémentation
 
@@ -1310,6 +1360,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - Une transformation réécrit toutes les occurrences d'une horloge de la même façon : l'horloge d'un nœud qu'elle construit est l'image de l'horloge du nœud dont il vient.
 - Les projections d'un groupe partagent une horloge, la plus profonde de celles de ses définitions. Un groupe récursif ne porte pas d'horloge : c'est le `Mem` qui ferme sa boucle qui la porte, dès que cette boucle est effectivement lue.
 - La demande d'un `ondemand` est un signal de l'intervalle [0, 1], entier ou flottant. Le compilateur vérifie cet intervalle, et convertit lui-même une demande flottante en entier : un bouton s'écrit directement. Quand l'intervalle n'est pas prouvé pour tous les instants, la compilation échoue ; c'est le cas de la bascule `(1-_)~_`, qu'il faut écrire `(1-_)~_ : !=(0)`.
+- En mode vectoriel, une boucle parcourt les instants d'une seule horloge et tient dans une zone. Une cadence constante ou périodique donne des boucles séparées ; un `ondemand` est emboîté par défaut, sous un `if` dans une boucle de son parent, et sa forme compactée est une optimisation, interdite quand une récursion traverse sa frontière.
 - Les calculs sont rangés dans des zones par un ordonnancement en quatre étapes : placer, relier, ordonner, émettre. Une zone est un ensemble de calculs d'une même horloge exécutés d'un seul tenant ; vue de la zone qui la contient, elle compte pour un seul nœud.
 - Chaque horloge a une seule zone : l'horloge d'une région étant celle de son occurrence, aucun chemin ne sort d'une horloge pour y revenir dans le même instant. La zone d'un signal est son horloge. Le rang, trouvé par des règles, est une vérification : il vaut 0 pour tout signal de son horloge.
 - Spécifier d'abord ; l'implémentation dans `master-dev` attend sa bascule. Entre-temps, un prototype dans un dépôt à part éprouve la spécification.
@@ -1318,7 +1369,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 - L'écriture d'un exemple spectral à trames qui se chevauchent.
 - Les règles du domaine d'horizon (encadrements, horizon d'une horloge, conversions de la vue et de la sortie) sont proposées ; elles sont à valider contre `HorizonAlgebra` lors de l'implémentation.
-- La vectorisation des régions : une boucle par horloge (voir « Où le code est exécuté »). À réaliser après le mode scalaire.
+- Le mode vectoriel des régions (voir « Le mode vectoriel des régions ») : les boucles séparées d'une cadence constante ou périodique, la forme emboîtée de l'`ondemand`, puis la demande au rythme du bloc, puis la forme compactée.
 - La primitive `switch(C₀, …, Cₘ₋₁)`, à introduire à terme, pour le code et pour l'intervalle de sa sortie. Même traitement : le calcul la définit par traduction (voir les exemples).
 
 ## Ouvertes
