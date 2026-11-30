@@ -70,11 +70,23 @@ def is_const(s, v=None):
     return s.tag == "const" and (v is None or s.args[0] == v)
 
 
-def derive(p, r):
-    """p · r, normalised: the cadence 1 is neutral, p · 1 = p."""
+def derive(p, r, occurrence=None):
+    """p · r, normalised: the cadence 1 is neutral, p · 1 = p.
+
+    The occurrence names the place that the clock is the clock of : the application of a
+    region to its inputs, numbered by the propagation. Two regions of the same parent and
+    of the same cadence have the same instants, but two clocks : the computations of each
+    one are made in its own place. A clock built by hand, for the laws, has none."""
     if is_const(r, 1):
         return p
-    return node("derive", p, r)
+    if occurrence is None:
+        return node("derive", p, r)
+    return node("derive", p, r, occurrence)
+
+
+def occurrence(c):
+    """The occurrence of a clock, None for a clock that has none"""
+    return c.args[2] if (c.tag == "derive" and len(c.args) > 2) else None
 
 
 def parent(c):
@@ -473,7 +485,7 @@ def unexit(signals):
         return rw(x)
 
     def rw_clock(d):
-        return d if d is ROOT else derive(rw_clock(parent(d)), rw(cadence(d)))
+        return d if d is ROOT else derive(rw_clock(parent(d)), rw(cadence(d)), occurrence(d))
 
     def rw(x):
         if not isinstance(x, Node):
@@ -848,6 +860,13 @@ class Propagation:
 
     _memo = {}
     _counters = {}
+    _occurrences = [0]  # the number of the last occurrence of a region
+
+    def _occurrence(self):
+        """A new occurrence : the region applied to its inputs, propagated once (the memo
+        gives the same signals, and the same clock, to the same application)"""
+        self._occurrences[0] += 1
+        return self._occurrences[0]
 
     def __call__(self, C, k, sr, xs=()):
         xs = tuple(xs)
@@ -946,7 +965,7 @@ class Propagation:
                 r, inside = first, op("*", sr, first)
             else:  # 1 when the counter modulo N, written on the current clock, is worth 0
                 r, inside = op("==", self._modulo(k, N)[0], const(0)), op("/", sr, first)
-        c = derive(k, r)
+        c = derive(k, r, self._occurrence())
         if c is k:  # the constant cadence 1: no new clock, no exit
             return self(C, k, sr, xs)
         return tuple(up(c, y) for y in self(C, c, inside, xs))
@@ -958,7 +977,7 @@ class Propagation:
         if k == 1:
             return self(body, p, sr, xs)
         # the frame cadence of size k: 1 when t mod k = k − 1
-        c = derive(p, op("==", self._modulo(p, k)[1], const(0)))
+        c = derive(p, op("==", self._modulo(p, k)[1], const(0)), self._occurrence())
         ys = self(body, c, sr, [unbraid(c, x, j, k) for x in xs for j in range(k)])
         return tuple(braid(c, ys[b * k : b * k + k]) for b in range(m))
 
@@ -1030,8 +1049,8 @@ def show(x):
         return "⊤"
     if x is S:
         return "S"
-    if tag == "derive":
-        return "%s · %s" % (show(a[0]), show(a[1]))
+    if tag == "derive":  # the occurrence of a clock, when it has one, after its cadence
+        return "%s · %s%s" % (show(a[0]), show(a[1]), "" if len(a) < 3 else "#%d" % a[2])
     if tag == "const":
         return repr(a[0])
     if tag == "count":

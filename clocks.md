@@ -1,6 +1,6 @@
 ---
 title: Les horloges de Faust
-subtitle: Spécification, brouillon v51
+subtitle: Spécification, brouillon v52
 author: Yann Orlarey
 date: 15 novembre 2026
 document-style: article-a4
@@ -59,7 +59,7 @@ Toute horloge c a :
 - une **cadence**, cadence(c), qui donne un entier positif ou nul à chaque instant de son parent : cadence(c)(t) est le nombre d'instants de c qui ont lieu pendant l'instant t de parent(c). Elle vaut 0 aux instants négatifs du parent, avant qu'il ait commencé.
 :::
 
-Deux horloges sont **égales** quand elles ont le même parent et la même cadence. Ce document est le modèle mathématique : les cadences y sont comparées comme des fonctions. Dans le compilateur, où une cadence est un signal, seules sont utilisées les égalités que l'on reconnaît à l'identité des arbres après mise en forme normale ; c'est l'objet de `clocked-signals.md`. Deux arbres différents peuvent désigner la même fonction : le compilateur y voit alors deux horloges, qui ont les mêmes instants.
+Deux horloges sont **égales** quand elles ont le même parent et la même cadence. Ce document est le modèle mathématique : les cadences y sont comparées comme des fonctions. Dans le compilateur, où une cadence est un signal, seules sont utilisées les égalités que l'on reconnaît à l'identité des arbres après mise en forme normale ; c'est l'objet de `clocked-signals.md`. Deux arbres différents peuvent désigner la même fonction : le compilateur y voit alors deux horloges, qui ont les mêmes instants. De même, `clocked-signals.md` donne à l'horloge d'une région son occurrence, le lieu dont elle est l'horloge : deux régions de même parent et de même cadence y ont deux horloges, qui ont les mêmes instants. Ce document ne parle que des instants, et ne les distingue pas.
 
 ## Les cadences constantes
 

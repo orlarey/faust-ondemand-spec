@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v51) and clocked-signals.md (v66)
+subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v67)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -30,7 +30,7 @@ language: en
 - **Values and laws** — what an exit is worth, and what can be rewritten.
 - **Examples** — six short programs.
 - **In the compiler** — the clock in the algebraic signature, and the state of the prototype.
-  - **Computation zones** — where each computation is executed: the scheduling, the detour, the rank.
+  - **Computation zones** — where each computation is executed: the scheduling, one zone per clock, the rank as a check.
 - **Decisions** — taken, pending.
 :::
 
@@ -40,8 +40,8 @@ This note summarizes the clock calculus designed for the new implementation of `
 
 | Document | Content |
 | :--- | :--- |
-| `clocks.md` (v51) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v66) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocks.md` (v52) | time only: clocks are built on the integers, without signals |
+| `clocked-signals.md` (v67) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -71,7 +71,7 @@ Every clock c has:
 - a **cadence**, cadence(c), which gives a non-negative integer at each instant of its parent: cadence(c)(t) is the number of instants of c that take place during instant t of parent(c). It is 0 at the negative instants of the parent.
 :::
 
-Two clocks are equal when they have the same parent and the same cadence.
+Two clocks are equal when they have the same parent and the same cadence. (In the signals, the clock of a region also carries its occurrence: see below.)
 
 ## The construction p · r
 
@@ -212,7 +212,7 @@ A cadence gives a non-negative integer at each instant of the parent, and 0 befo
 - It may depend on the region it commands, through a delay: a region can decide its next demand.
 - It is transformed like any signal: a transformation that rewrites signals rewrites clocks too.
 
-**[D] Equality.** Two clocks are equal when they have the same parent and the same cadence signal, compared by identity of trees after normal form. This is a decidable approximation: two cadences of the same value but of different trees give two clocks, which have the same instants. Only a simplification is missed.
+**[D] Occurrence and equality.** A clock derived by a region also carries its **occurrence**: the place it is the clock of, the application of that region to its inputs under the current clock; it is written k ·ₒ r. Two clocks are equal when they have the same parent, the same cadence signal and the same occurrence. Two regions of the same parent and cadence thus have the same instants, but two clocks: each computes its signals in its own place. The same region applied twice to the same inputs is one occurrence, one computation, as any Faust expression. The occurrence changes no value, since the instants of a clock depend only on its parent and its cadence. The cadence signal is compared by identity of trees after normal form. This is a decidable approximation: two cadences of the same value but of different trees give two clocks, which have the same instants. Only a simplification is missed.
 
 # Semantics
 
@@ -486,7 +486,7 @@ In the signal tree the two constructors of clocks are nodes, and the operations 
 
 ```adt
 Clock ::= Root
-        | Derive(Clock, Sig)
+        | Derive(Clock, Sig, Occ)
 ```
 
 Each algebra receives the clock with its cadences already interpreted in its own domain: the tree algebra rebuilds the clock term, the interval algebra gets the intervals of the cadences, the nature algebra does nothing with them. The identity of a clock exists only at the level of trees.
@@ -500,20 +500,22 @@ The clock rules say on which clock a signal is computed. The computations are th
 3. **Order.** Each zone is sorted alone, topologically.
 4. **Emit.** The code of a zone follows that order; at the node of a child zone, its block is emitted.
 
-A clock usually has one zone. It needs several when, in one instant, a computation must leave the zone, go through a computation of the parent and come back: a **detour**. In `ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h)`, A and B are on the same clock, and the filter, an operation of the parent, runs at each sample between them:
+**One zone per clock.** The clock of a region is the clock of its occurrence. A path of immediate dependencies therefore cannot leave a clock and come back to it in the same instant: the inputs of the region, or the signals its body captures, would have to depend on its own exit without a delay, a circular term, and Faust puts a delay in every loop. Each clock has one zone, and the zone of a signal is its clock. In `ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h)`, A and B have the same instants and two clocks, c₁ = **S** ·₁ h and c₂ = **S** ·₂ h; the filter, an operation of the parent, runs at each sample between their two zones:
 
 ```cpp
 for (int i = 0; i < count; i++) {
     h = …;
-    if (h) { a = …; u = a; }           // zone of c, rank 0
+    if (h) { a = …; u = a; }           // the zone of c1
     f = u + 0.5 * f1;                   // the filter, in the zone of S
-    if (h) { b = … f …; v = b; }       // zone of c, rank 1
+    if (h) { b = … f …; v = b; }       // the zone of c2
     output0[i] = v;
     f1 = f;
 }
 ```
 
-The **rank** of a signal in a clock c is the number of detours needed to compute it. Like the clock, it is found by rules, one for each kind of signal, and it is defined for every signal of the program, of the clock c or not: the detour is carried by the signals of the parent.
+The same expression written in both regions gives two signals, each with its state: two instances of a component. Their values are those one signal would have.
+
+The **rank** of a signal in a clock c, the largest number of exits of c crossed by a path of immediate dependencies that leads to it, is found by rules, one for each kind of signal:
 
 | Signal | Rank in c |
 | :--- | :--- |
@@ -525,9 +527,9 @@ The **rank** of a signal in a clock c is the number of detours needed to compute
 | `Proj(i, W)` | the rank of its definition |
 | clock p · r | the largest of the ranks of p and of r |
 
-Only the exit of c adds a detour, and a delayed read carries none: a `mem` between two regions makes no detour. **[D]** The zone of a signal is given by its clock and by its ranks, in that clock and in each of its ancestors; this gives the smallest number of zones. Two regions that do not depend on each other, or of which one reads the exit of the other with no computation of the parent in between, share one zone.
+With clocks of occurrence it is 0 for every signal of c and of its descendants. It is no longer a datum of the scheduling but a check: a non-zero rank in its own clock is a defect of the compiler.
 
-For a selection the cut into zones is free: read from its own clock, the exit of a selection is the signal itself. For a subdivision it carries a meaning: the exit read back is the value of the last sub-instant, so that two zones of different ranks are two successive loops. A signal of the first loop that the second reads at the same sub-instant is carried: its N values of the instant are kept and read back at the same index. This is a choice of compilation; the semantics gives its values without it.
+**What the occurrence removed.** With clocks identified by their parent and cadence only, two regions of the same cadence had one clock, and the same expression written in both was one signal needed in two places. The places had then to be separated again: ranks, several zones for one clock, two successive loops for one `upsampling`, a signal carried from one to the other, and two refused cases. All of it came from a clock that did not say the place.
 
 Each clock has its own count of instants, and its delay lines advance at the end of its instant. A line belongs to the clock of the operation that reads the past, not to the clock of the delayed signal. An exit costs one variable, which keeps the last value computed.
 
@@ -543,6 +545,7 @@ Each clock has its own count of instants, and its delay lines advance at the end
 | E | scalar code of an `ondemand` (`-lang ocpp`): zones, guards, exits, delay lines per clock | done: the corpus wrapped in regions gives its reference responses |
 | F1 | `framed`: `Unbraid` and `Braid` as operations of the signature, each with a buffer of the frame in the code | done: six programs give the samples of their model; the cost per sample does not depend on the size of the frame |
 | F2 | `upsampling` and `downsampling`: the sampling rate seen, a loop for a subdivision, blocks really nested, a state that advances at each iteration | done: the corpus wrapped in the three regions made for them gives its responses |
+| G | clocks of occurrence: the clock of a region names its place, the application of the region to its inputs | done: same values in the interpreter and on the corpus; the rank is 0 everywhere; the carrying and the two refusals are removed |
 | then | the other backends and the vector modes | to do |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
@@ -559,7 +562,7 @@ Taken, in the order of this note:
 - Constants and sliders are signals of the root clock; no operation that counts time is written there.
 - A signal of an ancestor clock is visible without any operation; only the exit is written. The exit gives the last value computed by the region, and 0 as long as the region has computed nothing.
 - An input seen from an `upsampling` keeps its value: no zero is inserted.
-- The cadence is a signal. Two clocks are equal when their parents and their cadence trees are identical after normal form.
+- The cadence is a signal. A clock derived by a region carries its occurrence. Two clocks are equal when their parents, their cadence trees after normal form, and their occurrences are identical.
 - Clocks are born at the propagation, which carries a current clock. Two rules change it: that of the region and that of the table.
 - An operation carries a clock when that clock does not follow from its arguments.
 - A table is a construction that receives circuits; its generator is always on a clock derived from the root clock, and captures only signals of the root clock.

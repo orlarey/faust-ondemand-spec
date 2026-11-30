@@ -31,7 +31,7 @@ Program(ondemand(ramp)).run(6, inputs=[[1, 0, 0, 1, 1, 0]])    # [[1, 1, 1, 2, 3
 
 - **`clocks.md`** : la cadence neutre, l'horloge racine, les deux tableaux de la remontée, les étapes du programme, l'arbre des ancêtres, la cadence nulle.
 - **`clocked-signals.md`** : les vues et la sortie, le slider retardé, `1@2` dans les trois régions, les tables, l'entrelacement et son équivalence avec `Delay` et `Up`, les règles d'horloge, les lois, les exemples.
-- **Les zones de calcul** : le rang d'un signal dans une horloge (`rank`), sa zone (`zone`), le détour par un filtre du parent et le code à deux blocs qu'il impose, les situations qui n'en sont pas, la sortie relue depuis sa propre horloge (`unexit`) : le signal lui-même pour une sélection, la valeur du dernier sous-instant pour une subdivision ; un signal lu par deux boucles d'une même subdivision, dont la sémantique donne les valeurs.
+- **Les zones de calcul** : chaque région a l'horloge de son occurrence, numérotée par la propagation. Deux régions de même cadence ont deux horloges, une région appliquée deux fois aux mêmes entrées une seule ; le rang d'un signal (`rank`) vaut 0 dans son horloge, et sa zone (`zone`) est son horloge ; les valeurs de deux régions séparées par un filtre du parent, et d'une même expression écrite dans deux `upsampling`.
 - **Les enrobages de `tests/impulse-tests/Make.od`** du prototype (`twin`, `one`, `half`, `down`, `up`, `updown`), sur un petit programme : la réponse attendue par chaque mode y est déduite des équations.
 
 ## Ce qui appartient à l'interpréteur, et non aux documents

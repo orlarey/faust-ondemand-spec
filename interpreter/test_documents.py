@@ -27,6 +27,14 @@ def region(c, cadence):
     return derive(c, cadence)
 
 
+def bare(signals):
+    """The text of signals, without the occurrences of their clocks : a signal built by hand
+    has clocks without occurrence"""
+    import re
+
+    return re.sub(r"#[0-9]+", "", ", ".join(show(x) for x in signals))
+
+
 def some(n, lo=0, hi=1, seed=1):
     rnd = random.Random(seed)
     return [rnd.randint(lo, hi) for _ in range(n)]
@@ -606,7 +614,7 @@ class Examples(unittest.TestCase):
         # ondemand(_) gives Up(c, x)
         P = Program(ondemand(WIRE))
         c = derive(S, inp(0))
-        self.assertEqual(P.outputs, (up(c, inp(1)),))
+        self.assertEqual(bare(P.outputs), bare((up(c, inp(1)),)))
         self.assertEqual(P.run(6, [[0, 1, 0, 0, 1, 0], [1, 2, 3, 4, 5, 6]]), [[0, 2, 2, 2, 5, 5]])
 
     def test_undersampled_noise(self):
@@ -682,40 +690,62 @@ def cone(signals):
     return [x for x in seen if x.tag not in ("derive", "root", "group")]
 
 
+def exits(signals):
+    """The exits that the signals read, in the order of the cone"""
+    return [x for x in cone(signals) if x.tag == "up"]
+
+
 class Zones(unittest.TestCase):
-    """« Les zones de calcul » : the rank of a signal in a clock, and its zone."""
+    """« Les zones de calcul » : each region has its own clock, the clock of its occurrence.
+
+    Two regions of the same parent and of the same cadence have the same instants, and two
+    clocks : a computation is made in the place that its clock names. A path of immediate
+    dependencies cannot leave a clock and come back to it in the same instant : the rank of
+    every signal is 0, and the zone of a signal is its clock."""
 
     ACC = rec(ADD, WIRE)  # + ~ _ : the sum of its input
 
     def between(self, middle):
-        """ondemand(RAMP)(h) : middle : ondemand(ACC)(h), and the clock c = S · h"""
+        """ondemand(RAMP)(h) : middle : ondemand(ACC)(h)"""
         both = route(1, (0, 0))  # h, for the two regions
         first = seq(par(ondemand(RAMP), WIRE), par(middle, WIRE), route(2, (1, 0)))
-        return Program(seq(both, first, ondemand(self.ACC))), derive(S, inp(0))
+        return Program(seq(both, first, ondemand(self.ACC)))
+
+    def no_detour(self, P):
+        """every signal of P has the rank 0 in its own clock, and in each of its ancestors : no
+        path leaves a clock and comes back to it in the same instant (a signal of the parent
+        read after an exit has the rank 1 in that clock, but is not in it)"""
+        ranks = set()
+        for x in cone(P.outputs):
+            for c in ancestors(clock(x)):
+                if c is not S and c is not ROOT:
+                    ranks.add(rank(x, c))
+        self.assertTrue(ranks <= {0}, ranks)
 
     def test_one_zone(self):
         # ondemand(+(1)~_)(h) * x : R is in the zone of c, the product in the zone of S
         P = Program(seq(par(ondemand(RAMP), WIRE), MUL))
-        c = derive(S, inp(0))
         (out,) = P.outputs
-        u = out.args[1]
-        self.assertEqual((u.tag, u.args[0]), ("up", c))
+        (u,) = exits([out])
+        c = u.args[0]
+        self.assertEqual(bare([c]), bare([derive(S, inp(0))]))
         self.assertEqual(zone(u.args[1]), ((c, 0),))
         self.assertEqual(zone(out), ())
-        self.assertEqual(rank(out, c), 1)  # the product is reached through an exit of c
+        self.no_detour(P)
 
-    def test_detour(self):
-        # ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h) : a is of rank 0, the filter and b of rank 1
-        P, c = self.between(ONE_POLE)
+    def test_two_regions_of_one_cadence(self):
+        # ondemand(A)(h) : (+ ~ *(0.5)) : ondemand(B)(h) : two regions, two clocks of the same
+        # instants. The filter is between them, there is no detour : two zones, two clocks.
+        P = self.between(ONE_POLE)
         (out,) = P.outputs
-        b = out.args[1]
-        exits = [x for x in cone([b]) if x.tag == "up"]
-        (u,) = exits
-        a = u.args[1]
-        f = next(x for x in cone([b]) if x.tag == "proj" and clock(x) is S)
-        self.assertEqual([rank(a, c), rank(u, c), rank(f, c), rank(b, c)], [0, 1, 1, 1])
-        self.assertEqual([zone(a), zone(f), zone(b)], [((c, 0),), (), ((c, 1),)])
-        # the code of the section : two blocks, the filter between them
+        (u,) = exits([out.args[1]])
+        c1, c2 = u.args[0], out.args[0]
+        self.assertIsNot(c1, c2)
+        self.assertEqual(bare([c1]), bare([c2]))  # same parent, same cadence
+        self.no_detour(P)
+        self.assertEqual(zone(u.args[1]), ((c1, 0),))
+        self.assertEqual(zone(out.args[1]), ((c2, 0),))
+        # the values of the code of the section : two blocks, the filter between them
         h = some(40, seed=5)
         va = vf = vb = u_ = v_ = 0
         expected = []
@@ -730,57 +760,37 @@ class Zones(unittest.TestCase):
             expected.append(v_)
         self.assertEqual(P.run(40, [h]), [expected])
 
-    def test_no_detour(self):
-        c = derive(S, inp(0))
-        # two regions that do not depend on each other
-        P = Program(seq(route(1, (0, 0)), par(ondemand(RAMP), ondemand(RAMP)), ADD))
-        self.assertEqual(sorted({rank(x, c) for x in cone(P.outputs) if x.tag != "up" and clock(x) is c}), [0])
-        # a delay : b reads the exit at the previous instant
-        P, c = self.between(apply(DELAY, WIRE, num(1)))
-        self.assertEqual(rank(P.outputs[0].args[1], c), 0)
+    def test_same_application_is_one_computation(self):
+        # the same region applied twice to the same inputs : one occurrence, one clock, one
+        # computation, as Faust shares any expression
+        D = ondemand(RAMP)
+        P = Program(seq(route(1, (0, 0)), par(D, D)))
+        self.assertIs(P.outputs[0], P.outputs[1])
+        # two regions applied to the same inputs : two clocks, two computations
+        P = Program(seq(route(1, (0, 0)), par(ondemand(RAMP), ondemand(seq(RAMP, WIRE)))))
+        self.assertIsNot(P.outputs[0].args[0], P.outputs[1].args[0])
 
-    def test_exit_read_back_from_a_selection(self):
-        # ondemand(A)(h) : ondemand(B)(h) : read from c, Up(c, a) is a
-        P, c = self.between(WIRE)
-        (out,) = P.outputs
-        self.assertEqual(rank(out.args[1], c), 1)
-        (simple,) = unexit(P.outputs)
-        b = simple.args[1]
-        self.assertEqual(rank(b, c), 0)
-        self.assertEqual([x for x in cone([b]) if x.tag == "up"], [])
-        h = some(40, seed=6)
-        run = Run(blocks=[40], inputs=[h])
-        self.assertEqual(run.seen(simple, S, 40), P.run(40, [h])[0])
-
-    def test_exit_read_back_from_a_subdivision(self):
-        # upsampling(A)(2) : upsampling(B)(2) : read from c, Up(c, a) is a at the last sub-instant
-        c = derive(S, const(2))
-        P = Program(seq(apply(upsampling(RAMP), num(2)), apply(upsampling(self.ACC), num(2))))
-        self.assertFalse(is_selection(c))
-        (out,) = P.outputs
-        (same,) = unexit(P.outputs)  # nothing is rewritten : the exit read by B stays
-        self.assertEqual(len([x for x in cone([same.args[1]]) if x.tag == "up"]), 1)
-        self.assertEqual(rank(out.args[1], c), 1)
+    def test_exit_read_back(self):
+        # ondemand(A)(h) : ondemand(B)(h) : B reads the exit of A from another clock. No exit
+        # is read from its own clock or from a descendant : that would need the inputs of a
+        # region to depend on its exit in the same instant. unexit has nothing to rewrite.
+        P = self.between(WIRE)
+        self.no_detour(P)
+        self.assertEqual(len(exits(unexit(P.outputs))), len(exits(P.outputs)))  # (it renames the groups)
+        Q = Program(seq(apply(upsampling(RAMP), num(2)), apply(upsampling(self.ACC), num(2))))
+        self.no_detour(Q)
         # two successive loops : A gives 2, 4, 6, 8 ; B adds each one twice
-        self.assertEqual(P.run(4), [[4, 12, 24, 40]])
-        # one loop, where B would read A at the same sub-instant, is another program
-        W = group()
-        a = next(x for x in cone([out.args[1]]) if x.tag == "up").args[1]
-        define(W, [op("+", a, delay(c, proj(0, W), const(1)))])
-        self.assertEqual(Run(blocks=[4]).seen(up(c, proj(0, W)), S, 4), [3, 10, 21, 36])
+        self.assertEqual(Q.run(4), [[4, 12, 24, 40]])
 
-    def test_signal_read_by_two_loops(self):
-        # upsampling(ramp)(2) : (+ ~ *(0.5)) : upsampling(+(ramp) : + ~ _)(2) : the two regions have
-        # one clock, and their two ramps are one signal, of rank 0, that the second region,
-        # of rank 1, reads at each sub-instant. The semantics gives its values : the ramp is
-        # worth n + 1 at the instant n of the clock, whatever loop computes it.
-        c = derive(S, const(2))
+    def test_signal_of_two_regions(self):
+        # upsampling(ramp)(2) : (+ ~ *(0.5)) : upsampling(+(ramp) : + ~ _)(2) : each region has
+        # its ramp, on its own clock. The values are those that one ramp would give : the two
+        # clocks have the same instants.
         body = seq(par(WIRE, RAMP), ADD, self.ACC)
         P = Program(seq(apply(upsampling(RAMP), num(2)), ONE_POLE, apply(upsampling(body), num(2))))
-        (out,) = P.outputs
-        ramps = {x for x in cone([out]) if x.tag == "proj" and clock(x) is c and rank(x, c) == 0}
-        self.assertEqual(len(ramps), 1)  # one signal for the two regions
-        self.assertEqual(rank(out.args[1], c), 1)
+        self.no_detour(P)
+        ramps = [x for x in cone(P.outputs) if x.tag == "proj" and clock(x) is not S]
+        self.assertEqual(len({clock(x) for x in ramps}), 2)
         a = f = acc = 0
         expected = []
         for t in range(8):
@@ -795,16 +805,18 @@ class Zones(unittest.TestCase):
         self.assertEqual(P.run(8), [expected])
 
     def test_nested(self):
-        # ondemand(ondemand(A)(h2) : B)(h) : the exit of the inner region is no detour for c
+        # ondemand(ondemand(A)(h2) : B)(h) : the inner region is a zone in the zone of c
         inner = seq(par(ondemand(RAMP)), self.ACC)
         P = Program(ondemand(inner))
-        c = derive(S, inp(0))
-        c2 = derive(c, inp(1))
         (out,) = P.outputs
         b = out.args[1]
-        a = next(x for x in cone([b]) if x.tag == "up").args[1]
+        c = out.args[0]
+        (u,) = exits([b])
+        c2 = u.args[0]
+        self.assertIs(parent(c2), c)
         self.assertEqual(zone(b), ((c, 0),))
-        self.assertEqual(zone(a), ((c2, 0), (c, 0)))
+        self.assertEqual(zone(u.args[1]), ((c2, 0), (c, 0)))
+        self.no_detour(P)
 
 
 class ImpulseTestWrappers(unittest.TestCase):
