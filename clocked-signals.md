@@ -1323,3 +1323,4 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## Ouvertes
 
+Aucune pour l'instant.
