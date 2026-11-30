@@ -593,6 +593,4 @@ Pending:
 - the primitive `switch`, defined by translation for now;
 - the size of the code of the body of a `framed` when the frame grows, and a spectral example with overlapping frames.
 
-Open:
-
-- the clock of the projections of a recursive group. The rule (proj) gives one clock to all the projections of a group, the deepest of its definitions; but the grouping into `letrec` is syntactic, and the pass `normalizeRecGroups` merges two groups that read each other. A recursion through a region that itself holds a recursion, `(+ : upsampling(+ ~ *(0.5))(2)) ~ _`, is then refused by the clock rules after that pass, for the three regions. Proposal: each projection has the clock of its own definition, a rule invariant under regrouping.
+Decided since: two recursions that read each other through the exit of a region (`Up`, `Braid`) are not merged into one group by the normal form, since they are on two clocks; `normalizeRecGroups` takes the exits as boundaries. Outside the regions, two nested recursions form one.
