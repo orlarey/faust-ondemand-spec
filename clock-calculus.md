@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v67)
+subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v68)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -41,7 +41,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v52) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v67) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v68) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -336,6 +336,8 @@ Filling a table of size L is computing a signal on a base frame that has L insta
 - The state of a read-write table belongs to the context where it is written: two identical `rwtable` under two current clocks are two tables. **[D]**
 - **[D]** A generator captures only signals of the root clock: constants, sliders, tables. This is the only clock error a user can make, as in `process(x) = rdtable(16, x, index)`.
 - **[D]** Initialization is one object: all the tables of the program, ordered once by their dependencies, each one given a step after those of the tables it reads.
+
+**[D] The sampling rate seen by a generator is the one of the region where the table is written**, although its content is computed outside every region: the clock says when the content is computed, the sampling rate what SR is worth where the expression is written. A table gives access to the first instants of a signal, absolutely, where a delay gives access to instants past relative to the present; that signal is a signal of the region and follows its rate. Tabulating a computation, as `ba.tabulate` does, then does not change the program: a one-pole lowpass of cutoff 1000 Hz in `upsampling(…)(2)` has the same samples whether its coefficient is computed or read in a table, while a generator seeing the rate of the run would move its cutoff to about 2000 Hz. A read-only table has one copy per rate seen, a read-write table one per occurrence.
 
 # Frames
 

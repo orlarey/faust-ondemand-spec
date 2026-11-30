@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v67
+subtitle: Spécification, brouillon v68
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -29,6 +29,7 @@ language: fr
   - **La règle de la table** — elle repart de l'horloge racine.
   - **La table en lecture-écriture** — son état appartient à son contexte.
   - **La sémantique des tables** — une équation pour chacune des quatre opérations.
+  - **La fréquence vue par un générateur** — celle de la région où la table est écrite.
   - **Ce qu'un générateur peut capturer** — les signaux de l'horloge racine, et eux seuls.
   - **L'initialisation comme un tout** — l'ensemble ordonné des tables, sous un parent commun.
   - **Un slider dans un générateur** — sa valeur par défaut.
@@ -570,6 +571,14 @@ Le contenu initial I est le tableau `gen` vu depuis k à son premier instant ; l
 Les mémoires n'ont donc pas toutes le même contenu de départ : 0 pour `Mem`, x0 pour `Prefix`, le tableau `gen` pour `WRTbl`.
 
 Un index de lecture ou d'écriture doit rester dans [0, L). C'est une obligation de certification, lue dans l'intervalle de l'index ; quand la preuve échoue, le compilateur sature l'index, comme il le fait aujourd'hui.
+
+## La fréquence vue par un générateur
+
+Le contenu d'une table est calculé en dehors de toute région, à l'initialisation : l'horloge dit **quand** il est calculé. La fréquence d'échantillonnage dit **quelle valeur a SR** là où l'expression est écrite, et elle appartient à la région. **[D]** Le générateur d'une table voit la fréquence de la région où la table est écrite.
+
+La raison tient à ce qu'est une table. `rdtable(n, g, i)` donne accès aux n premiers instants du signal g, de manière absolue, là où un retard donne accès aux instants passés par rapport au présent. Le signal g dont on lit les premiers instants est un signal de la région, au même titre que les autres : il suit sa fréquence. Remplacer un calcul par sa tabulation, ce que fait `ba.tabulate`, ne change alors pas le programme : `rdtable(n, f(t), i)` vaut f(i). L'autre choix le changerait. Un passe-bas à un pôle de coupure 1000 Hz, placé dans `upsampling(…)(2)` et exécuté à 44 100 Hz, a un gain de 0,707 à 1000 Hz quand son coefficient est calculé directement, et le même quand il est lu dans une table dont le générateur voit 88 200 Hz ; avec un générateur qui verrait 44 100 Hz, sa coupure passerait à 2000 Hz environ, et son gain à 1000 Hz à 0,895.
+
+Un contenu qui ne dépend pas de SR, une période de sinus pour un oscillateur à table, est le même dans toutes les régions. Un contenu qui en dépend change avec la région, comme toute expression qui dépend de SR. Une table en lecture seule a un exemplaire par fréquence vue : deux `upsampling` de même facteur partagent la leur, que personne n'écrit. Une table en lecture-écriture a un exemplaire par occurrence : son état appartient au lieu où elle est écrite.
 
 ## Ce qu'un générateur peut capturer
 
@@ -1284,6 +1293,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - Pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`.
 - `framed(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
 - La fréquence d'échantillonnage vue dans un `framed` est celle de l'extérieur.
+- Le générateur d'une table voit la fréquence d'échantillonnage de la région où la table est écrite, bien que son contenu soit calculé en dehors de toute région. Une table donne accès aux premiers instants d'un signal, de manière absolue, là où un retard donne accès aux instants passés par rapport au présent : ce signal est un signal de la région, et suit sa fréquence. Une table en lecture seule a donc un exemplaire par fréquence vue, une table en lecture-écriture un exemplaire par occurrence.
 - Le mot-clé de cette primitive est `framed`, et non `interleave`, que `routes.lib` définit déjà.
 - Une entrée vue d'un `upsampling` garde sa valeur pendant les N instants : il n'y a pas d'insertion de zéros, à la différence de l'implémentation précédente.
 - Un index de table et le sélecteur de `switch` sont traités de même : une obligation de certification, et une saturation quand la preuve échoue.
@@ -1313,4 +1323,3 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 ## Ouvertes
 
-- **La fréquence d'échantillonnage vue par le générateur d'une table écrite dans une région.** Le contenu d'une table est calculé en dehors de toute région, sur une horloge qui dérive de l'horloge racine. Mais la fréquence appartient à la région, non à l'horloge : le prototype donne au générateur la fréquence vue dans la région où la table est écrite. Un programme placé dans un `downsampling` par N et exécuté à N fois sa fréquence remplit alors ses tables comme il le fait seul. À confirmer.
