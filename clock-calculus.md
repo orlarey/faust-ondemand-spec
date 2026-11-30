@@ -1,6 +1,6 @@
 ---
 title: The Clock Calculus of Faust
-subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v69)
+subtitle: A synthesis of clocks.md (v52) and clocked-signals.md (v70)
 author: Yann Orlarey
 date: 28 November 2026
 document-style: article-a4
@@ -42,7 +42,7 @@ This note summarizes the clock calculus designed for the new implementation of `
 | Document | Content |
 | :--- | :--- |
 | `clocks.md` (v52) | time only: clocks are built on the integers, without signals |
-| `clocked-signals.md` (v69) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
+| `clocked-signals.md` (v70) | signals on these clocks: semantics, propagation, tables, frames, clock rules, laws |
 | `interpreter/` | a reference interpreter that applies the equations of both, and replays their tables, laws and examples |
 
 The aim of the specification is to be simple and regular, and to propose the right abstractions. Its guiding idea fits in one sentence: **there is no global time**. The semantics of Faust keeps its form; its bracket only receives an index, the clock from which one looks.
@@ -543,6 +543,8 @@ The vector mode splits the computation into several loops that each run over the
 - **constant cadence N** (`upsampling`): separate loops over N·count instants; a view reads index j ÷ N, an exit takes index N·t + N − 1;
 - **periodic cadence** (`downsampling`): loops over about count ÷ N instants, with strides of N;
 - **variable cadence** (`ondemand`): **[D]** by default the *nested* form, the region under an `if` in a loop of its parent, correct in every case and mandatory when a recursion crosses the boundary; the *compacted* form, where the parent collects the instants of the region (π and done) and the region runs over them without a test, is an optimisation for heavy regions.
+
+In the prototype, the vector emitter (`-ls`) writes its loops without conditions; the nested form is realised for now by the scalar emission of the whole program, and the regions enter `-ls` in the order where they need no condition: `upsampling`, `downsampling`, the demand at block rate, the compacted form. **[D]**
 
 A demand at block rate, from a button or a checkbox, is the first case to optimise: the region runs at all the instants of a block or at none, the test leaves the loop, a disabled module costs nothing and an enabled one runs in full loops. It is the case of a modular synthesiser, where many modules are present and few are used.
 

@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v69
+subtitle: Spécification, brouillon v70
 author: Yann Orlarey
 date: 28 novembre 2026
 document-style: article-a4
@@ -1251,6 +1251,8 @@ récursion à travers la frontière	permise	interdite : la région et son parent
 
 **[D]** La forme emboîtée est celle par défaut : elle est correcte dans tous les cas, et elle est obligatoire quand une récursion traverse la frontière, la région et son parent dépendant alors l'un de l'autre à chaque instant. C'est la règle actuelle du mode `-vec`, où une boucle est une composante fortement connexe ; elle s'étend telle quelle. La forme compactée est une optimisation, à choisir quand la région est assez lourde pour gagner à être vectorisée ou découpée, et à mesurer comme les autres options de découpage.
 
+**[D] Sa réalisation dans le prototype.** L'émetteur vectoriel du prototype (`-ls`) écrit ses boucles sans condition : ni `if` ni bloc emboîté. Une région emboîtée dans une de ses boucles demanderait de lui apprendre les conditions. La forme emboîtée y est donc réalisée, pour l'instant, par l'émission scalaire du programme entier, dont les zones sont des blocs emboîtés dans la boucle des échantillons ; c'est le repli que `-ls` pratique déjà pour ce qu'il ne couvre pas. Les régions entrent dans `-ls` dans l'ordre où elles n'y demandent pas de condition : l'`upsampling`, puis le `downsampling`, puis l'`ondemand` à demande de bloc (un test autour des boucles de la région, non dedans), puis la forme compactée. La forme emboîtée à l'intérieur d'une boucle de `-ls` ne viendra qu'ensuite, si la mesure la réclame.
+
 **Une demande au rythme du bloc.** Un cas sera à optimiser en premier : l'`ondemand` qui allume ou éteint des parties d'un programme plus gros, pour ne calculer que ce qui sert. Dans un synthé modulaire, de nombreux modules sont présents, et seuls quelques-uns sont utilisés. La demande vient alors d'un bouton ou d'une case à cocher : elle ne change qu'entre deux blocs, et le typage le sait (sa variabilité est celle du bloc). La région tourne alors à tous les instants du bloc, ou à aucun. Le test sort de la boucle : un module éteint ne coûte rien, ses sorties gardent leur dernière valeur, et un module allumé tourne en boucles pleines, sans indices, comme le reste du programme.
 
 ```cpp
@@ -1264,7 +1266,7 @@ if (h) {                                           // une fois par bloc
 
 C'est la forme compactée dans son cas le plus simple, k vaut 0 ou count, sans tableau d'indices. La même sortie du test hors de la boucle vaut en mode scalaire.
 
-C'est ce que le calcul permet. La réalisation suit l'ordre de cette section : les boucles séparées d'abord, pour `upsampling` et `downsampling`, avec la forme emboîtée pour `ondemand` ; puis la demande au rythme du bloc ; puis la forme compactée.
+C'est ce que le calcul permet. La réalisation suit l'ordre donné plus haut : `upsampling`, `downsampling`, la demande au rythme du bloc, la forme compactée ; d'ici là, l'émission scalaire.
 
 # État de l'implémentation
 
