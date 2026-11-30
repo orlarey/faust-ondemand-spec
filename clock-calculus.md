@@ -544,7 +544,7 @@ The vector mode splits the computation into several loops that each run over the
 - **periodic cadence** (`downsampling`): loops over about count ÷ N instants, with strides of N; a phase φ kept from block to block gives the first instant o = (N − φ) mod N and their number k;
 - **variable cadence** (`ondemand`): **[D]** by default the *nested* form, the region under an `if` in a loop of its parent, correct in every case and mandatory when a recursion crosses the boundary; the *compacted* form, where the parent collects the instants of the region (π and done) and the region runs over them without a test, is an optimisation for heavy regions.
 
-In the prototype, the vector emitter (`-ls`) writes its loops without conditions; the nested form is realised for now by the scalar emission of the whole program, and the regions enter `-ls` in the order where they need no condition: `upsampling`, `downsampling` and the demand at block rate (done), the compacted form. **[D]**
+In the prototype, the vector emitter (`-ls`) writes its loops without conditions; the nested form is realised for now by the scalar emission of the whole program, and the regions enter `-ls` in the order where they need no condition: `upsampling`, `downsampling`, the demand at block rate and the compacted form (done, the last one under `-ls-compact`). **[D]**
 
 A demand at block rate, from a button or a checkbox, is the first case to optimise: the region runs at all the instants of a block or at none, the test leaves the loop, a disabled module costs nothing and an enabled one runs in full loops. It is the case of a modular synthesiser, where many modules are present and few are used.
 
@@ -564,7 +564,8 @@ A demand at block rate, from a button or a checkbox, is the first case to optimi
 | H1 | the vector mode of `upsampling`: the loop-split emitter (`-ls`) runs a loop over the instants of one clock, F·count per block; a signal of an enclosing clock is read at i ÷ (F/M), an exit at K·i + K − 1; a recursion through a region and the other regions go through the scalar emission | done: nine twins identical bit for bit to the scalar emission; the wrapped corpus `up` gives its 103 responses under `-vec`, 79 programs through `-ls` |
 | H2 | the vector mode of `downsampling`: a phase per clock gives the first instant o and the number k of the instants of the region in the block; its instant j is the instant o + j·N of the parent; the exit reads (i − o) ÷ N, and before o the value kept from the block before; the two regions nest in any order | done: the wrapped corpus `down` gives its 103 responses under `-vec`, 80 through `-ls`, and `updown` its 104, 81 through `-ls`; six more twins identical bit for bit to the scalar emission |
 | H3 | the vector mode of an `ondemand` whose demand changes at the rate of the block: the region receives k = h ? n : 0 instants, the test out of the loops; its exit keeps its value while it does not run | done: the wrapped corpus `twin` (two demands read from checkboxes) gives its 104 responses under `-vec`, 81 through `-ls`; 16 modules under ondemand cost 2.8 ns per sample all off, 23.2 with two on, against 161 when the 16 are computed |
-| then | the compacted form, for a demand of the samples; the other backends | to do |
+| H4 | the compacted form of an `ondemand` of a demand of the samples, under `-ls-compact`: a scan of the demand finds the instants of the region, `idx[k] = i; k += (h != 0); done[i] = k`; the region runs over its k instants; by default, the nested form, the scalar emission, as the rule **[D]** says | done: the wrapped corpus `half` (a demand alternating at each sample) gives its 103 responses under `-vec -ls-compact`, 80 through the compacted form; the compacted form never beats the nested one in the measures made, `-ls` being already slower than the scalar emission on their bodies |
+| then | `framed` in `-ls`; a measured criterion for the compacted form; the other backends | to do |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
 
@@ -591,7 +592,7 @@ Taken, in the order of this note:
 Pending:
 
 - the rules of the horizon domain, proposed, to be validated against the implementation;
-- the vectorization of regions, one loop per clock: done for `upsampling`, `downsampling` and the demand at block rate; the compacted form remains;
+- the vectorization of regions, one loop per clock: done for `upsampling`, `downsampling`, the demand at block rate and the compacted form (an option); `framed` and a criterion for the compacted form remain;
 - the primitive `switch`, defined by translation for now;
 - the size of the code of the body of a `framed` when the frame grows, and a spectral example with overlapping frames.
 
