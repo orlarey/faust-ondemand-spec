@@ -544,7 +544,7 @@ The vector mode splits the computation into several loops that each run over the
 - **periodic cadence** (`downsampling`): loops over about count ÷ N instants, with strides of N;
 - **variable cadence** (`ondemand`): **[D]** by default the *nested* form, the region under an `if` in a loop of its parent, correct in every case and mandatory when a recursion crosses the boundary; the *compacted* form, where the parent collects the instants of the region (π and done) and the region runs over them without a test, is an optimisation for heavy regions.
 
-In the prototype, the vector emitter (`-ls`) writes its loops without conditions; the nested form is realised for now by the scalar emission of the whole program, and the regions enter `-ls` in the order where they need no condition: `upsampling`, `downsampling`, the demand at block rate, the compacted form. **[D]**
+In the prototype, the vector emitter (`-ls`) writes its loops without conditions; the nested form is realised for now by the scalar emission of the whole program, and the regions enter `-ls` in the order where they need no condition: `upsampling` (done), `downsampling`, the demand at block rate, the compacted form. **[D]**
 
 A demand at block rate, from a button or a checkbox, is the first case to optimise: the region runs at all the instants of a block or at none, the test leaves the loop, a disabled module costs nothing and an enabled one runs in full loops. It is the case of a modular synthesiser, where many modules are present and few are used.
 
@@ -561,7 +561,8 @@ A demand at block rate, from a button or a checkbox, is the first case to optimi
 | F1 | `framed`: `Unbraid` and `Braid` as operations of the signature, each with a buffer of the frame in the code | done: six programs give the samples of their model; the cost per sample does not depend on the size of the frame |
 | F2 | `upsampling` and `downsampling`: the sampling rate seen, a loop for a subdivision, blocks really nested, a state that advances at each iteration | done: the corpus wrapped in the three regions made for them gives its responses |
 | G | clocks of occurrence: the clock of a region names its place, the application of the region to its inputs | done: same values in the interpreter and on the corpus; the rank is 0 everywhere; the carrying and the two refusals are removed |
-| then | the other backends and the vector modes | to do |
+| H1 | the vector mode of `upsampling`: the loop-split emitter (`-ls`) runs a loop over the instants of one clock, F·count per block; a signal of an enclosing clock is read at i ÷ (F/M), an exit at K·i + K − 1; a recursion through a region and the other regions go through the scalar emission | done: nine twins identical bit for bit to the scalar emission; the wrapped corpus `up` gives its 103 responses under `-vec`, 79 programs through `-ls` |
+| then | `downsampling` and the demand at block rate in `-ls`, the compacted form, the other backends | to do |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
 
@@ -588,6 +589,10 @@ Taken, in the order of this note:
 Pending:
 
 - the rules of the horizon domain, proposed, to be validated against the implementation;
-- the vectorization of regions, one loop per clock, after the scalar mode;
+- the vectorization of regions, one loop per clock: done for `upsampling`; `downsampling`, the demand at block rate and the compacted form remain;
 - the primitive `switch`, defined by translation for now;
 - the size of the code of the body of a `framed` when the frame grows, and a spectral example with overlapping frames.
+
+Open:
+
+- the clock of the projections of a recursive group. The rule (proj) gives one clock to all the projections of a group, the deepest of its definitions; but the grouping into `letrec` is syntactic, and the pass `normalizeRecGroups` merges two groups that read each other. A recursion through a region that itself holds a recursion, `(+ : upsampling(+ ~ *(0.5))(2)) ~ _`, is then refused by the clock rules after that pass, for the three regions. Proposal: each projection has the clock of its own definition, a rule invariant under regrouping.
