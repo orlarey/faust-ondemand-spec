@@ -28,6 +28,11 @@ présentait que par un tableau de cinq lignes.
   - la correspondance avec le routage de Faust : `_`, `!`, `,`, `<:` et
     `route`. La primitive `route` s'exprime par une réindexation suivie d'une
     réduction, ce qui illustre la dualité entre π et κ ;
+  - la mise au point « `route` est strictement plus général que la
+    réindexation » : un tableau des trois sortes de sorties selon les fibres
+    de κ (une entrée, une somme, la constante 0), et la formulation de `route`
+    comme produit par une matrice à coefficients entiers naturels, où la
+    réindexation, la sélection et la permutation sont des cas particuliers ;
   - le comportement de la réindexation vis-à-vis de l'aplatissement, des
     opérations et des feuilles, avec des exemples ;
   - les endroits où la vectorisation produit des réindexations.
@@ -316,6 +321,47 @@ donc les sorties $(V_2,\; V_1 + V_3)$. Quand κ est bijective, il n'y a ni
 somme ni zéro, et `route` se réduit à la réindexation $V[π ∘ κ^{-1}]$ :
 l'inversion du tableau précédent est le cas $π = \mathrm{id}$,
 $κ = (4, 3, 2, 1)$.
+
+**`route` est strictement plus général que la réindexation.** Toute
+réindexation est un `route` : $V[π]$ est le `route` de paires $(π(j), j)$,
+c'est-à-dire le cas $κ = \mathrm{id}$, où chaque sortie reçoit exactement une
+entrée. La réciproque est fausse. Selon sa fibre $κ^{-1}(i)$, une sortie $i$
+de `route` est de l'une des trois sortes suivantes.
+
+| fibre $κ^{-1}(i)$ | sortie $i$ | exprimable par une réindexation seule ? |
+| :--- | :--- | :--- |
+| un seul élément | une entrée, telle quelle | oui |
+| plusieurs éléments | une **somme** d'entrées | non : il faut une addition |
+| vide | la constante **0** | non : 0 n'est pas une composante de $V$ |
+
+Un `route` est donc une réindexation exactement quand toutes ses fibres ont
+un seul élément, c'est-à-dire quand κ est bijective. Les additions qu'il
+contient sont de vrais calculs, mais elles restent compatibles avec la
+contrainte d'uniformité : ce sont toutes la même opération, réunie en un seul
+nœud $\mathsf{red}_+$. La fusion `:>` est un cas particulier de `route`.
+
+**Formulation matricielle.** Un `route` à $n$ entrées et $m$ sorties calcule
+$M · V$, où $M$ est une matrice $m × n$ à coefficients entiers naturels :
+
+$$M_{ij} = \big|\{\, l \mid s_l = j \text{ et } d_l = i \,\}\big|,$$
+
+le nombre de paires qui relient l'entrée $j$ à la sortie $i$. Dans cette
+lecture :
+
+- une **réindexation** est une matrice dont chaque ligne contient exactement
+  un 1, les autres coefficients étant nuls ;
+- une **sélection** est une réindexation dont chaque colonne contient au
+  plus un 1 ;
+- une **permutation** est une matrice de permutation ;
+- la **composition** de deux `route` correspond au produit de leurs matrices,
+  et donne donc encore un `route`.
+
+Pour `route(3,2,(1,2),(2,1),(3,2))`, la matrice est
+
+$$M = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix},$$
+
+dont la deuxième ligne contient deux 1 : c'est la somme $V_1 + V_3$, qu'aucune
+réindexation ne peut produire.
 
 ### Réindexation, aplatissement et opérations
 
