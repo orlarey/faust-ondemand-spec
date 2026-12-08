@@ -17,7 +17,15 @@ présentait que par un tableau de cinq lignes.
 - Une sous-section « La réindexation π : projections, sélections,
   duplications », dans la section consacrée au langage des vecteurs de
   signaux. Elle contient :
-  - la définition et la notation de π par le tuple de ses images ;
+  - la définition de la réindexation, qui explicite la notation
+    $π : [m] → [n]$ : $[n]$ est l'ensemble des positions d'un vecteur de
+    largeur $n$, $n$ est la largeur de la source $V$, $m$ celle du résultat
+    $V[π]$, et π associe à chaque position du résultat la position de la
+    source où elle est lue. Un exemple tabulé, la raison pour laquelle la
+    flèche va du résultat vers la source, et le sens inverse de $κ : [n] → [m]$
+    pour la réduction ;
+  - la notation de π par le tuple de ses images, dont la longueur est $m$ et
+    les valeurs des positions entre 1 et $n$ ;
   - la classification des réindexations : projection, sélection,
     permutation, diffusion, duplication ;
   - la factorisation de toute réindexation en une sélection suivie d'une
@@ -166,7 +174,8 @@ de signaux fait du tuple une construction *de la grammaire elle-même*.
 ## Syntaxe
 
 Un terme vectoriel désigne un élément de $𝕊^n$. Sa **largeur** $n ∈ ℕ$ est
-connue statiquement. On note $[n] = \{1, …, n\}$.
+connue statiquement. Ses composantes sont repérées par leur **position**
+$1, 2, …, n$, et l'on note $[n] = \{1, …, n\}$ l'ensemble de ces positions.
 
 ```adt
 V ::= K(k₁, …, kₙ)       (* vecteur de constantes, kⱼ réels *)
@@ -177,11 +186,12 @@ V ::= K(k₁, …, kₙ)       (* vecteur de constantes, kⱼ réels *)
     | ε                  (* vecteur vide *)
     | V ‖ V              (* concaténation *)
     | V[π]               (* réindexation, π : [m] → [n] *)
-    | red⊕[κ](V)         (* réduction par ⊕ ∈ 𝒜 le long de κ : [n] → [m] *)
+    | red⊕[κ](V)         (* réduction par ⊕ ∈ 𝒜, κ : [n] → [m] *)
 ```
 
 Dans la suite, on écrit $\vec k$ pour `K(k₁, …, kₙ)` et $\mathtt{I}[\vec c]$
-pour `I(c₁, …, cₙ)`.
+pour `I(c₁, …, cₙ)`. Dans $V[π]$ et $\mathsf{red}_⊕[κ](V)$, $n$ est la largeur
+de $V$ et $m$ celle du résultat.
 
 Une définition récursive est maintenant un **terme vectoriel** et non plus un
 tuple de termes : $\mathsf{def}⟦X⟧ = V$. Un programme est un couple
@@ -196,7 +206,8 @@ La réduction $\mathsf{red}_⊕[κ](V)$ est l'opération duale de la réindexati
 $V[π]$ *lit* : la composante $j$ du résultat est la composante $π(j)$ de $V$.
 $\mathsf{red}_⊕[κ](V)$ *accumule* : la composante $i$ du résultat combine par ⊕
 toutes les composantes $j$ de $V$ telles que $κ(j) = i$, c'est-à-dire la
-**fibre** $κ^{-1}(i)$. Une fibre vide donne $e_⊕$. La réduction totale d'un
+**fibre** $κ^{-1}(i)$. Une fibre vide donne $e_⊕$. Les flèches de π et de κ
+vont en sens contraires ; la sous-section suivante explique pourquoi. La réduction totale d'un
 vecteur s'écrit avec $κ = (1, …, 1)$ ; la fusion `:>` de $r$ blocs de largeur
 $m$ s'écrit avec $κ(j) = ((j − 1) \bmod m) + 1$.
 
@@ -204,12 +215,68 @@ $m$ s'écrit avec $κ(j) = ((j − 1) \bmod m) + 1$.
 
 ### Définition
 
-Une réindexation est donnée par une application **quelconque**
-$π : [m] → [n]$, sans autre condition. On l'écrit par le tuple de ses images,
-$π = (π(1), …, π(m))$. Si $V$ est de largeur $n$, alors $V[π]$ est de largeur
-$m$ et sa composante $j$ est la composante $π(j)$ de $V$ :
+**Positions.** Un vecteur de largeur $n$ a $n$ composantes, repérées par leur
+position $1, 2, …, n$. On note $[n] = \{1, …, n\}$ l'ensemble de ces
+positions. Par exemple, $V = (a, b, c, d)$ est de largeur 4, l'ensemble de ses
+positions est $[4] = \{1, 2, 3, 4\}$, $a$ est en position 1 et $d$ en
+position 4.
 
-$$⟦V[π]⟧_j = ⟦V⟧_{π(j)}.$$
+**Les deux largeurs.** Une réindexation transforme un vecteur $V$, la
+**source**, en un vecteur $V[π]$, le **résultat**. Deux largeurs
+interviennent :
+
+- $n$ est la largeur de la source $V$ ;
+- $m$ est la largeur du résultat $V[π]$.
+
+Elles sont indépendantes l'une de l'autre : $m$ est plus petit que $n$ pour
+une sélection stricte, égal pour une permutation, et peut être plus grand pour
+une duplication.
+
+**L'application π.** Pour chaque position $j$ du résultat, $π(j)$ est la
+position de la source où l'on **lit** la composante $j$. L'application π va
+donc des positions du résultat vers celles de la source :
+
+$$π : [m] → [n], \qquad ⟦V[π]⟧_j = ⟦V⟧_{π(j)}.$$
+
+On peut lire $π : [m] → [n]$ comme : « pour chacune des $m$ positions du
+résultat, une position parmi les $n$ positions de la source ». L'ensemble de
+départ $[m]$ fixe la largeur du résultat ; l'ensemble d'arrivée $[n]$ doit être
+celui des positions de $V$, ce qu'exige la règle (W-Idx).
+
+**Notation par tuple.** On écrit π par le tuple de ses images,
+$π = (π(1), …, π(m))$. La **longueur** du tuple est la largeur $m$ du
+résultat ; chacune de ses **valeurs** est une position de la source, entre 1
+et $n$. Par exemple, avec $V = (a, b, c, d)$ et $π = (4, 1, 4)$, on a $n = 4$
+et $m = 3$ :
+
+| position $j$ du résultat | position $π(j)$ lue dans $V$ | composante obtenue |
+| :--- | :--- | :--- |
+| 1 | 4 | $d$ |
+| 2 | 1 | $a$ |
+| 3 | 4 | $d$ |
+
+Donc $V[π] = (d, a, d)$. Les positions 2 et 3 de $V$ ne sont pas lues : $b$ et
+$c$ sont ignorés. La position 4 est lue deux fois : $d$ est dupliqué.
+
+**Pourquoi la flèche va du résultat vers la source.** Les signaux circulent de
+$V$ vers $V[π]$, mais π va dans l'autre sens. C'est ce sens qui fait de π une
+*application* : à chaque position du résultat correspond exactement une
+position de la source, de sorte que chaque composante du résultat est bien
+définie. Dans l'autre sens, ce ne serait pas une application, car une
+position de la source peut être lue zéro fois (elle est ignorée) ou plusieurs
+fois (elle est dupliquée). Toute application $[m] → [n]$ convient, sans autre
+condition.
+
+**Le cas de la réduction, en sens inverse.** Pour $\mathsf{red}_⊕[κ](V)$, avec
+$V$ de largeur $n$ et un résultat de largeur $m$, l'application va de la
+source vers le résultat : $κ : [n] → [m]$. Chaque position $j$ de la source
+est **envoyée** vers une seule position $κ(j)$ du résultat, où elle est
+accumulée par ⊕. C'est maintenant une position du résultat qui peut recevoir
+zéro composante (elle vaut $e_⊕$) ou plusieurs (elle vaut leur combinaison).
+Par exemple, avec $V = (a, b, c)$ et $κ = (2, 1, 2)$, on a $n = 3$, $m = 2$ et
+$\mathsf{red}_+[κ](V) = (b,\; a + c)$. Le sens des flèches exprime la dualité :
+π lit, chaque position du résultat lisant une seule source ; κ accumule,
+chaque position de la source allant vers une seule destination.
 
 Une réindexation ne **calcule** rien : elle se contente de brancher des fils.
 Chaque composante du résultat est un signal déjà présent dans $V$, pris tel
