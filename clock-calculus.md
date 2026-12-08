@@ -25,7 +25,7 @@ language: en
   - **The rule of the region** — ondemand, upsampling, downsampling.
   - **A delay in each region** — one program, three regions.
 - **Tables** — a construction that receives circuits.
-- **Frames** — the primitive framed, for block processing.
+- **Frames** — the primitive interleaved, for block processing.
 - **Clock rules** — on which clock a result is.
 - **Values and laws** — what an exit is worth, and what can be rewritten.
 - **Examples** — six short programs.
@@ -37,7 +37,7 @@ language: en
 
 # Purpose
 
-This note summarizes the clock calculus designed for the new implementation of `ondemand`, `upsampling` and `downsampling` in the Faust compiler, with a fourth primitive, `framed`, for processing by frames. It is a synthesis: the complete specification, with its justifications and all its worked examples, is in two documents written in French.
+This note summarizes the clock calculus designed for the new implementation of `ondemand`, `upsampling` and `downsampling` in the Faust compiler, with a fourth primitive, `interleaved`, for processing by frames. It is a synthesis: the complete specification, with its justifications and all its worked examples, is in two documents written in French.
 
 | Document | Content |
 | :--- | :--- |
@@ -342,7 +342,7 @@ Filling a table of size L is computing a signal on a base frame that has L insta
 
 # Frames
 
-`framed(n, m, C)` is for processing by frames, and spectral processing in particular. **[D]** It turns a circuit C with k·n inputs and k·m outputs into a circuit with n inputs and m outputs, each of which carries k interleaved signals. The size k is deduced from the arities of C. C runs once every k instants, when a frame is complete, hence a latency of k − 1 instants. With n = m = 1 and k = 4:
+`interleaved(n, m, C)` is for processing by frames, and spectral processing in particular: a version of C that works on interleaved signals (the keyword was `framed` before December 8; `interleave` is taken by `routes.lib`). **[D]** It turns a circuit C with k·n inputs and k·m outputs into a circuit with n inputs and m outputs, each of which carries k interleaved signals. The size k is deduced from the arities of C. C runs once every k instants, when a frame is complete, hence a latency of k − 1 instants. With n = m = 1 and k = 4:
 
 | instant | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -360,7 +360,7 @@ The clock of C is c = p · r, where p is the current clock and r the **frame cad
 ⟦\mathsf{Braid}(c, y_0, …, y_{k-1})⟧_p(t) = ⟦y_j⟧_c(\mathit{done}(t) - 1) \qquad\text{with}\qquad j = (t + 1) \bmod k
 ```
 
-`Unbraid` is the input that unbraids a frame, the only explicit input of the calculus; `Braid` is the exit that unrolls the results one by one. Neither adds a concept: `Unbraid(c, x, j, k)` is the delay `Delay(p, x, k−1−j)` seen from c, and `Braid` is the exit `Up(c, yⱼ)` for j = (t + 1) mod k. This equivalence is a definition and a means of verification, not a way to compile: it costs k per sample, where two frame buffers cost a constant. That is the reason to make it a primitive. **[D]** The sampling rate seen by C is that of the outside, and the keyword is `framed` because `routes.lib` already defines `ro.interleave`.
+`Unbraid` is the input that unbraids a frame, the only explicit input of the calculus; `Braid` is the exit that unrolls the results one by one. Neither adds a concept: `Unbraid(c, x, j, k)` is the delay `Delay(p, x, k−1−j)` seen from c, and `Braid` is the exit `Up(c, yⱼ)` for j = (t + 1) mod k. This equivalence is a definition and a means of verification, not a way to compile: it costs k per sample, where two frame buffers cost a constant. That is the reason to make it a primitive. **[D]** The sampling rate seen by C is that of the outside, and the keyword is `interleaved` because `routes.lib` already defines `ro.interleave`.
 
 # Clock rules
 
@@ -558,14 +558,14 @@ A demand at block rate, from a button or a checkbox, is the first case to optimi
 | C | clock rules checked by the compiler after the propagation and after the normal form, and on request after each pass | done: every program of the corpus, wrapped in an `ondemand`, keeps its clocks through the normal form |
 | D | a cadence simplified to 1 makes no region; the obligation (clk), read on the type of the cadence in the normal form | done: a comparison is proved, a real signal or an unbounded integer is refused |
 | E | scalar code of an `ondemand` (`-lang ocpp`): zones, guards, exits, delay lines per clock | done: the corpus wrapped in regions gives its reference responses |
-| F1 | `framed`: `Unbraid` and `Braid` as operations of the signature, each with a buffer of the frame in the code | done: six programs give the samples of their model; the cost per sample does not depend on the size of the frame |
+| F1 | `interleaved`: `Unbraid` and `Braid` as operations of the signature, each with a buffer of the frame in the code | done: six programs give the samples of their model; the cost per sample does not depend on the size of the frame |
 | F2 | `upsampling` and `downsampling`: the sampling rate seen, a loop for a subdivision, blocks really nested, a state that advances at each iteration | done: the corpus wrapped in the three regions made for them gives its responses |
 | G | clocks of occurrence: the clock of a region names its place, the application of the region to its inputs | done: same values in the interpreter and on the corpus; the rank is 0 everywhere; the carrying and the two refusals are removed |
 | H1 | the vector mode of `upsampling`: the loop-split emitter (`-ls`) runs a loop over the instants of one clock, F·count per block; a signal of an enclosing clock is read at i ÷ (F/M), an exit at K·i + K − 1; a recursion through a region and the other regions go through the scalar emission | done: nine twins identical bit for bit to the scalar emission; the wrapped corpus `up` gives its 103 responses under `-vec`, 79 programs through `-ls` |
 | H2 | the vector mode of `downsampling`: a phase per clock gives the first instant o and the number k of the instants of the region in the block; its instant j is the instant o + j·N of the parent; the exit reads (i − o) ÷ N, and before o the value kept from the block before; the two regions nest in any order | done: the wrapped corpus `down` gives its 103 responses under `-vec`, 80 through `-ls`, and `updown` its 104, 81 through `-ls`; six more twins identical bit for bit to the scalar emission |
 | H3 | the vector mode of an `ondemand` whose demand changes at the rate of the block: the region receives k = h ? n : 0 instants, the test out of the loops; its exit keeps its value while it does not run | done: the wrapped corpus `twin` (two demands read from checkboxes) gives its 104 responses under `-vec`, 81 through `-ls`; 16 modules under ondemand cost 2.8 ns per sample all off, 23.2 with two on, against 161 when the 16 are computed |
 | H4 | the compacted form of an `ondemand` of a demand of the samples, under `-ls-compact`: a scan of the demand finds the instants of the region, `idx[k] = i; k += (h != 0); done[i] = k`; the region runs over its k instants; by default, the nested form, the scalar emission, as the rule **[D]** says | done: the wrapped corpus `half` (a demand alternating at each sample) gives its 103 responses under `-vec -ls-compact`, 80 through the compacted form; the compacted form never beats the nested one in the measures made, `-ls` being already slower than the scalar emission on their bodies |
-| then | `framed` in `-ls`; a measured criterion for the compacted form; the other backends | to do |
+| then | `interleaved` in `-ls`; a measured criterion for the compacted form; the other backends | to do |
 
 Checked on the wrapped corpus, the clock rules found three defects of one kind: a transformation that rewrote one occurrence of a clock and left another as it was, so that an operation was no longer on the clock of its region. The identity of a clock is an identity of trees, and its cadence is a signal that every transformation rewrites; hence the rule that the clock of a node built by a transformation is the image, by that transformation, of the clock of the node it comes from.
 
@@ -585,15 +585,15 @@ Taken, in the order of this note:
 - Clocks are born at the propagation, which carries a current clock. Two rules change it: that of the region and that of the table.
 - An operation carries a clock when that clock does not follow from its arguments.
 - A table is a construction that receives circuits; its generator is always on a clock derived from the root clock, and captures only signals of the root clock.
-- `framed(n, m, C)` is a primitive, with its two boundary operations `Unbraid` and `Braid`.
+- `interleaved(n, m, C)` is a primitive, with its two boundary operations `Unbraid` and `Braid`.
 - A cadence that is not proved to be a non-negative integer fails certification, without fallback.
 - The clock is an operand of the algebraic signature, as a fixed structure `Clock<T>`.
 
 Pending:
 
 - the rules of the horizon domain, proposed, to be validated against the implementation;
-- the vectorization of regions, one loop per clock: done for `upsampling`, `downsampling`, the demand at block rate and the compacted form (an option); `framed` and a criterion for the compacted form remain;
+- the vectorization of regions, one loop per clock: done for `upsampling`, `downsampling`, the demand at block rate and the compacted form (an option); `interleaved` and a criterion for the compacted form remain;
 - the primitive `switch`, defined by translation for now;
-- the size of the code of the body of a `framed` when the frame grows, and a spectral example with overlapping frames.
+- the size of the code of the body of a `interleaved` when the frame grows, and a spectral example with overlapping frames.
 
 Decided since: two recursions that read each other through the exit of a region (`Up`, `Braid`) are not merged into one group by the normal form, since they are on two clocks; `normalizeRecGroups` takes the exits as boundaries. Outside the regions, two nested recursions form one.

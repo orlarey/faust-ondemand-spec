@@ -1,6 +1,6 @@
 ---
 title: Les signaux à horloge de Faust
-subtitle: Spécification, brouillon v76
+subtitle: Spécification, brouillon v77
 author: Yann Orlarey
 date: 30 novembre 2026
 document-style: article-a4
@@ -33,7 +33,7 @@ language: fr
   - **Ce qu'un générateur peut capturer** — les signaux de l'horloge racine, et eux seuls.
   - **L'initialisation comme un tout** — l'ensemble ordonné des tables, sous un parent commun.
   - **Un slider dans un générateur** — sa valeur par défaut.
-- **L'entrelacement** — la primitive framed, pour le traitement par trames.
+- **L'entrelacement** — la primitive interleaved, pour le traitement par trames.
   - **La primitive** — un circuit exécuté une fois par trame.
   - **Détresser et tresser** — les deux opérations Unbraid et Braid.
   - **La règle de l'entrelacement** — la propagation.
@@ -60,7 +60,7 @@ language: fr
 
 # Objet et statut
 
-Ce document pose les signaux de Faust sur les horloges définies dans `clocks.md`. Il donne leur sémantique, la propagation qui fait naître les horloges, le traitement des tables, les règles d'horloge et les lois, pour servir de base à `ondemand`, `upsampling`, `downsampling` et `framed` sur la lignée `master-dev-certification`.
+Ce document pose les signaux de Faust sur les horloges définies dans `clocks.md`. Il donne leur sémantique, la propagation qui fait naître les horloges, le traitement des tables, les règles d'horloge et les lois, pour servir de base à `ondemand`, `upsampling`, `downsampling` et `interleaved` sur la lignée `master-dev-certification`.
 
 Décision du 13 novembre : on spécifie, on n'implémente pas. L'implémentation ne commencera qu'après la bascule de `master-dev` sur la branche de certification. Le but de la spécification est d'être simple, régulière, et de proposer les bonnes abstractions.
 
@@ -487,7 +487,7 @@ Une sortie `Up` ne garderait que la dernière des L valeurs. La table les garde 
 
 `Gen` est à la table ce que `Up` est à la région : `Up(p · r, y)` rend la dernière valeur, `Gen(⊤ · τ(L, G), g)` les rend toutes.
 
-**[D]** Il n'y a pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`. Le traitement par trames passe par la primitive `framed`, dont l'entrée range une trame et dont la sortie la déroule (voir « L'entrelacement »).
+**[D]** Il n'y a pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`. Le traitement par trames passe par la primitive `interleaved`, dont l'entrée range une trame et dont la sortie la déroule (voir « L'entrelacement »).
 
 Le compilateur a déjà les constructeurs `sigGen(g)`, `sigRDTbl(table, index)` et `sigWRTbl(size, gen, wi, ws)`. Ce dernier sert aujourd'hui aux deux tables, celle en lecture seule étant sa forme sans écriture. Le calcul leur donne deux noms, `ROTbl` et `WRTbl`, parce que ce sont deux opérations : la première est un signal de l'horloge racine, la seconde une mémoire sur l'horloge courante. `sigGen` et `sigWRTbl` gagnent une horloge.
 
@@ -613,13 +613,13 @@ Un slider est visible depuis le repère d'une table, et il y vaut sa valeur par 
 
 # L'entrelacement
 
-`framed(n, m, C)` sert au traitement par trames, et en particulier au traitement spectral. Ce chapitre a ses propres lettres : n et m sont des nombres d'entrées et de sorties, k la taille d'une trame. La lettre k étant prise, l'horloge courante y est notée p ; t est un instant de p, q un instant de l'horloge de C.
+`interleaved(n, m, C)` sert au traitement par trames, et en particulier au traitement spectral. Ce chapitre a ses propres lettres : n et m sont des nombres d'entrées et de sorties, k la taille d'une trame. La lettre k étant prise, l'horloge courante y est notée p ; t est un instant de p, q un instant de l'horloge de C.
 
 ## La primitive
 
-**[D]** `framed(n, m, C)` transforme un circuit C à k·n entrées et k·m sorties en un circuit à n entrées et m sorties, dont chaque signal porte k signaux entrelacés. La taille k se déduit des arités de C : les deux quotients doivent être entiers et égaux, sinon la construction est refusée. C s'exécute une fois tous les k instants, quand une trame est complète.
+**[D]** `interleaved(n, m, C)` transforme un circuit C à k·n entrées et k·m sorties en un circuit à n entrées et m sorties, dont chaque signal porte k signaux entrelacés. La taille k se déduit des arités de C : les deux quotients doivent être entiers et égaux, sinon la construction est refusée. C s'exécute une fois tous les k instants, quand une trame est complète.
 
-**[D] Le mot-clé est `framed`** : C est calculé par trames. Le mot `interleave`, d'abord envisagé, n'est pas disponible : `routes.lib` définit déjà `ro.interleave(R, C)`, une permutation de fils sans horloge, que les librairies standard utilisent. En faire un mot réservé les casserait.
+**[D] Le mot-clé est `interleaved`** (décision du 8 décembre ; c'était `framed` auparavant) : `interleaved(n, m, C)` est une version de C qui travaille sur des signaux entrelacés. Chacune de ses n entrées porte k signaux entrelacés dans le temps, l'échantillon t appartenant au signal t mod k, et de même chacune de ses m sorties ; C les voit séparés. Le mot `interleave`, d'abord envisagé, n'est pas disponible : `routes.lib` définit déjà `ro.interleave(R, C)`, une permutation de fils sans horloge, que les librairies standard utilisent. `interleaved` n'est défini nulle part dans les bibliothèques, ni dans les exemples. L'entrelacement est ici temporel, au sein d'un même signal, et non celui des canaux d'un tampon multicanal.
 
 Avec n = m = 1 et k = 4, (a0, b0, c0, d0) étant les sorties de C pour la première trame :
 
@@ -658,7 +658,7 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 ## La règle de l'entrelacement
 
 ```
-⟦framed(n, m, C)⟧ₚ(x₀ … xₙ₋₁) = (o₀ … oₘ₋₁)
+⟦interleaved(n, m, C)⟧ₚ(x₀ … xₙ₋₁) = (o₀ … oₘ₋₁)
 
   c        = p · r,   r la cadence de trame de taille k
   (y_b,j)  = ⟦C⟧_c( … Unbraid(c, x_e, j, k) … )    e < n,  j < k
@@ -666,10 +666,10 @@ Tant que la première trame n'est pas complète, fait(t) = 0 : la sortie lit à 
 ```
 
 - **L'horloge de C** est une sélection périodique de p.
-- **La fréquence d'échantillonnage vue par C** est celle de l'extérieur. **[D]** C traite des trames : ses k entrées sont k échantillons successifs du signal, pris à cette fréquence, et c'est elle qui donne leur sens aux grandeurs d'un traitement spectral, comme la largeur SR / k d'une bande. La cadence de trame est une sélection, mais `framed` n'est pas un `downsampling` : celui-ci ne garde qu'un échantillon sur k, alors qu'ici aucun n'est perdu.
+- **La fréquence d'échantillonnage vue par C** est celle de l'extérieur. **[D]** C traite des trames : ses k entrées sont k échantillons successifs du signal, pris à cette fréquence, et c'est elle qui donne leur sens aux grandeurs d'un traitement spectral, comme la largeur SR / k d'une bande. La cadence de trame est une sélection, mais `interleaved` n'est pas un `downsampling` : celui-ci ne garde qu'un échantillon sur k, alors qu'ici aucun n'est perdu.
 - **L'entrée** numéro e·k + j de C est `Unbraid(c, x_e, j, k)` : les k échantillons de la trame de la première entrée, puis ceux de la deuxième, etc.
 - **La sortie** numéro b tresse les k sorties de C de numéros b·k à b·k + k − 1.
-- **Avec k = 1**, la cadence de trame est la cadence 1 : il n'y a pas de région, et `framed(n, m, C)` est C.
+- **Avec k = 1**, la cadence de trame est la cadence 1 : il n'y a pas de région, et `interleaved(n, m, C)` est C.
 
 ## L'équivalence avec les autres opérations
 
@@ -688,7 +688,7 @@ Cette écriture est une définition, et un moyen de vérification : un interpré
 ## Ce que la primitive ne règle pas
 
 - **Le corps reste un circuit scalaire.** C a k·n entrées : pour une FFT de taille k, le code émis grandit avec k. La taille jusqu'à laquelle cela reste praticable est à mesurer.
-- **Les trames ne se recouvrent pas.** Un traitement spectral à trames fenêtrées qui se chevauchent s'écrit autour de la primitive : deux `framed` en parallèle, l'un sur le signal retardé d'une demi-trame, puis une somme.
+- **Les trames ne se recouvrent pas.** Un traitement spectral à trames fenêtrées qui se chevauchent s'écrit autour de la primitive : deux `interleaved` en parallèle, l'un sur le signal retardé d'une demi-trame, puis une somme.
 
 # Les règles d'horloge
 
@@ -1076,7 +1076,7 @@ L'horloge des projections d'un groupe se déduit de ses définitions : c'est la 
 
 Le résultat est l'horloge courante sous laquelle la propagation a créé le groupe, dès que la boucle de retour est effectivement lue. Si le moteur de calcul d'attributs demande une valeur de départ pour les groupes récursifs, l'horloge racine convient pour le calcul, sans dispenser de ce contrôle ; la valeur de départ de la variabilité, transposée en « horloge des échantillons », ne convient pas pour un groupe écrit dans le générateur d'une table.
 
-**[D] Pas de regroupement à travers une région.** La forme normale regroupe les définitions récursives selon les composantes fortement connexes de leurs projections : deux groupes qui se lisent l'un l'autre n'en font plus qu'un. Hors des régions, c'est légitime : deux récursions emboîtées sur la même horloge n'en forment qu'une. Mais une récursion à l'intérieur d'une région et une récursion à l'extérieur qui se lisent l'une l'autre, à travers un `upsampling`, un `ondemand`, un `downsampling` ou un `framed`, ne sont pas sur la même horloge, et ne doivent pas être réunies : un seul groupe donnerait à la projection extérieure l'horloge de la région. Elles restent deux groupes, chacun lisant l'autre. Une sortie de région (`Up`, `Braid`) est donc une frontière du regroupement : une référence qui la traverse ne réunit pas deux composantes. Le critère ne demande pas de calculer les horloges : un cycle qui mêle deux horloges passe par une sortie, car on ne sort d'une région que par sa sortie. Une définition seule qui ne se lit qu'à travers une frontière reste une récursion, et garde son groupe.
+**[D] Pas de regroupement à travers une région.** La forme normale regroupe les définitions récursives selon les composantes fortement connexes de leurs projections : deux groupes qui se lisent l'un l'autre n'en font plus qu'un. Hors des régions, c'est légitime : deux récursions emboîtées sur la même horloge n'en forment qu'une. Mais une récursion à l'intérieur d'une région et une récursion à l'extérieur qui se lisent l'une l'autre, à travers un `upsampling`, un `ondemand`, un `downsampling` ou un `interleaved`, ne sont pas sur la même horloge, et ne doivent pas être réunies : un seul groupe donnerait à la projection extérieure l'horloge de la région. Elles restent deux groupes, chacun lisant l'autre. Une sortie de région (`Up`, `Braid`) est donc une frontière du regroupement : une référence qui la traverse ne réunit pas deux composantes. Le critère ne demande pas de calculer les horloges : un cycle qui mêle deux horloges passe par une sortie, car on ne sort d'une région que par sa sortie. Une définition seule qui ne se lit qu'à travers une frontière reste une récursion, et garde son groupe.
 
 # Où le code est exécuté
 
@@ -1280,14 +1280,14 @@ L'interpréteur de référence
 Les tests de réponse impulsionnelle
 :   Dans le prototype, `tests/impulse-tests/Make.od`. Chaque programme du corpus est enrobé dans une région, et sa réponse est comparée à une réponse déduite de sa référence. Six enrobages : trois pour `ondemand`, trois pour `upsampling` et `downsampling`, qui comparent une exécution à une fréquence d'échantillonnage avec une exécution à la fréquence double. Les six enrobages sont compilés et exécutés. La cible `clocks` compile les enrobages en vérifiant les règles d'horloge après chaque passe de la forme normale.
 
-Le front-end des trois régions et de `framed`
+Le front-end des trois régions et de `interleaved`
 :   Mots réservés, boîtes, typage, impression, schéma.
 
 L'horloge dans les signaux
 :   `Mem`, `Delay`, `Prefix`, `Fir`, `Iir`, `Irm`, `Waveform` et `WRTbl` portent leur horloge, qui est leur première branche ; la signature algébrique reçoit `Clock<T>`. Pour un programme sans région, le code émis est resté identique à celui de la base, sur 106 programmes et 13 jeux d'options.
 
 La propagation d'`ondemand`
-:   L'horloge courante, la sortie `Up` et la règle de la région. Les arbres propagés sont ceux de l'interpréteur. La propagation refuse encore `upsampling`, `downsampling` et `framed`.
+:   L'horloge courante, la sortie `Up` et la règle de la région. Les arbres propagés sont ceux de l'interpréteur. La propagation refuse encore `upsampling`, `downsampling` et `interleaved`.
 
 Les règles d'horloge
 :   Le compilateur les vérifie après la propagation et après la forme normale, et sur demande après chaque passe. L'horloge d'un groupe récursif est évaluée comme le dit « Les groupes récursifs » : un premier tour juge les définitions sous l'hypothèse de l'horloge racine et donne au groupe la plus profonde de leurs horloges ; un second tour, sous l'horloge trouvée, fait le contrôle de visibilité et est la dérivation. Chaque signal est jugé une fois par tour.
@@ -1301,10 +1301,10 @@ L'obligation (clk)
 Le code scalaire d'un `ondemand`
 :   Le générateur `-lang ocpp`, en mode scalaire, compile la région d'un `ondemand` selon « Les zones de calcul ». Chaque horloge dérivée a une garde, une variable calculée une fois par échantillon à partir de sa cadence et de la garde de son parent ; le corps d'une zone est le bloc d'un `if` sur cette garde. La sortie `Up(c, y)` est une variable qui garde la dernière valeur calculée, affectée dans la région ; vue du parent c'est un signal comme un autre, qui peut y avoir sa ligne à retard. Une ligne à retard avance avec son horloge, et les lignes en anneau sont indexées par un compteur d'instants propre à l'horloge. Là où une opération de l'horloge c lit le passé d'un signal x d'une autre horloge, la vue est écrite, `Delay(c, x, 0)` : sa ligne est remplie aux instants de c. Le corpus enrobé rend ses réponses de référence dans les trois enrobages d'`ondemand` : deux copies du programme dans deux régions (104 programmes), une région qui s'exécute un échantillon sur deux (103), une région de cadence 1 (104, et le même code que sans région). Huit petits programmes couvrent ce que le corpus n'atteint pas : une région dans une région, un détour par un filtre du parent, une sortie retardée au dehors, un signal du dehors retardé dedans, un long retard, une récursion à travers la frontière, deux horloges, un bouton.
 
-`framed`, par deux tampons de trame
+`interleaved`, par deux tampons de trame
 :   `Unbraid` et `Braid` sont deux opérations de la signature. Chaque algèbre en hérite un sens tiré de leur définition : pour `Unbraid`, l'entrée retardée sur le parent ; pour `Braid`, l'une des sorties `Up(c, yⱼ)` choisie par un signal. Seules les algèbres qui construisent des termes les redéfinissent. Dans le prototype elles portent en plus la phase, le signal du parent qui numérote les instants d'une trame, un compteur modulo k que la règle écrit : `Unbraid(c, phase, x, j, k)` et `Braid(c, phase, y₀, …, yₖ₋₁)`. La cadence des trames se lit sur cette phase. Dans le code, chacune a un tampon de trame, un tableau de l'objet : un échantillon d'entrée y est écrit à chaque instant, à la case que nomme la phase ; la région traite la trame une fois par trame ; un résultat est lu à chaque instant. Il n'y a ni ligne à retard ni rotation. Six programmes le vérifient contre un modèle qui suit la définition : trames rendues telles quelles, trames renversées, deux entrées, un état dans le corps, des trames dans un `ondemand`, un `ondemand` dans le corps d'une trame.
 
-Mesuré sur `framed(1, 1, par(i, k, _))`, en `-double`, avec g++ 13.3 `-O3`. La première écriture, par la définition (un retard par échantillon de trame, une sortie `Up` par résultat et une sélection par phase), est donnée pour comparaison :
+Mesuré sur `interleaved(1, 1, par(i, k, _))`, en `-double`, avec g++ 13.3 `-O3`. La première écriture, par la définition (un retard par échantillon de trame, une sortie `Up` par résultat et une sélection par phase), est donnée pour comparaison :
 
 | k | code émis, définition | code émis, tampons | par échantillon, définition (blocs de 4096 / de 64) | par échantillon, tampons (4096 / 64) |
 | ---: | ---: | ---: | ---: | ---: |
@@ -1324,7 +1324,7 @@ Les horloges d'occurrence
 :   Une horloge dérivée porte son occurrence, un numéro donné par la propagation à chaque application d'une région ; `-norm` l'affiche, `S.(h)#1`. L'interpréteur fait de même, et ses tests rendent les mêmes valeurs qu'avant, comme le corpus enrobé. Le rang vaut 0 pour tout signal de son horloge sur l'ensemble du corpus et des tests ; le compilateur le vérifie, et un rang non nul serait une erreur interne. Le report d'un signal d'une boucle à l'autre et les deux refus qui restaient ont été retirés : le passé d'un signal écrit dans deux `upsampling`, refusé auparavant, se compile et rend les valeurs de son modèle. Deux points de « Les zones de calcul » ne sont pas réalisés, sans effet sur les valeurs calculées : la sortie d'une sélection relue depuis sa propre horloge n'est pas réécrite en son signal, les deux zones qui en résultent étant de toute façon émises sous la même garde ; une opération sans mémoire reste dans une zone de son horloge.
 
 Le mode vectoriel des régions
-:   L'émetteur `-ls`, celui de `-vec`, compile l'`upsampling` en boucles séparées, comme le dit « Le mode vectoriel des régions ». Une boucle parcourt les instants d'une seule horloge, F·count par bloc, F étant le produit des facteurs des `upsampling` qui la contiennent ; le tampon d'un signal tient les instants de son horloge, M par échantillon. Une boucle lit un signal d'une horloge englobante à l'indice i ÷ (F/M), et la sortie Up(c, y) d'un `upsampling` par K lit y à l'indice K·i + K − 1. La sortie et le signal qu'elle fait sortir sont matérialisés, chacun sur son horloge. Un retard ne contraint plus le découpage quand il atteint la taille d'un bloc comptée en instants de son horloge, F fois la taille du bloc des échantillons. Une composante fortement connexe qui traverse une frontière, une récursion à travers la région, renvoie le programme à l'émission scalaire, de même que toute autre région (`ondemand`, `downsampling`, `framed`) ; une note en donne la raison. Le corpus enrobé `up`, un `upsampling` par 2, compilé sous `-vec`, rend ses 103 réponses : 79 programmes passent par `-ls`, 24 par l'émission scalaire, dont 11 parce qu'un affichage est dans la région, 4 pour une récursion de retard nul, et 9 pour ce que `-ls` ne couvre pas même sans région (`waveform`, table modifiable, `prefix`, fichier son, un seul super-nœud). Les enrobages `twin`, `half`, `down` et `updown` rendent aussi leurs réponses sous `-vec` (104, 103, 103, 104). Neuf programmes jumeaux, sans modèle, comparent bit à bit, en blocs de 32 et de 7, la sortie de `-vec` à celle de l'émission scalaire : un retard plus long qu'un bloc et plus court qu'un bloc de la région, une récursion à travers un tel retard, un long retard en anneau, un `upsampling` dans un `upsampling`, deux facteurs, trois sorties d'une région, un retard variable avec une table et une fonction ; et, par l'émission scalaire, une récursion à travers la région et un `downsampling`.
+:   L'émetteur `-ls`, celui de `-vec`, compile l'`upsampling` en boucles séparées, comme le dit « Le mode vectoriel des régions ». Une boucle parcourt les instants d'une seule horloge, F·count par bloc, F étant le produit des facteurs des `upsampling` qui la contiennent ; le tampon d'un signal tient les instants de son horloge, M par échantillon. Une boucle lit un signal d'une horloge englobante à l'indice i ÷ (F/M), et la sortie Up(c, y) d'un `upsampling` par K lit y à l'indice K·i + K − 1. La sortie et le signal qu'elle fait sortir sont matérialisés, chacun sur son horloge. Un retard ne contraint plus le découpage quand il atteint la taille d'un bloc comptée en instants de son horloge, F fois la taille du bloc des échantillons. Une composante fortement connexe qui traverse une frontière, une récursion à travers la région, renvoie le programme à l'émission scalaire, de même que toute autre région (`ondemand`, `downsampling`, `interleaved`) ; une note en donne la raison. Le corpus enrobé `up`, un `upsampling` par 2, compilé sous `-vec`, rend ses 103 réponses : 79 programmes passent par `-ls`, 24 par l'émission scalaire, dont 11 parce qu'un affichage est dans la région, 4 pour une récursion de retard nul, et 9 pour ce que `-ls` ne couvre pas même sans région (`waveform`, table modifiable, `prefix`, fichier son, un seul super-nœud). Les enrobages `twin`, `half`, `down` et `updown` rendent aussi leurs réponses sous `-vec` (104, 103, 103, 104). Neuf programmes jumeaux, sans modèle, comparent bit à bit, en blocs de 32 et de 7, la sortie de `-vec` à celle de l'émission scalaire : un retard plus long qu'un bloc et plus court qu'un bloc de la région, une récursion à travers un tel retard, un long retard en anneau, un `upsampling` dans un `upsampling`, deux facteurs, trois sorties d'une région, un retard variable avec une table et une fonction ; et, par l'émission scalaire, une récursion à travers la région et un `downsampling`.
 
 :   Le `downsampling` suit la cadence périodique de « Le mode vectoriel des régions » : par horloge, une phase, champ de l'objet, et en tête de bloc le premier instant o et le nombre k des instants de la région ; ses boucles parcourent k instants. Chaque horloge a ainsi son nombre d'instants dans le bloc (count, N·count, k, N·k…), sa capacité, qui dimensionne ses tampons (N fois celle du parent pour un `upsampling`, celle du parent divisée par N, arrondie au-dessus, pour un `downsampling`), et son compteur pour les anneaux ; les indices se composent en remontant les horloges, ce qui emboîte les deux régions dans n'importe quel ordre. La sortie garde sa valeur d'un bloc à l'autre dans un champ. Un `downsampling` est reconnu par l'occurrence de son horloge : la propagation note son facteur, que les réécritures de la forme normale ne perdent pas, alors qu'elles changent l'écriture du compteur. Le compteur de la cadence est encore calculé dans une boucle du parent, sans être lu : un coût à retirer. Sous `-vec`, l'enrobage `down` (un `downsampling` par 2 à la fréquence double) rend ses 103 réponses, dont 80 par `-ls`, et l'enrobage `updown` (un `downsampling` dans un `upsampling`) ses 104, dont 81 par `-ls` ; les autres passent par l'émission scalaire pour les mêmes raisons que dans l'enrobage `up`. Six jumeaux de plus comparent bit à bit le `downsampling` à l'émission scalaire : seul, avec un retard plus long que son bloc, avec un anneau, emboîté dans un `upsampling` et l'inverse, trois régions emboîtées, et une sortie qui fait sortir un signal du dehors ; l'`ondemand` reste à l'émission scalaire.
 
@@ -1340,7 +1340,7 @@ scalaire, les 16 calculés	87,2	86,9	87,5
 
 Un module éteint ne coûte presque rien sous `-vec`, le test étant hors des boucles, et le coût suit le nombre de modules allumés ; tout allumé, les régions coûtent 7 % de plus que le programme sans région. Le mode scalaire paie un test par région et par échantillon. Sur ce programme, `-ls` est plus lent que l'émission scalaire, avec ou sans région : c'est une question de l'émetteur, non des régions.
 
-:   L'`ondemand` dont la demande varie à chaque échantillon prend la forme compactée de « Le mode vectoriel des régions ». La demande est matérialisée ; après sa boucle, un balayage des n instants du parent relève ceux de la région et compte ceux qui ont eu lieu, sans branchement : `idx[k] = i ; k += (h ≠ 0) ; done[i] = k`. La région tourne sur ses k instants, sans test ; son instant j est l'instant `idx[j]` de son parent, et sa sortie vaut `y[done[i] − 1]`, ou la valeur tenue tant que `done[i]` est nul. Chaque signal de la région reçoit une dépendance vers la demande, pour que ses boucles suivent le balayage ; une région emboîtée dans une région compactée a son prologue après ce balayage, dont elle compte les instants. Une récursion qui traverse la frontière forme une composante qui mêle deux horloges, et le programme garde l'émission scalaire, la forme emboîtée, comme le veut la règle [D] ci-dessus. Conformément à la règle [D], la forme compactée est une option, `-ls-compact` ; par défaut, un tel `ondemand` prend la forme emboîtée, l'émission scalaire du programme, et une note donne l'option. Seul `framed` reste entièrement à l'émission scalaire. L'enrobage `half` du corpus, dont la demande alterne à chaque échantillon, rend sous `-vec -ls-compact` ses 103 réponses, dont 80 par la forme compactée ; sous `-vec` seul, ses 103 réponses par la forme emboîtée. Neuf programmes jumeaux de plus comparent bit à bit la forme compactée à l'émission scalaire, emboîtée dans les autres régions et les contenant, et le banc différentiel en compte vingt-trois de plus, dont le détour par un filtre du parent.
+:   L'`ondemand` dont la demande varie à chaque échantillon prend la forme compactée de « Le mode vectoriel des régions ». La demande est matérialisée ; après sa boucle, un balayage des n instants du parent relève ceux de la région et compte ceux qui ont eu lieu, sans branchement : `idx[k] = i ; k += (h ≠ 0) ; done[i] = k`. La région tourne sur ses k instants, sans test ; son instant j est l'instant `idx[j]` de son parent, et sa sortie vaut `y[done[i] − 1]`, ou la valeur tenue tant que `done[i]` est nul. Chaque signal de la région reçoit une dépendance vers la demande, pour que ses boucles suivent le balayage ; une région emboîtée dans une région compactée a son prologue après ce balayage, dont elle compte les instants. Une récursion qui traverse la frontière forme une composante qui mêle deux horloges, et le programme garde l'émission scalaire, la forme emboîtée, comme le veut la règle [D] ci-dessus. Conformément à la règle [D], la forme compactée est une option, `-ls-compact` ; par défaut, un tel `ondemand` prend la forme emboîtée, l'émission scalaire du programme, et une note donne l'option. Seul `interleaved` reste entièrement à l'émission scalaire. L'enrobage `half` du corpus, dont la demande alterne à chaque échantillon, rend sous `-vec -ls-compact` ses 103 réponses, dont 80 par la forme compactée ; sous `-vec` seul, ses 103 réponses par la forme emboîtée. Neuf programmes jumeaux de plus comparent bit à bit la forme compactée à l'émission scalaire, emboîtée dans les autres régions et les contenant, et le banc différentiel en compte vingt-trois de plus, dont le détour par un filtre du parent.
 
 La mesure confirme la règle. Une chaîne de sept filtres saturés sous un `ondemand` qui tourne un instant sur deux ou un sur huit, en nanosecondes par échantillon (g++ 13.3, `-O3`, blocs de 256) :
 
@@ -1383,10 +1383,10 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 - La sortie d'une région est un signal de l'horloge parente.
 - La sortie rend la dernière valeur calculée par la région.
 - Pas de sortie qui collecte en dehors des tables, donc pas de primitive `vectorize`.
-- `framed(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
-- La fréquence d'échantillonnage vue dans un `framed` est celle de l'extérieur.
+- `interleaved(n, m, C)` est une primitive, pour le traitement par trames. Elle exécute C une fois par trame de k instants, avec une latence de k − 1. Deux opérations portent sa frontière : l'entrée `Unbraid(c, x, j, k)` et la sortie `Braid(c, y₀, …, yₖ₋₁)`, qui portent toutes deux la taille k de la trame. Leur sens est donné par leur équivalence avec un retard vu d'une sélection et avec `Up` ; elles se compilent par deux tampons de trame.
+- La fréquence d'échantillonnage vue dans un `interleaved` est celle de l'extérieur.
 - Le générateur d'une table voit la fréquence d'échantillonnage de la région où la table est écrite, bien que son contenu soit calculé en dehors de toute région. Une table donne accès aux premiers instants d'un signal, de manière absolue, là où un retard donne accès aux instants passés par rapport au présent : ce signal est un signal de la région, et suit sa fréquence. Une table en lecture seule a donc un exemplaire par fréquence vue, une table en lecture-écriture un exemplaire par occurrence.
-- Le mot-clé de cette primitive est `framed`, et non `interleave`, que `routes.lib` définit déjà.
+- Le mot-clé de cette primitive est `interleaved` : une version de C qui travaille sur des signaux entrelacés. Ce n'est ni `interleave`, que `routes.lib` définit déjà, ni `framed`, le nom d'abord retenu.
 - Une entrée vue d'un `upsampling` garde sa valeur pendant les N instants : il n'y a pas d'insertion de zéros, à la différence de l'implémentation précédente.
 - Un index de table et le sélecteur de `switch` sont traités de même : une obligation de certification, et une saturation quand la preuve échoue.
 - Dans le domaine d'horizon, chaque forme affine est écrite dans le temps de l'horloge de son signal ; seules la vue et la sortie convertissent.
@@ -1412,7 +1412,7 @@ Deux étapes antérieures, faites sur la branche `ccr-faae028d-7grw0l` de `grame
 
 - L'écriture d'un exemple spectral à trames qui se chevauchent.
 - Les règles du domaine d'horizon (encadrements, horizon d'une horloge, conversions de la vue et de la sortie) sont proposées ; elles sont à valider contre `HorizonAlgebra` lors de l'implémentation.
-- Le mode vectoriel de `framed` (voir « Le mode vectoriel des régions »), et un critère, mesuré, pour prendre la forme compactée d'un `ondemand` dont la demande varie à chaque échantillon, aujourd'hui sous l'option `-ls-compact`.
+- Le mode vectoriel de `interleaved` (voir « Le mode vectoriel des régions »), et un critère, mesuré, pour prendre la forme compactée d'un `ondemand` dont la demande varie à chaque échantillon, aujourd'hui sous l'option `-ls-compact`.
 - La primitive `switch(C₀, …, Cₘ₋₁)`, à introduire à terme, pour le code et pour l'intervalle de sa sortie. Même traitement : le calcul la définit par traduction (voir les exemples).
 
 ## Ouvertes

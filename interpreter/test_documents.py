@@ -381,16 +381,16 @@ class Interleaving(unittest.TestCase):
     def test_the_table(self):
         # « La primitive » : n = m = 1, k = 4 ; C receives a frame, the output unrolls its results
         x = [1, 2, 3, 4, 5, 6, 7, 8]
-        P = Program(framed(1, 1, self.scaled([1, 10, 100, 1000])))
+        P = Program(interleaved(1, 1, self.scaled([1, 10, 100, 1000])))
         self.assertEqual(P.run(8, [x]), [[0, 0, 0, 1, 20, 300, 4000, 5]])
 
     def test_latency(self):
         x = reals(40)
-        P = Program(framed(1, 1, par(WIRE, WIRE, WIRE, WIRE)))
+        P = Program(interleaved(1, 1, par(WIRE, WIRE, WIRE, WIRE)))
         self.assertEqual(P.run(40, [x]), [[0, 0, 0] + x[:37]])
 
     def test_frame_cadence(self):
-        P = Program(framed(1, 1, par(WIRE, WIRE, WIRE, WIRE)))
+        P = Program(interleaved(1, 1, par(WIRE, WIRE, WIRE, WIRE)))
         c = P.outputs[0].args[0]
         run = P.start([8], [[0] * 8])
         self.assertEqual(run.seen(cadence(c), S, 8), [0, 0, 0, 1, 0, 0, 0, 1])
@@ -399,13 +399,13 @@ class Interleaving(unittest.TestCase):
         # a body that reverses each frame
         x = list(range(1, 13))
         expected = [0, 0, 0, 4, 3, 2, 1, 8, 7, 6, 5, 12]
-        self.assertEqual(Program(framed(1, 1, route(4, (3, 2, 1, 0)))).run(12, [x]), [expected])
+        self.assertEqual(Program(interleaved(1, 1, route(4, (3, 2, 1, 0)))).run(12, [x]), [expected])
 
     def test_two_inputs_one_output(self):
         # the inputs of C : the k samples of the first input, then those of the second
         C = par(ADD, ADD)  # (a0 + a1, b0 + b1)
         a, b = [1, 2, 3, 4, 5, 6], [10, 20, 30, 40, 50, 60]
-        P = Program(framed(2, 1, C))
+        P = Program(interleaved(2, 1, C))
         # the output braids the two results of each frame : a0 + a1, then b0 + b1
         self.assertEqual(P.run(6, [a, b]), [[0, 3, 30, 7, 70, 11]])
 
@@ -413,7 +413,7 @@ class Interleaving(unittest.TestCase):
         # « L'équivalence avec les autres opérations » : the same values by the two paths
         k = self.K
         x = reals(41)
-        P = Program(framed(1, 1, seq(par(RAMP_TIMES, WIRE, MEM, WIRE))))
+        P = Program(interleaved(1, 1, seq(par(RAMP_TIMES, WIRE, MEM, WIRE))))
         (o,) = P.outputs
         c, ys = o.args
         run = P.start([41], [x])
@@ -430,17 +430,17 @@ class Interleaving(unittest.TestCase):
     def test_sampling_rate_seen(self):
         # « La règle de l'entrelacement » : the sampling rate seen by C is the one of the outside
         C = seq(par(CUT, CUT), par(SRC, SRC))
-        self.assertEqual(Program(framed(1, 1, C)).run(4, [[0] * 4], sr=48000), [[0, 48000, 48000, 48000]])
+        self.assertEqual(Program(interleaved(1, 1, C)).run(4, [[0] * 4], sr=48000), [[0, 48000, 48000, 48000]])
 
     def test_frame_of_one(self):
-        # with k = 1 there is no region : framed(n, m, C) is C
-        self.assertEqual(Program(framed(1, 1, ONE_POLE)).outputs, Program(ONE_POLE).outputs)
+        # with k = 1 there is no region : interleaved(n, m, C) is C
+        self.assertEqual(Program(interleaved(1, 1, ONE_POLE)).outputs, Program(ONE_POLE).outputs)
 
     def test_refused(self):
         with self.assertRaises(ValueError):
-            arity(framed(2, 1, par(WIRE, WIRE, WIRE)))
+            arity(interleaved(2, 1, par(WIRE, WIRE, WIRE)))
         with self.assertRaises(ValueError):
-            arity(framed(1, 1, par(ADD, WIRE)))
+            arity(interleaved(1, 1, par(ADD, WIRE)))
 
 
 RAMP_TIMES = seq(par(WIRE, RAMP), MUL)  # its input times the ramp of the region
