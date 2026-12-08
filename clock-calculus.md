@@ -409,7 +409,7 @@ The axioms give the root clock to constants, sliders and the cadences of the bas
 
 - **The rules verify, they do not infer.** Once the propagation has succeeded, their visibility conditions cannot fail any more: under the current clock k, every signal read has an ancestor of k as its clock. This is an invariant that each transformation must preserve; its verification is a certification obligation. **[D]**
 - **The cadence must be a non-negative integer**, and a selection or a subdivision for a region of the language. If the proof fails, certification fails: there is no fallback, since a cadence corrected silently would change the number of executions of a region. **[D]**
-- **The demand of an `ondemand` is a signal in [0, 1], integer or real.** The compiler checks that interval, which must hold for all time, and converts a real demand to an integer itself: a button is written as it is. **[D]** A toggle `(1-_)~_` is refused today: its interval [0, 1] is only established over the horizon of the analysis; it is written `(1-_)~_ : !=(0)`.
+- **The demand of an `ondemand` is a signal in [0, 1], integer or real.** The compiler checks that interval, which must hold for all time, and converts a real demand to an integer itself: a button is written as it is. **[D]** The toggle `(1-_)~_` is proved: since `b5d30e19f`, the interval of an integer `Iir` whose definition holds at every sample keeps its bound.
 
 # Values and laws
 
@@ -548,7 +548,7 @@ In the prototype, the vector emitter (`-ls`) writes its loops without conditions
 
 A demand at block rate, from a button or a checkbox, is the first case to optimise: the region runs at all the instants of a block or at none, the test leaves the loop, a disabled module costs nothing and an enabled one runs in full loops. It is the case of a modular synthesiser, where many modules are present and few are used.
 
-**State of the prototype.** The prototype is in the repository `orlarey/faust-ondemand`, branch `ondemand-prototype`, on top of `master-dev-certification-7`.
+**State of the prototype.** The prototype is in the repository `orlarey/faust-ondemand`, branch `ondemand-master-dev`, on top of `master-dev` `b5d30e19f` (where `master-dev-certification-9` is merged); the branch `ondemand-prototype`, on top of `master-dev-certification-7`, keeps the history from before the rebase.
 
 | Step | Content | State |
 | :--- | :--- | :--- |
