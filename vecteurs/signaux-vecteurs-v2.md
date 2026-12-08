@@ -10,7 +10,8 @@ language: fr
 
 Cette version explicite la réindexation $V[π]$, qui permet de sélectionner,
 de permuter et de dupliquer les composantes d'un vecteur. La version 1 ne la
-présentait que par un tableau de cinq lignes.
+présentait que par un tableau de cinq lignes. Elle illustre aussi les
+traductions entre le scalaire et le vectoriel par des diagrammes commutatifs.
 
 **Ajouts**
 
@@ -45,8 +46,24 @@ présentait que par un tableau de cinq lignes.
   - le comportement de la réindexation vis-à-vis de l'aplatissement, des
     opérations et des feuilles, avec des exemples ;
   - les endroits où la vectorisation produit des réindexations.
+- Des diagrammes commutatifs pour les traductions : correction de
+  l'aplatissement, plongement comme section de l'aplatissement, naturalité de
+  φ vis-à-vis de la réindexation et de la réduction, chaîne des formes et
+  critère de validation.
+- Une sous-section « Lecture catégorique » : la réindexation agit de façon
+  contravariante, la réduction de façon covariante, et l'aplatissement φ est
+  une transformation naturelle (exactement pour π, modulo AC pour κ). C'est la
+  forme précise de la dualité entre π et κ.
 
 **Modifications**
+
+- **Notation.** 𝕊 désigne désormais les seuls *termes* scalaires, et
+  $𝒟 = ℤ → ℝ$ les signaux vus comme fonctions du temps : $⟦S⟧ ∈ 𝒟$ et
+  $⟦V⟧ ∈ 𝒟^n$. $𝕍_n$ désigne les termes vectoriels de largeur $n$. Les
+  versions précédentes, comme `signaux.md`, notaient 𝕊 aussi bien les termes
+  que leurs dénotations ; les diagrammes ont besoin de les distinguer.
+- Les sous-sections « Plongement » et « Aplatissement » portent les
+  signatures précises $ι : 𝕊 → 𝕍_1$ et $φ : 𝕍_n → 𝕊^n$.
 
 - Dans la sous-section « Syntaxe » du langage des vecteurs de signaux, le
   tableau des opérations de routage est remplacé par un renvoi à la nouvelle
@@ -80,9 +97,16 @@ signaux de Faust à un langage de *vecteurs de signaux*. Elle décrit :
 7. l'algorithme de vectorisation, qui passe de la forme normale scalaire à la
    forme normale vectorielle, et la forme de calcul vectorielle.
 
-Les notations suivent `ondemand-expressivee/signaux.md` : 𝕊 pour les signaux,
-⟦·⟧ pour la sémantique, $\mathsf{def}⟦X⟧$ pour la définition d'un groupe
-récursif, $\mathtt{I}_c$ pour l'entrée $c$.
+Les notations suivent `ondemand-expressivee/signaux.md`, avec une précision :
+on distingue les termes de leurs dénotations.
+
+- 𝕊 est l'ensemble des **termes** de signaux (la syntaxe scalaire) ;
+- $𝒟 = ℤ → ℝ$ est l'ensemble des **signaux** vus comme fonctions du temps ;
+- ⟦·⟧ est la sémantique : $⟦S⟧ ∈ 𝒟$ pour un terme $S ∈ 𝕊$ ;
+- $𝕍_n$ est l'ensemble des termes vectoriels de largeur $n$, et 𝕍 leur
+  réunion ;
+- $\mathsf{def}⟦X⟧$ est la définition d'un groupe récursif, $\mathtt{I}_c$
+  l'entrée $c$.
 
 Les horloges (↓, ↑), les éléments d'interface, les tables, les fonctions
 étrangères et les sons sont laissés de côté.
@@ -140,8 +164,9 @@ de définitions récursives et le tuple des $m$ sorties.
 
 ## Sémantique
 
-Les entrées sont données par des signaux $x_c : ℤ → ℝ$, nuls pour $t < 0$. Un
-signal désigne une fonction du temps $⟦S⟧ : ℤ → ℝ$. On a $⟦S⟧(t) = 0$ pour
+Les entrées sont données par des signaux $x_c ∈ 𝒟$, nuls pour $t < 0$. Un
+terme $S ∈ 𝕊$ désigne un signal $⟦S⟧ ∈ 𝒟$, c'est-à-dire une fonction du temps
+$⟦S⟧ : ℤ → ℝ$. On a $⟦S⟧(t) = 0$ pour
 $t < 0$, et pour $t ≥ 0$ :
 
 ```math
@@ -174,8 +199,9 @@ de signaux fait du tuple une construction *de la grammaire elle-même*.
 
 ## Syntaxe
 
-Un terme vectoriel désigne un élément de $𝕊^n$. Sa **largeur** $n ∈ ℕ$ est
-connue statiquement. Ses composantes sont repérées par leur **position**
+Un terme vectoriel désigne un $n$-uplet de signaux, élément de $𝒟^n$. Sa
+**largeur** $n ∈ ℕ$ est connue statiquement ; on note $𝕍_n$ l'ensemble des
+termes de largeur $n$. Ses composantes sont repérées par leur **position**
 $1, 2, …, n$, et l'on note $[n] = \{1, …, n\}$ l'ensemble de ces positions.
 
 ```adt
@@ -516,7 +542,7 @@ explicite.
 
 ## Sémantique
 
-Un terme de largeur $n$ désigne un $n$-uplet de signaux, $⟦V⟧ ∈ 𝕊^n$. On note
+Un terme de largeur $n$ désigne un $n$-uplet de signaux, $⟦V⟧ ∈ 𝒟^n$. On note
 $⟦V⟧_j$ sa $j$-ème composante et $·$ la concaténation des tuples.
 
 ```math
@@ -588,7 +614,7 @@ vaut 1 pour un programme sans aucune régularité et tend vers $n$ pour un
 
 # Les deux traductions
 
-## Plongement ι : 𝕊 → 𝕍
+## Plongement ι : 𝕊 → 𝕍₁
 
 Tout signal se voit comme un vecteur de largeur 1 :
 
@@ -614,7 +640,7 @@ Le langage scalaire est donc le fragment de 𝕍 où ⋆, @, les constantes et l
 entrées sont de largeur 1, et où ‖ n'apparaît qu'en tête des définitions et des
 sorties.
 
-## Aplatissement φ : 𝕍 → 𝕊ⁿ
+## Aplatissement φ : 𝕍ₙ → 𝕊ⁿ
 
 L'aplatissement associe à un terme de largeur $n$ un $n$-uplet de termes
 scalaires. On note $φ(V)_j$ sa $j$-ème composante. À chaque symbole $X$ de
@@ -645,10 +671,37 @@ l'équation sémantique correspondante. Pour les symboles récursifs, on raisonn
 en plus par récurrence sur $t$, sous la condition de causalité.
 :::
 
+Autrement dit, le diagramme suivant commute. On y note sem la sémantique ⟦·⟧
+des termes vectoriels de largeur $n$, et semⁿ celle des tuples de termes
+scalaires, appliquée composante par composante. Aplatir puis interpréter
+donne la même chose qu'interpréter directement.
+
+```category "Correction de l'aplatissement"
+φ    : 𝕍ₙ -> 𝕊ⁿ
+sem  : 𝕍ₙ -> 𝒟ⁿ
+semⁿ : 𝕊ⁿ -> 𝒟ⁿ
+
+semⁿ . φ = sem
+```
+
 ::: proposition [Aplatissement du plongement]
 Pour tout signal $S$, $φ(ι(S)) = (S)$, au renommage $X ↦ \hat X$ près et
 modulo AC.
 :::
+
+En identifiant $𝕊^1$ à 𝕊, cela s'écrit $φ ∘ ι = \mathrm{id}_𝕊$ : ι est une
+**section** de φ. Le diagramme ne dessine pas la flèche identité, que porte
+l'équation. La réciproque est fausse : $ι ∘ φ ≠ \mathrm{id}$, puisque
+l'aplatissement oublie la structure vectorielle que le plongement ne
+reconstruit pas.
+
+```category "Le plongement est une section de l'aplatissement"
+ι  : 𝕊 -> 𝕍₁
+φ  : 𝕍₁ -> 𝕊
+id : 𝕊 -> 𝕊
+
+φ . ι = id
+```
 
 L'aplatissement est la *scalarisation*. C'est ce que fait aujourd'hui la
 propagation des boîtes, qui produit directement des termes de 𝕊.
@@ -656,6 +709,58 @@ propagation des boîtes, qui produit directement des termes de 𝕊.
 Les réindexations non injectives ne dupliquent rien. Avec des arbres partagés
 (*hash-consing*), $φ(V)_{π(j)}$ désigne le même nœud pour tous les $j$ de même
 image.
+
+## Lecture catégorique
+
+Les ensembles de positions $[n]$ et les applications entre eux organisent les
+termes vectoriels en une famille $(𝕍_n)_{n ∈ ℕ}$. Une application entre
+ensembles de positions agit sur cette famille de deux façons : par
+réindexation et par réduction.
+
+**La réindexation agit de façon contravariante.** À $π : [m] → [n]$ correspond
+$r_π : 𝕍_n → 𝕍_m$, $V ↦ V[π]$ : la flèche change de sens. La loi $(L_2)$
+s'écrit $r_{\mathrm{id}} = \mathrm{id}$ et $r_{π ∘ σ} = r_σ ∘ r_π$ : la
+composition s'inverse. L'application $n ↦ 𝕍_n$ est donc un foncteur
+**contravariant** sur les ensembles finis $[n]$.
+
+**La réduction agit de façon covariante.** À $κ : [n] → [m]$ correspond
+$r_κ = \mathsf{red}_⊕[κ] : 𝕍_n → 𝕍_m$, dans le même sens. Les lois $(L_7)$ et
+$(L_8)$ s'écrivent $r_{\mathrm{id}} = \mathrm{id}$ et
+$r_{κ ∘ κ'} = r_κ ∘ r_{κ'}$ : la composition est conservée. Le foncteur est
+cette fois **covariant**, modulo AC puisque $(L_8)$ réassocie ⊕.
+
+**L'aplatissement est naturel.** Du côté scalaire, π et κ agissent sur les
+tuples de termes :
+
+$$π^s : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad κ^s : (S_1, …, S_n) ↦ \big(\widetilde{⊕}\,\{S_j \mid κ(j) = i\}\big)_{i ∈ [m]}.$$
+
+Les équations de φ pour $V[π]$ et pour $\mathsf{red}_⊕[κ](V)$ disent
+exactement que les deux carrés suivants commutent : le premier strictement, le
+second modulo AC. Aplatir commute avec le routage : φ est une
+**transformation naturelle** des termes vectoriels vers les tuples de termes
+scalaires.
+
+```category "Naturalité de φ pour la réindexation"
+rπ : 𝕍ₙ -> 𝕍ₘ
+φₙ : 𝕍ₙ -> 𝕊ⁿ
+φₘ : 𝕍ₘ -> 𝕊ᵐ
+πˢ : 𝕊ⁿ -> 𝕊ᵐ
+
+φₘ . rπ = πˢ . φₙ
+```
+
+```category "Naturalité de φ pour la réduction, modulo AC"
+rκ : 𝕍ₙ -> 𝕍ₘ
+φₙ : 𝕍ₙ -> 𝕊ⁿ
+φₘ : 𝕍ₘ -> 𝕊ᵐ
+κˢ : 𝕊ⁿ -> 𝕊ᵐ
+
+φₘ . rκ = κˢ . φₙ
+```
+
+C'est la forme précise de la dualité entre π et κ : la réindexation *lit*, et
+agit de façon contravariante ; la réduction *accumule*, et agit de façon
+covariante.
 
 ## La vectorisation comme problème inverse
 
@@ -732,6 +837,30 @@ $$\mathsf{norm}(φ(V_N)) = S_N \qquad\text{et}\qquad \mathsf{norm}(φ(V_C)) = S_
 Comme $S_N$ est représenté par des arbres partagés, cette égalité est une
 comparaison de pointeurs. Chaque compilation peut donc **valider** son propre
 résultat. Sans régularisation, le critère se réduit à $φ(V_N) = S_N$ modulo AC.
+
+On note 𝒩 ⊆ 𝕊ⁿ les tuples de termes scalaires en forme normale, $𝕍^N$ et
+$𝕍^C$ les termes vectoriels en forme normale et en forme de calcul,
+$\mathsf{vect} : 𝒩 → 𝕍^N$ la vectorisation et $\mathsf{cf} : 𝕍^N → 𝕍^C$ le
+passage à la forme de calcul. $φ^N$ et $φ^C$ sont l'aplatissement restreint à
+ces deux ensembles. Le critère dit que le diagramme suivant commute :
+
+```category "Chaîne des formes et critère de validation"
+vect : 𝒩 -> 𝕍ᴺ
+cf   : 𝕍ᴺ -> 𝕍ᶜ
+φᴺ   : 𝕍ᴺ -> 𝕊ⁿ
+φᶜ   : 𝕍ᶜ -> 𝕊ⁿ
+norm : 𝕊ⁿ -> 𝒩
+id   : 𝒩 -> 𝒩
+
+norm . φᴺ . vect = id
+norm . φᶜ . cf = norm . φᴺ
+```
+
+La première équation est le critère pour $V_N = \mathsf{vect}(S_N)$ ; la
+flèche identité qu'elle mentionne n'est pas dessinée. La seconde dit que la
+forme de calcul ne change pas l'aplatissement normalisé. Ensemble, elles
+donnent $\mathsf{norm} ∘ φ^C ∘ \mathsf{cf} ∘ \mathsf{vect} = \mathrm{id}_𝒩$,
+c'est-à-dire le critère pour $V_C$.
 
 ## Canonicité
 
