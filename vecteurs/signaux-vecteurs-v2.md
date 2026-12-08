@@ -24,8 +24,9 @@ présentait que par un tableau de cinq lignes.
     source où elle est lue. Un exemple tabulé, la raison pour laquelle la
     flèche va du résultat vers la source, et le sens inverse de $κ : [n] → [m]$
     pour la réduction ;
-  - la notation de π par le tuple de ses images, dont la longueur est $m$ et
-    les valeurs des positions entre 1 et $n$ ;
+  - la définition de π par la simple liste des positions lues dans la
+    source, dans l'ordre des positions du résultat : sa longueur est $m$ et
+    ses valeurs sont des positions entre 1 et $n$ ;
   - la classification des réindexations : projection, sélection,
     permutation, diffusion, duplication ;
   - la factorisation de toute réindexation en une sélection suivie d'une
@@ -238,15 +239,20 @@ donc des positions du résultat vers celles de la source :
 
 $$π : [m] → [n], \qquad ⟦V[π]⟧_j = ⟦V⟧_{π(j)}.$$
 
-On peut lire $π : [m] → [n]$ comme : « pour chacune des $m$ positions du
-résultat, une position parmi les $n$ positions de la source ». L'ensemble de
-départ $[m]$ fixe la largeur du résultat ; l'ensemble d'arrivée $[n]$ doit être
-celui des positions de $V$, ce qu'exige la règle (W-Idx).
+La notation $π : [m] → [n]$ se lit ainsi : π est une **fonction** qui associe
+à chacune des $m$ positions du résultat une position parmi les $n$ positions
+de la source. L'ensemble de départ $[m]$ fixe la largeur du résultat ;
+l'ensemble d'arrivée $[n]$ doit être celui des positions de $V$, ce qu'exige
+la règle (W-Idx).
 
-**Notation par tuple.** On écrit π par le tuple de ses images,
-$π = (π(1), …, π(m))$. La **longueur** du tuple est la largeur $m$ du
-résultat ; chacune de ses **valeurs** est une position de la source, entre 1
-et $n$. Par exemple, avec $V = (a, b, c, d)$ et $π = (4, 1, 4)$, on a $n = 4$
+**Notation par tuple.** Comme les positions du résultat sont simplement
+$1, 2, …, m$, il suffit, pour définir π, de donner la **liste des positions
+lues dans la source**, dans l'ordre des positions du résultat :
+$π = (π(1), …, π(m))$. La première valeur de la liste est la position lue pour
+la composante 1 du résultat, la deuxième pour la composante 2, et ainsi de
+suite. La **longueur** de la liste est donc la largeur $m$ du résultat ;
+chacune de ses **valeurs** est une position de la source, entre 1 et $n$.
+Toute liste de cette forme définit une réindexation, et réciproquement. Par exemple, avec $V = (a, b, c, d)$ et $π = (4, 1, 4)$, on a $n = 4$
 et $m = 3$ :
 
 | position $j$ du résultat | position $π(j)$ lue dans $V$ | composante obtenue |
