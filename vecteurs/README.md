@@ -9,9 +9,10 @@ modifie plus, même pour une coquille.
 | :--- | :--- | :--- | :--- |
 | 0 | 8 décembre 2026 | `signaux-vecteurs-v0.md` | langage des signaux idéalisé, langage des vecteurs de signaux, uniformité des opérations, plongement et aplatissement, lois structurelles |
 | 1 | 8 décembre 2026 | `signaux-vecteurs-v1.md` | réduction, chaîne des formes (normale scalaire, normale vectorielle, de calcul vectorielle), algorithme de vectorisation, régularisation par éléments neutres |
+| 2 | 8 décembre 2026 | `signaux-vecteurs-v2.md` | la réindexation π explicitée : classification, factorisation, composition, exemples, routage de Faust (`route` = réindexation puis réduction) |
 
 Pour produire le PDF d'une version :
 
 ```sh
-make vecteurs/signaux-vecteurs-v1.pdf
+make vecteurs/signaux-vecteurs-v2.pdf
 ```
