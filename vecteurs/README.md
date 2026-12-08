@@ -1,0 +1,17 @@
+# Du langage des signaux au langage des vecteurs de signaux
+
+Notes de travail au format [markpage](https://markpage.org), une par version.
+Chaque version commence par une section « Évolutions depuis la version
+précédente ». Une version est figée dès que la suivante existe : on ne la
+modifie plus, même pour une coquille.
+
+| version | date | fichier | contenu |
+| :--- | :--- | :--- | :--- |
+| 0 | 8 décembre 2026 | `signaux-vecteurs-v0.md` | langage des signaux idéalisé, langage des vecteurs de signaux, uniformité des opérations, plongement et aplatissement, lois structurelles |
+| 1 | 8 décembre 2026 | `signaux-vecteurs-v1.md` | réduction, chaîne des formes (normale scalaire, normale vectorielle, de calcul vectorielle), algorithme de vectorisation, régularisation par éléments neutres |
+
+Pour produire le PDF d'une version :
+
+```sh
+make vecteurs/signaux-vecteurs-v1.pdf
+```

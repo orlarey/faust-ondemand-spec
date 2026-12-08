@@ -1,10 +1,14 @@
 ---
 title: Du langage des signaux au langage des vecteurs de signaux
-subtitle: Formalisation idéalisée — note de travail v0
+subtitle: Formalisation idéalisée — version 0, 8 décembre 2026
 date: 8 décembre 2026
 document-style: note-a4
 language: fr
 ---
+
+# Évolutions depuis la version précédente
+
+Version initiale.
 
 # Objet
 
