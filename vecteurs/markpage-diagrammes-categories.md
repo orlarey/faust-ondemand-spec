@@ -21,11 +21,16 @@ Les versions 0.1.6 à 0.1.8 de markpage ont traité une partie de ces points.
 - **0.1.7.** Empêche une légende de passer seule sur la page suivante.
 - **0.1.8.** Fait deux choses :
   - elle estime la largeur des glyphes selon le type de caractère : la boucle `id` ne recouvre plus 𝒩 ;
-  - elle réalise S1 avec des étiquettes en LaTeX entre dollars, composées par MathJax. On écrit `pt : Vn -> Vm $\tilde{\pi}$`, et `object Vn $\mathbb{V}_n$` pour un objet. S2 est ainsi réglée pour les éléments étiquetés.
+  - elle réalise S1 avec des étiquettes LaTeX entre dollars, composées par MathJax. S2 est ainsi réglée pour les éléments étiquetés. Exemple :
+
+```text
+object Vn $\mathbb{V}_n$
+pt : Vn -> Vm $\tilde{\pi}$
+```
 
 Restent ouverts : S3 (commutation modulo AC), S4, S5 et S6.
 
-La v2 utilise maintenant les étiquettes `$\tilde{\pi}$` et `$\tilde{\kappa}$`. Une tilde Unicode combinante reste mal placée sur une lettre grecque, car la police du texte ne sait pas la positionner. Il faut donc passer par une étiquette LaTeX.
+La v2 utilise maintenant des étiquettes LaTeX pour π̃ et κ̃. Une tilde Unicode combinante reste mal placée sur une lettre grecque, car la police du texte ne sait pas la positionner. Il faut donc passer par une étiquette LaTeX.
 
 # Anomalies
 
