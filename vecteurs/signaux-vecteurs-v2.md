@@ -13,6 +13,10 @@ de permuter et de dupliquer les composantes d'un vecteur. La version 1 ne la
 présentait que par un tableau de cinq lignes. Elle illustre aussi les
 traductions entre le scalaire et le vectoriel par des diagrammes commutatifs.
 
+Cette section résume les changements : elle emploie des notations qui ne sont
+définies que plus loin. L'index des notations, en fin de document, indique
+pour chacune la section qui la définit.
+
 **Ajouts**
 
 - Une sous-section « La réindexation π : projections, sélections,
@@ -42,18 +46,21 @@ traductions entre le scalaire et le vectoriel par des diagrammes commutatifs.
     réindexation » : un tableau des trois sortes de sorties selon les fibres
     de κ (une entrée, une somme, la constante 0), et la formulation de `route`
     comme produit par une matrice à coefficients entiers naturels, où la
-    réindexation, la sélection et la permutation sont des cas particuliers ;
-  - le comportement de la réindexation vis-à-vis de l'aplatissement, des
-    opérations et des feuilles, avec des exemples ;
-  - les endroits où la vectorisation produit des réindexations.
+    réindexation, la sélection et la permutation sont des cas particuliers.
+- Deux compléments sur la réindexation, placés après les notions qu'ils
+  utilisent : son comportement vis-à-vis de l'aplatissement, des opérations
+  et des feuilles (fin de la section « Lois structurelles ») ; les endroits
+  où la vectorisation produit des réindexations (fin de la section
+  « Vectorisation »).
 - Des diagrammes commutatifs pour les traductions : correction de
   l'aplatissement, plongement comme section de l'aplatissement, naturalité de
   φ vis-à-vis de la réindexation et de la réduction, chaîne des formes et
   critère de validation.
-- Une sous-section « Lecture catégorique » : la réindexation agit de façon
+- Une section « Lecture catégorique », après les lois structurelles : la réindexation agit de façon
   contravariante, la réduction de façon covariante, et l'aplatissement φ est
   une transformation naturelle (exactement pour π, modulo AC pour κ). C'est la
   forme précise de la dualité entre π et κ.
+- Un index des notations, en fin de document.
 
 **Modifications**
 
@@ -68,6 +75,37 @@ traductions entre le scalaire et le vectoriel par des diagrammes commutatifs.
 - Dans la sous-section « Syntaxe » du langage des vecteurs de signaux, le
   tableau des opérations de routage est remplacé par un renvoi à la nouvelle
   sous-section.
+- **Toute notation est définie avant son emploi.** Une relecture systématique
+  a ajouté les définitions manquantes :
+  - la tête $\mathsf{hd}(s)$ d'un nœud, ses arguments $\mathsf{arg}_p(s)$,
+    les données $k(s)$, $c(s)$, $i(s)$ des feuilles, la classe $D(u)$ d'un
+    nœud, la hauteur et $σ_∞$ ;
+  - la largeur $|V|$, la composante $⟦V⟧_j$, l'écriture $(k_1, …, k_n)$ et
+    $\vec 1$ des vecteurs de constantes, la notation $(a, b, c, d)$ des
+    exemples ;
+  - le DAG et le partage, la normalisation norm, la réunion ⊎ de
+    multi-ensembles, l'équivalence sémantique ≡, la notation $λt.\,e$ ;
+  - les noms et lettres des exemples : constantes $a_i$, $b_i$, primitive
+    unaire $f$, sigle SIMD, passe `revealMatrix`, option `-fam`.
+- **Symboles qui désignaient deux choses.** Ils ont été renommés :
+  - 𝒮 désigne les nœuds du DAG, et 𝒩 seulement les tuples en forme normale ;
+  - θ et δ désignent la sélection et la duplication d'une factorisation, et ι
+    seulement le plongement ;
+  - $X^{\flat}$ désigne le symbole scalaire associé à $X$, et le chapeau seulement
+    l'interprétation d'une primitive ($\hat⋆$) ;
+  - les membres d'une classe s'écrivent $s_j$ au lieu de $c_j$, les gains de
+    l'exemple 1 $g_i$ au lieu de $c_i$, les dimensions d'une matrice
+    transposée $r × s$ au lieu de $r × c$, car $c$ désigne une entrée ;
+  - $|𝒮|$ et $A$ comptent les nœuds et les arcs, au lieu de $N$ et $E$, car
+    $N$ marque la forme normale ;
+  - les applications $V ↦ V[π]$ et $V ↦ \mathsf{red}_⊕[κ](V)$ s'écrivent
+    $(·)[π]$ et $\mathsf{red}_⊕[κ]$, au lieu de $r_π$ et $r_κ$ ;
+  - les sorties de `route` s'écrivent avec les composantes $(a, b, c)$, au
+    lieu de $V_1$, $V_2$, $V_3$, qui désignent des termes.
+- **Renvois en avant.** Les passages qui utilisaient une notion définie plus
+  loin ont été déplacés après elle (voir les compléments ci-dessus et la
+  « Lecture catégorique »), ou portent un renvoi explicite à la section qui
+  la définit.
 
 **Terminologie**
 
@@ -199,9 +237,10 @@ de signaux fait du tuple une construction *de la grammaire elle-même*.
 
 ## Syntaxe
 
-Un terme vectoriel désigne un $n$-uplet de signaux, élément de $𝒟^n$. Sa
-**largeur** $n ∈ ℕ$ est connue statiquement ; on note $𝕍_n$ l'ensemble des
-termes de largeur $n$. Ses composantes sont repérées par leur **position**
+Un terme vectoriel $V$ désigne un $n$-uplet de signaux $⟦V⟧ ∈ 𝒟^n$, dont on
+note $⟦V⟧_j$ la $j$-ème composante ; la sous-section « Sémantique » en donne
+la définition. Sa **largeur** $n ∈ ℕ$ est connue statiquement ; on la note
+$|V|$, et l'on note $𝕍_n$ l'ensemble des termes de largeur $n$. Ses composantes sont repérées par leur **position**
 $1, 2, …, n$, et l'on note $[n] = \{1, …, n\}$ l'ensemble de ces positions.
 
 ```adt
@@ -217,7 +256,10 @@ V ::= K(k₁, …, kₙ)       (* vecteur de constantes, kⱼ réels *)
 ```
 
 Dans la suite, on écrit $\vec k$ pour `K(k₁, …, kₙ)` et $\mathtt{I}[\vec c]$
-pour `I(c₁, …, cₙ)`. Dans $V[π]$ et $\mathsf{red}_⊕[κ](V)$, $n$ est la largeur
+pour `I(c₁, …, cₙ)`. On écrit aussi $(k_1, …, k_n)$ pour $\vec k$, et
+$\vec 1$ pour $(1, …, 1)$. Dans les exemples, $V = (a, b, c, d)$ désigne un
+vecteur de largeur 4 dont les composantes sont les signaux $a$, $b$, $c$ et
+$d$. Dans $V[π]$ et $\mathsf{red}_⊕[κ](V)$, $n$ est la largeur
 de $V$ et $m$ celle du résultat.
 
 Une définition récursive est maintenant un **terme vectoriel** et non plus un
@@ -269,7 +311,7 @@ La notation $π : [m] → [n]$ se lit ainsi : π est une **fonction** qui associ
 à chacune des $m$ positions du résultat une position parmi les $n$ positions
 de la source. L'ensemble de départ $[m]$ fixe la largeur du résultat ;
 l'ensemble d'arrivée $[n]$ doit être celui des positions de $V$, ce qu'exige
-la règle (W-Idx).
+la règle (W-Idx) de la sous-section « Largeurs ».
 
 **Notation par tuple.** Comme les positions du résultat sont simplement
 $1, 2, …, m$, il suffit, pour définir π, de donner la **liste des positions
@@ -334,20 +376,23 @@ composante atteinte plusieurs fois est **partagée**, et non recalculée.
 ::: proposition [Sélection, puis duplication]
 Toute réindexation se factorise en une sélection suivie d'une duplication
 surjective. Soit $\{i_1 < ⋯ < i_k\}$ l'image de π. Posons
-$ι = (i_1, …, i_k)$, injective, et $ρ : [m] → [k]$, surjective, avec
-$ρ(j) = q$ si $π(j) = i_q$. Alors $π = ι ∘ ρ$, et par $(L_2)$ :
+$θ = (i_1, …, i_k)$, injective, et $δ : [m] → [k]$, surjective, avec
+$δ(j) = q$ si $π(j) = i_q$. Alors $π = θ ∘ δ$, et par la règle de
+composition (sous-section « Composition » ci-dessous) :
 
-$$V[π] = V[ι][ρ].$$
+$$V[π] = V[θ][δ].$$
 :::
 
 On garde d'abord les composantes utiles, puis on les distribue. Par exemple,
-$π = (3, 1, 3, 3)$ sur une largeur 4 donne $ι = (1, 3)$, qui sélectionne les
-composantes 1 et 3, puis $ρ = (2, 1, 2, 2)$, qui les distribue.
+$π = (3, 1, 3, 3)$ sur une largeur 4 donne $θ = (1, 3)$, qui sélectionne les
+composantes 1 et 3, puis $δ = (2, 1, 2, 2)$, qui les distribue.
 
 ### Composition
 
 Réindexer deux fois revient à réindexer une fois, par la composée prise dans
-l'ordre inverse : $V[π][σ] = V[π ∘ σ]$ $(L_2)$. La composante $j$ de
+l'ordre inverse : pour $π : [m] → [n]$ et $σ : [l] → [m]$,
+$V[π][σ] = V[π ∘ σ]$. C'est la loi $(L_2)$ de la section « Lois
+structurelles ». La composante $j$ de
 $V[π][σ]$ est la composante $σ(j)$ de $V[π]$, c'est-à-dire la composante
 $π(σ(j))$ de $V$.
 
@@ -377,13 +422,13 @@ quelconques.
 | $(4, 1, 4)$ | $(d, a, d)$ | sélection et duplication mêlées |
 | $()$ | ε | sélection vide |
 
-**Transposition.** Plus généralement, un vecteur de largeur $r · c$ peut se
-lire comme une matrice de $r$ lignes et $c$ colonnes, rangée ligne par ligne.
+**Transposition.** Plus généralement, un vecteur de largeur $r · s$ peut se
+lire comme une matrice de $r$ lignes et $s$ colonnes, rangée ligne par ligne.
 Sa transposée, rangée elle aussi ligne par ligne, est la réindexation
 
-$$π\big((q − 1)\, r + p\big) = (p − 1)\, c + q, \qquad p ∈ [r],\; q ∈ [c].$$
+$$π\big((q − 1)\, r + p\big) = (p − 1)\, s + q, \qquad p ∈ [r],\; q ∈ [s].$$
 
-Pour $r = 2$, $c = 3$ et $V = (a, b, c, d, e, f)$, dont les lignes sont
+Pour $r = 2$, $s = 3$ et $V = (a, b, c, d, e, f)$, dont les lignes sont
 $(a, b, c)$ et $(d, e, f)$, on obtient $π = (1, 4, 2, 5, 3, 6)$ et
 $V[π] = (a, d, b, e, c, f)$. C'est un **entrelacement** des deux lignes.
 
@@ -416,7 +461,7 @@ $$\mathsf{route} = \mathsf{red}_+[κ]\big(V[π]\big), \qquad π = (s_1, …, s_r
 La réindexation π lit les sources, et la réduction κ accumule sur les
 destinations ; une fibre vide de κ donne bien $e_+ = 0$. Par exemple,
 `route(3,2,(1,2),(2,1),(3,2))` donne $π = (1, 2, 3)$ et $κ = (2, 1, 2)$,
-donc les sorties $(V_2,\; V_1 + V_3)$. Quand κ est bijective, il n'y a ni
+donc, pour $V = (a, b, c)$, les sorties $(b,\; a + c)$. Quand κ est bijective, il n'y a ni
 somme ni zéro, et `route` se réduit à la réindexation $V[π ∘ κ^{-1}]$ :
 l'inversion du tableau précédent est le cas $π = \mathrm{id}$,
 $κ = (4, 3, 2, 1)$.
@@ -459,52 +504,8 @@ Pour `route(3,2,(1,2),(2,1),(3,2))`, la matrice est
 
 $$M = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \end{pmatrix},$$
 
-dont la deuxième ligne contient deux 1 : c'est la somme $V_1 + V_3$, qu'aucune
+dont la deuxième ligne contient deux 1 : c'est la somme $a + c$ des composantes 1 et 3, qu'aucune
 réindexation ne peut produire.
-
-### Réindexation, aplatissement et opérations
-
-**Aplatissement.** On a $φ(V[π])_j = φ(V)_{π(j)}$ : la réindexation ne crée
-aucun nœud scalaire. Avec des arbres partagés, une composante dupliquée
-désigne le même nœud. Par exemple, si $V = ×((k_1, k_2), \mathtt{I}[(0, 1)])$,
-alors
-
-$$φ(V[(2, 2, 1)]) = \big(×\{k_2, \mathtt{I}_1\},\; ×\{k_2, \mathtt{I}_1\},\; ×\{k_1, \mathtt{I}_0\}\big),$$
-
-où les deux premières composantes sont un seul et même nœud.
-
-**Passage à travers une opération** $(L_4)$. Une réindexation peut descendre
-à travers une opération appliquée composante par composante, puis être
-absorbée par les feuilles $(L_6)$ :
-
-$$×\big((c_1, c_2, c_3), \mathtt{I}[(0, 1, 2)]\big)[(3, 1)] = ×\big((c_1, c_2, c_3)[(3, 1)], \mathtt{I}[(0, 1, 2)][(3, 1)]\big) = ×\big((c_3, c_1), \mathtt{I}[(2, 0)]\big).$$
-
-Quand π est une sélection, la descente fait **économiser** du calcul : on ne
-calcule plus que les voies utiles, ici 2 au lieu de 3. Quand π duplique, elle
-en fait **perdre** : on recalcule des voies identiques. La forme normale
-vectorielle et la forme de calcul vectorielle ne choisiront donc pas toujours
-le même sens.
-
-**Groupes récursifs.** Une réindexation ne descend pas dans un symbole
-récursif : $X[π]$ reste tel quel. La projection $X_i$ du langage scalaire est
-le cas $π = (i)$, et la règle (Rec) de la vectorisation rassemble des
-projections d'un même groupe en une seule réindexation $X[(i_1, …, i_n)]$.
-
-### Où la vectorisation produit des réindexations
-
-Le rassemblement $Γ$ de la vectorisation est une concaténation de classes
-suivie d'une réindexation. Une réindexation y apparaît dans trois cas :
-
-- **Duplication.** Un même nœud figure plusieurs fois dans un tuple, par
-  exemple un retard de 1 commun à plusieurs filtres. On obtient une
-  diffusion : $(1)[(1, 1)]$ dans l'exemple 2 de la vectorisation.
-- **Désalignement.** Les arguments d'une classe appartiennent à une classe
-  rangée dans un autre ordre. On obtient une permutation.
-- **Mélange de classes.** Les arguments viennent de plusieurs classes. On
-  obtient une sélection dans leur concaténation, souvent un entrelacement.
-
-Dans les deux derniers cas, la phase d'ordre cherche à rendre π égale à
-l'identité ; l'alignement parfait est précisément l'absence de réindexation.
 
 ## Largeurs
 
@@ -542,8 +543,9 @@ explicite.
 
 ## Sémantique
 
-Un terme de largeur $n$ désigne un $n$-uplet de signaux, $⟦V⟧ ∈ 𝒟^n$. On note
-$⟦V⟧_j$ sa $j$-ème composante et $·$ la concaténation des tuples.
+Un terme de largeur $n$ désigne un $n$-uplet de signaux, $⟦V⟧ ∈ 𝒟^n$, de
+composantes $⟦V⟧_j$. On note $·$ la concaténation des tuples et $λt.\, e$ la
+fonction $t ↦ e$.
 
 ```math
 \begin{aligned}
@@ -582,7 +584,7 @@ moyens :
 :::
 
 Les montants de retard ne forment pas une catégorie de plus : ce sont des
-signaux comme les autres. Un vecteur de retards hétérogènes est donc un $V_2$
+signaux comme les autres. Dans $V_1 @ V_2$, un vecteur $V_2$ de retards hétérogènes est donc un terme
 dont les composantes diffèrent par l'un des trois moyens ci-dessus.
 
 ## Une contrainte locale, pas globale
@@ -603,7 +605,10 @@ l'expressivité, comme le montre le plongement de la section suivante.
 
 ## Mesure
 
-On note $\#V$ le nombre de nœuds distincts du DAG de $V$, partage compris. Pour
+Un terme se représente par le graphe orienté acyclique (DAG, *directed
+acyclic graph*) de ses sous-termes, où un sous-terme commun n'apparaît
+qu'une fois : c'est le **partage**. On note $\#V$ le nombre de nœuds
+distincts du DAG de $V$. Pour
 un tuple $\vec S$ de termes scalaires, on note $\#\vec S$ le nombre de nœuds
 scalaires distincts.
 
@@ -644,8 +649,8 @@ sorties.
 
 L'aplatissement associe à un terme de largeur $n$ un $n$-uplet de termes
 scalaires. On note $φ(V)_j$ sa $j$-ème composante. À chaque symbole $X$ de
-largeur $n$, on associe un symbole scalaire $\hat X$ avec
-$\mathsf{def}⟦\hat X⟧ = φ(\mathsf{def}⟦X⟧)$.
+largeur $n$, on associe un symbole scalaire $X^{\flat}$ (« $X$ aplati ») avec
+$\mathsf{def}⟦X^{\flat}⟧ = φ(\mathsf{def}⟦X⟧)$.
 
 ```math
 \begin{aligned}
@@ -653,7 +658,7 @@ $\mathsf{def}⟦\hat X⟧ = φ(\mathsf{def}⟦X⟧)$.
 φ(\mathtt{I}[\vec c]) &= (\mathtt{I}_{c_1}, …, \mathtt{I}_{c_n})\\
 φ(⋆(V_1, …, V_a))_j &= ⋆\big(φ(V_1)_j, …, φ(V_a)_j\big)\\
 φ(V_1 @ V_2)_j &= φ(V_1)_j @ φ(V_2)_j\\
-φ(X) &= (\hat X_1, …, \hat X_n)\\
+φ(X) &= (X^{\flat}_1, …, X^{\flat}_n)\\
 φ(ε) &= ()\\
 φ(V_1 ‖ V_2) &= φ(V_1) · φ(V_2)\\
 φ(V[π])_j &= φ(V)_{π(j)}\\
@@ -685,14 +690,14 @@ semⁿ . φ = sem
 ```
 
 ::: proposition [Aplatissement du plongement]
-Pour tout signal $S$, $φ(ι(S)) = (S)$, au renommage $X ↦ \hat X$ près et
+Pour tout signal $S$, $φ(ι(S)) = (S)$, au renommage $X ↦ X^{\flat}$ près et
 modulo AC.
 :::
 
 En identifiant $𝕊^1$ à 𝕊, cela s'écrit $φ ∘ ι = \mathrm{id}_𝕊$ : ι est une
 **section** de φ. Le diagramme dessine l'identité de 𝕊 comme une boucle. Une
-section est un monomorphisme, et φ, qui en est une rétraction, un
-épimorphisme : d'où la queue sur ι et la double pointe sur φ. La
+section est un monomorphisme (simplifiable à gauche), et φ, dont ι est une
+section, est un épimorphisme (simplifiable à droite) : d'où la queue sur ι et la double pointe sur φ. La
 réciproque est fausse : $ι ∘ φ ≠ \mathrm{id}$, puisque
 l'aplatissement oublie la structure vectorielle que le plongement ne
 reconstruit pas.
@@ -711,59 +716,6 @@ propagation des boîtes, qui produit directement des termes de 𝕊.
 Les réindexations non injectives ne dupliquent rien. Avec des arbres partagés
 (*hash-consing*), $φ(V)_{π(j)}$ désigne le même nœud pour tous les $j$ de même
 image.
-
-## Lecture catégorique
-
-Les ensembles de positions $[n]$ et les applications entre eux organisent les
-termes vectoriels en une famille $(𝕍_n)_{n ∈ ℕ}$. Une application entre
-ensembles de positions agit sur cette famille de deux façons : par
-réindexation et par réduction.
-
-**La réindexation agit de façon contravariante.** À $π : [m] → [n]$ correspond
-$r_π : 𝕍_n → 𝕍_m$, $V ↦ V[π]$ : la flèche change de sens. La loi $(L_2)$
-s'écrit $r_{\mathrm{id}} = \mathrm{id}$ et $r_{π ∘ σ} = r_σ ∘ r_π$ : la
-composition s'inverse. L'application $n ↦ 𝕍_n$ est donc un foncteur
-**contravariant** sur les ensembles finis $[n]$.
-
-**La réduction agit de façon covariante.** À $κ : [n] → [m]$ correspond
-$r_κ = \mathsf{red}_⊕[κ] : 𝕍_n → 𝕍_m$, dans le même sens. Les lois $(L_7)$ et
-$(L_8)$ s'écrivent $r_{\mathrm{id}} = \mathrm{id}$ et
-$r_{κ ∘ κ'} = r_κ ∘ r_{κ'}$ : la composition est conservée. Le foncteur est
-cette fois **covariant**, modulo AC puisque $(L_8)$ réassocie ⊕.
-
-**L'aplatissement est naturel.** Du côté scalaire, π et κ agissent sur les
-tuples de termes :
-
-$$\tilde π : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad \tilde κ : (S_1, …, S_n) ↦ \big(\widetilde{⊕}\,\{S_j \mid κ(j) = i\}\big)_{i ∈ [m]}.$$
-
-Les équations de φ pour $V[π]$ et pour $\mathsf{red}_⊕[κ](V)$ disent
-exactement que les deux carrés suivants commutent : le premier strictement, le
-second modulo AC, ce que rappelle la marque $≡_{\mathrm{AC}}$ au centre du
-second carré. Aplatir commute avec le routage : φ est une
-**transformation naturelle** des termes vectoriels vers les tuples de termes
-scalaires.
-
-```category "Naturalité de φ pour la réindexation"
-rπ : 𝕍ₙ -> 𝕍ₘ
-φₙ : 𝕍ₙ -> 𝕊ⁿ
-φₘ : 𝕍ₘ -> 𝕊ᵐ
-πt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\pi}$
-
-φₘ . rπ = πt . φₙ
-```
-
-```category "Naturalité de φ pour la réduction, modulo AC"
-rκ : 𝕍ₙ -> 𝕍ₘ
-φₙ : 𝕍ₙ -> 𝕊ⁿ
-φₘ : 𝕍ₘ -> 𝕊ᵐ
-κt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\kappa}$
-
-φₘ . rκ = κt . φₙ $\equiv_{\mathrm{AC}}$
-```
-
-C'est la forme précise de la dualité entre π et κ : la réindexation *lit*, et
-agit de façon contravariante ; la réduction *accumule*, et agit de façon
-covariante.
 
 ## La vectorisation comme problème inverse
 
@@ -792,14 +744,17 @@ préservent φ, donc la sémantique.
 ```
 
 Dans $(L_3)$, $\mathrm{inj}_1$ et $\mathrm{inj}_2$ sont les injections
-canoniques de $[|V_1|]$ et $[|V_2|]$ dans $[|V_1| + |V_2|]$. Dans $(L_{10})$,
+canoniques de $[|V_1|]$ et $[|V_2|]$ dans $[|V_1| + |V_2|]$. Dans $(L_6)$,
+$\vec c ∘ π$ est la liste $(c_{π(1)}, …, c_{π(m)})$, en voyant $\vec c$ comme
+une application $[n] → ℕ$. Dans $(L_{10})$,
 $κ_A + κ_B$ est l'application qui vaut $κ_A$ sur les positions de $A$ et $κ_B$
 sur celles de $B$, de même ensemble d'arrivée ; le ⊕ du membre droit est la
 primitive binaire, appliquée composante par composante.
 
 Les lois $(L_1)$ à $(L_7)$ préservent φ exactement. Les lois $(L_8)$ à
 $(L_{10})$ réassocient ⊕ : elles préservent φ modulo AC, donc
-$\mathsf{norm} ∘ φ$, où norm est la normalisation scalaire.
+$\mathsf{norm} ∘ φ$, où $\mathsf{norm} : 𝕊^n → 𝕊^n$ est la normalisation
+scalaire du compilateur, qui ramène un tuple de termes à sa forme normale.
 
 Deux remarques sur ces lois.
 
@@ -815,6 +770,91 @@ Deux remarques sur ces lois.
   L'aplatissement reste le même grâce au partage, mais le terme vectoriel
   calcule trois fois la même valeur. Une forme normale vectorielle devra arbitrer entre canonicité et
   coût.
+
+## Réindexation, aplatissement et opérations
+
+**Aplatissement.** On a $φ(V[π])_j = φ(V)_{π(j)}$ : la réindexation ne crée
+aucun nœud scalaire. Avec des arbres partagés, une composante dupliquée
+désigne le même nœud. Par exemple, si $V = ×((k_1, k_2), \mathtt{I}[(0, 1)])$,
+alors
+
+$$φ(V[(2, 2, 1)]) = \big(×\{k_2, \mathtt{I}_1\},\; ×\{k_2, \mathtt{I}_1\},\; ×\{k_1, \mathtt{I}_0\}\big),$$
+
+où les deux premières composantes sont un seul et même nœud.
+
+**Passage à travers une opération** $(L_4)$. Une réindexation peut descendre
+à travers une opération appliquée composante par composante, puis être
+absorbée par les feuilles $(L_6)$ :
+
+$$×\big((k_1, k_2, k_3), \mathtt{I}[(0, 1, 2)]\big)[(3, 1)] = ×\big((k_1, k_2, k_3)[(3, 1)], \mathtt{I}[(0, 1, 2)][(3, 1)]\big) = ×\big((k_3, k_1), \mathtt{I}[(2, 0)]\big).$$
+
+Quand π est une sélection, la descente fait **économiser** du calcul : on ne
+calcule plus que les voies utiles, ici 2 au lieu de 3. Quand π duplique, elle
+en fait **perdre** : on recalcule des voies identiques. La forme normale
+vectorielle et la forme de calcul vectorielle ne choisiront donc pas toujours
+le même sens.
+
+**Groupes récursifs.** Une réindexation ne descend pas dans un symbole
+récursif : $X[π]$ reste tel quel. La projection $X_i$ du langage scalaire est
+le cas $π = (i)$, et la vectorisation (règle (Rec) de la phase 1, section « Vectorisation »)
+rassemble des
+projections d'un même groupe en une seule réindexation $X[(i_1, …, i_n)]$.
+
+# Lecture catégorique
+
+Les ensembles de positions $[n]$ et les applications entre eux organisent les
+termes vectoriels en une famille $(𝕍_n)_{n ∈ ℕ}$. Une application entre
+ensembles de positions agit sur cette famille de deux façons : par
+réindexation et par réduction.
+
+**La réindexation agit de façon contravariante.** À $π : [m] → [n]$ correspond
+l'application $(·)[π] : 𝕍_n → 𝕍_m$, $V ↦ V[π]$ : la flèche change de sens.
+Pour $σ : [l] → [m]$, la loi $(L_2)$ s'écrit $(·)[\mathrm{id}] = \mathrm{id}$
+et $(·)[π ∘ σ] = (·)[σ] ∘ (·)[π]$ : la composition s'inverse. L'application $n ↦ 𝕍_n$ est donc un foncteur
+**contravariant** sur les ensembles finis $[n]$.
+
+**La réduction agit de façon covariante.** À $κ : [n] → [m]$ correspond
+l'application $\mathsf{red}_⊕[κ] : 𝕍_n → 𝕍_m$, dans le même sens. Pour
+$κ' : [l] → [n]$, les lois $(L_7)$ et $(L_8)$ s'écrivent
+$\mathsf{red}_⊕[\mathrm{id}] = \mathrm{id}$ et
+$\mathsf{red}_⊕[κ ∘ κ'] = \mathsf{red}_⊕[κ] ∘ \mathsf{red}_⊕[κ']$ : la
+composition est conservée. Le foncteur est
+cette fois **covariant**, modulo AC puisque $(L_8)$ réassocie ⊕.
+
+**L'aplatissement est naturel.** Du côté scalaire, π et κ agissent sur les
+tuples de termes par les applications $\tilde π$ et $\tilde κ$ suivantes,
+sans rapport avec la notation $\widetilde{⊕}$ :
+
+$$\tilde π : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad \tilde κ : (S_1, …, S_n) ↦ \big(\widetilde{⊕}\,\{S_j \mid κ(j) = i\}\big)_{i ∈ [m]}.$$
+
+Les équations de φ pour $V[π]$ et pour $\mathsf{red}_⊕[κ](V)$ disent
+exactement que les deux carrés suivants commutent : le premier strictement, le
+second modulo AC, ce que rappelle la marque $≡_{\mathrm{AC}}$ au centre du
+second carré. Aplatir commute avec le routage : φ est une
+**transformation naturelle** des termes vectoriels vers les tuples de termes
+scalaires.
+
+```category "Naturalité de φ pour la réindexation"
+rπ : 𝕍ₙ -> 𝕍ₘ $(\cdot)[\pi]$
+φₙ : 𝕍ₙ -> 𝕊ⁿ
+φₘ : 𝕍ₘ -> 𝕊ᵐ
+πt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\pi}$
+
+φₘ . rπ = πt . φₙ
+```
+
+```category "Naturalité de φ pour la réduction, modulo AC"
+rκ : 𝕍ₙ -> 𝕍ₘ $\mathsf{red}_\oplus[\kappa]$
+φₙ : 𝕍ₙ -> 𝕊ⁿ
+φₘ : 𝕍ₘ -> 𝕊ᵐ
+κt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\kappa}$
+
+φₘ . rκ = κt . φₙ $\equiv_{\mathrm{AC}}$
+```
+
+C'est la forme précise de la dualité entre π et κ : la réindexation *lit*, et
+agit de façon contravariante ; la réduction *accumule*, et agit de façon
+covariante.
 
 # La chaîne des formes
 
@@ -839,7 +879,8 @@ $$\mathsf{norm}(φ(V_N)) = S_N \qquad\text{et}\qquad \mathsf{norm}(φ(V_C)) = S_
 
 Comme $S_N$ est représenté par des arbres partagés, cette égalité est une
 comparaison de pointeurs. Chaque compilation peut donc **valider** son propre
-résultat. Sans régularisation, le critère se réduit à $φ(V_N) = S_N$ modulo AC.
+résultat. Sans régularisation (ajout d'éléments
+neutres, sous-section « Régularisation »), le critère se réduit à $φ(V_N) = S_N$ modulo AC.
 
 On note 𝒩 ⊆ 𝕊ⁿ les tuples de termes scalaires en forme normale, $𝕍^N$ et
 $𝕍^C$ les termes vectoriels en forme normale et en forme de calcul,
@@ -891,16 +932,23 @@ Les réserves :
 1. **Pas de gain en temps de compilation.** Le DAG scalaire est construit en
    entier. Vectoriser après coup améliore le code produit, pas le temps de
    compilation. Seule une vectorisation pendant la propagation éviterait
-   l'explosion pour $N$ très grand.
+   l'explosion pour un `par(i, n, …)` de très grande taille $n$.
 2. **La normalisation crée des irrégularités.** Elle traite à part les cas
    particuliers (coefficients 0, 1 ou −1, retard nul). La régularisation par
-   éléments neutres sert à les réabsorber.
+   éléments neutres (sous-section « Régularisation ») sert à les réabsorber.
 
 # Vectorisation
 
 L'entrée est la forme normale scalaire $S_N$, vue comme un DAG : un ensemble
-𝒩 de nœuds partagés, et pour chaque nœud $s$ ses enfants $\mathsf{ch}(s)$,
-ordonnés pour ⋆ et @, en multi-ensemble pour $⊕\{…\}$. Les racines sont le
+𝒮 de nœuds partagés, et pour chaque nœud $s$ ses enfants $\mathsf{ch}(s)$,
+ordonnés pour ⋆ et @, en multi-ensemble pour $⊕\{…\}$. Un **arc** va de
+chaque nœud à chacun de ses enfants. L'ensemble 𝒮 n'est pas l'ensemble 𝒩
+des tuples en forme normale de la section précédente.
+
+Pour un nœud $s$ de tête ⋆ ou @, on note $\mathsf{arg}_p(s)$, ou
+$\mathsf{arg}_p\, s$, son $p$-ième enfant. Pour une feuille, on note $k(s)$ la
+valeur d'une constante, $c(s)$ le numéro $c$ d'une entrée $\mathtt{I}_c$ et
+$i(s)$ l'indice $i$ d'une projection $X_i$. Les racines sont le
 tuple des sorties et les tuples de définition des groupes récursifs. Les
 projections $X_i$ sont des **feuilles** du DAG : leurs définitions sont
 atteintes par les racines.
@@ -918,22 +966,29 @@ La **tête** d'un nœud est son opération, sans ses données :
 | $S_1 @ S_2$ | @ |
 | $⊕\{S_1, …, S_k\}$ | ⊕{}, quel que soit $k$ |
 
+On note $\mathsf{hd}(s)$ la tête du nœud $s$. La **hauteur** d'un nœud vaut 0
+pour une feuille, et $1 + \max$ des hauteurs de ses enfants sinon. Elle est
+finie, puisque les projections sont des feuilles.
+
 La **signature** de profondeur $d$ prolonge la tête vers le bas :
 
 - $σ_0(s) = \mathsf{hd}(s)$ ;
-- $σ_{d+1}(s) = \mathsf{hd}(s)\big(σ_d(s_1), …, σ_d(s_a)\big)$ pour des
-  enfants ordonnés ;
+- $σ_{d+1}(s) = \mathsf{hd}(s)\big(σ_d(t_1), …, σ_d(t_a)\big)$ pour des
+  enfants ordonnés $(t_1, …, t_a)$ ;
 - $σ_{d+1}(s) = \mathsf{hd}(s)\{σ_d(u) \mid u ∈ \mathsf{ch}(s)\}$, un
   *ensemble*, pour un nœud ⊕{}.
 
-$σ_∞$ est la forme abstraite d'un nœud, ses données mises à part : c'est la
-notion de « même forme abstraite » des familles du compilateur.
+Pour $d$ au moins égal à la hauteur de $s$, $σ_d(s)$ ne dépend plus de $d$ :
+on note $σ_∞(s)$ cette valeur. C'est la forme abstraite du nœud, ses données
+mises à part : la notion de « même forme abstraite » qu'utilise le
+regroupement en familles du compilateur (option `-fam`,
+`generator/families.hh`).
 
 ## Partitions vectorisables
 
 ::: definition [Partition vectorisable]
-Une partition 𝒞 de 𝒩 en classes, chaque classe $C$ étant munie d'un ordre
-$(c_1, …, c_{|C|})$ sur ses membres, est **vectorisable** si :
+Une partition 𝒞 de 𝒮 en classes, chaque classe $C$ étant munie d'un ordre
+$(s_1, …, s_{|C|})$ sur ses membres, où $|C|$ est le nombre de membres, est **vectorisable** si :
 
 - **(U) uniformité** : les membres d'une classe ont tous la même tête ;
 - **(P) projections** : les membres d'une classe de tête Proj sont des
@@ -958,8 +1013,8 @@ largeur $|C|$. Il faut d'abord exprimer un tuple quelconque de nœuds.
 ::: definition [Rassemblement]
 Soit $\vec u = (u_1, …, u_n)$ un tuple de nœuds. Soient $D_1, …, D_r$ les
 classes des $u_j$, dans l'ordre de leur première apparition, et
-$\mathsf{off}(D_q) = |D_1| + ⋯ + |D_{q−1}|$. On note $\mathsf{rg}(u)$ le rang
-de $u$ dans sa classe. Le **rassemblement** de $\vec u$ est
+$\mathsf{off}(D_q) = |D_1| + ⋯ + |D_{q−1}|$. On note $D(u)$ la classe d'un nœud
+$u$ et $\mathsf{rg}(u)$ le rang de $u$ dans $D(u)$. Le **rassemblement** de $\vec u$ est
 
 $$Γ(\vec u) = (T_{D_1} ‖ ⋯ ‖ T_{D_r})[π], \qquad π(j) = \mathsf{off}(D(u_j)) + \mathsf{rg}(u_j).$$
 
@@ -967,15 +1022,15 @@ Si $r = 1$ et $π = \mathrm{id}$, on pose simplement $Γ(\vec u) = T_{D_1}$ :
 c'est l'**alignement parfait**.
 :::
 
-Pour une classe $C = (c_1, …, c_n)$, on note
-$\mathsf{arg}_p(C) = (\mathsf{arg}_p(c_1), …, \mathsf{arg}_p(c_n))$. Le terme
+Pour une classe $C = (s_1, …, s_n)$, on note
+$\mathsf{arg}_p(C) = (\mathsf{arg}_p(s_1), …, \mathsf{arg}_p(s_n))$. Le terme
 $T_C$ se définit selon la tête de $C$ :
 
 ```math
 \begin{aligned}
-\text{Const} &: & T_C &= (k(c_1), …, k(c_n))\\
-\text{In} &: & T_C &= \mathtt{I}[(c(c_1), …, c(c_n))]\\
-\text{Proj} &: & T_C &= X[(i(c_1), …, i(c_n))] \quad \text{où } X \text{ est le groupe commun}\\
+\text{Const} &: & T_C &= (k(s_1), …, k(s_n))\\
+\text{In} &: & T_C &= \mathtt{I}[(c(s_1), …, c(s_n))]\\
+\text{Proj} &: & T_C &= X[(i(s_1), …, i(s_n))] \quad \text{où } X \text{ est le groupe commun}\\
 ⋆ &: & T_C &= ⋆\big(Γ(\mathsf{arg}_1(C)), …, Γ(\mathsf{arg}_a(C))\big)\\
 @ &: & T_C &= Γ(\mathsf{arg}_1(C)) @ Γ(\mathsf{arg}_2(C))\\
 ⊕\{\} &: & T_C &= \mathsf{red}_⊕[κ]\big(Γ(\vec o)\big)
@@ -983,16 +1038,16 @@ $T_C$ se définit selon la tête de $C$ :
 ```
 
 Dans le dernier cas, $\vec o$ est la concaténation des listes d'opérandes de
-$c_1, …, c_n$, chacune dans l'ordre canonique, et $κ(l)$ est l'indice du
-membre dont $o_l$ est un opérande. Le programme vectoriel est alors
+$s_1, …, s_n$, chacune dans l'ordre canonique, $o_l$ est le $l$-ième élément
+de $\vec o$, et $κ(l)$ est l'indice du membre dont $o_l$ est un opérande. Le programme vectoriel est alors
 $V_{\text{out}} = Γ(\text{sorties})$ et
 $\mathsf{def}⟦X⟧ = Γ(\text{tuple de définition de } X)$.
 
 ::: theorem [Validité]
 Pour toute partition vectorisable, l'émission est bien définie et
-$φ(T_C)_j = c_j$ pour toute classe $C$ et tout $j$, modulo AC. En particulier
+$φ(T_C)_j = s_j$ pour toute classe $C$ et tout $j$, modulo AC. En particulier
 $φ(V_{\text{out}})$ est le tuple des sorties de $S_N$, au renommage
-$X ↦ \hat X$ près.
+$X ↦ X^{\flat}$ près.
 :::
 
 ::: proof
@@ -1002,9 +1057,9 @@ dans l'ordre topologique inverse ; les classes Proj ne font référence qu'à de
 symboles. Par hypothèse de récurrence,
 $φ(Γ(\vec u))_j = φ(T_{D(u_j)})_{\mathsf{rg}(u_j)} = u_j$. Dans le cas ⋆, on
 obtient
-$φ(T_C)_j = ⋆(\mathsf{arg}_1(c_j), …, \mathsf{arg}_a(c_j)) = c_j$. Dans le
-cas ⊕{}, la fibre $κ^{-1}(j)$ rassemble exactement les opérandes de $c_j$, et
-$\widetilde{⊕}$ d'au moins deux opérandes redonne $c_j$. Les autres cas sont
+$φ(T_C)_j = ⋆(\mathsf{arg}_1(s_j), …, \mathsf{arg}_a(s_j)) = s_j$. Dans le
+cas ⊕{}, la fibre $κ^{-1}(j)$ rassemble exactement les opérandes de $s_j$, et
+$\widetilde{⊕}$ d'au moins deux opérandes redonne $s_j$. Les autres cas sont
 immédiats.
 :::
 
@@ -1027,7 +1082,7 @@ On cherche des alignements dans deux sortes d'endroits :
 - les **positions** : la position $p$ des arguments d'une classe de tête ⋆
   ou @.
 
-On construit la plus petite équivalence ≈ sur 𝒩 qui vérifie les règles
+On construit la plus petite équivalence ≈ sur 𝒮 qui vérifie les règles
 suivantes, où $d$ est un paramètre de profondeur.
 
 - **(Graine)** Si $u$ et $u'$ appartiennent à une même collection non ordonnée
@@ -1069,12 +1124,18 @@ préservent la sémantique :
 
 ```math
 \begin{aligned}
-&(N_{\mathrm{AC}}) & u &≡ \widetilde{⊕}\,\{u\} && \text{relèvement dans une classe ⊕\{\}, φ inchangé}\\
+&(N_{\mathrm{AC}}) & u &≡ \widetilde{⊕}\,\{u\} && \text{relèvement dans une classe } ⊕\{\}\text{, } φ \text{ inchangé}\\
 &(N_e) & ⊕\{M\} &≡ ⊕\{M ⊎ \{e_⊕\}\} && x ≡ 1 · x, \quad x ≡ x + 0\\
 &(N_@) & u &≡ u @ 0 && \text{retard nul}\\
 &(N_0) & +\{M\} &≡ +\{M ⊎ \{×\{0, v\}\}\} && \text{terme manquant d'une somme}
 \end{aligned}
 ```
+
+Dans ces identités, $u ≡ v$ signifie que $u$ et $v$ ont la même sémantique.
+$M$ est un multi-ensemble d'opérandes et ⊎ la réunion de multi-ensembles, qui
+additionne les multiplicités. Dans $(N_0)$, $v$ est le terme qu'il faudrait
+ajouter à la somme pour suivre la signature majoritaire de la classe ;
+multiplié par 0, il ne change pas la valeur de la somme.
 
 $(N_{\mathrm{AC}})$ ne change pas l'aplatissement : un singleton se réduit à
 lui-même. Les trois autres le changent, et le critère de correction devient
@@ -1085,9 +1146,12 @@ La politique proposée :
 
 - $(N_{\mathrm{AC}})$ est toujours permis.
 - $(N_e)$ et $(N_@)$ s'appliquent quand ils rendent un membre conforme à la
-  signature majoritaire de sa classe.
+  signature majoritaire de sa classe, c'est-à-dire la signature la plus
+  fréquente parmi ses membres.
 - $(N_0)$ ne s'applique que pour compléter un motif matriciel, dans la limite
-  d'un budget de zéros, comme le fait déjà `revealMatrix` (10 % au départ).
+  d'un budget de zéros, comme le fait déjà la passe `revealMatrix` du compilateur
+  (`transform/revealMatrix.hh`), qui fait apparaître des produits
+  matrice-vecteur, avec un budget initial de 10 %.
 
 Un membre relevé devient un nœud de la tête visée. Ses enfants peuvent alors
 s'unifier à leur tour : la régularisation se poursuit en profondeur.
@@ -1095,11 +1159,13 @@ s'unifier à leur tour : la régularisation se poursuit en profondeur.
 ## Phase 2 : acyclicité
 
 La partition issue de l'unification peut violer (A). C'est le cas d'une chaîne
-$s_2 = f(s_1)$, $s_1 = f(x)$ dont les deux maillons sont unifiés : la classe
+$s_2 = f(s_1)$, $s_1 = f(x)$, où $f$ est une primitive unaire et $x$ un nœud
+quelconque, dont les deux maillons sont unifiés : la classe
 $\{s_1, s_2\}$ est son propre enfant. On calcule les composantes fortement
 connexes de $Q(𝒞)$, puis on **raffine par la hauteur** chaque classe d'une
-composante non triviale. La hauteur d'un nœud vaut 0 pour une feuille et
-$1 + \max$ de la hauteur des enfants sinon.
+composante non triviale, c'est-à-dire qui contient un cycle : on découpe la
+classe en sous-classes de nœuds de même hauteur (hauteur définie avec les
+signatures).
 
 ::: proposition [Acyclicité après raffinement]
 Après ce raffinement, $Q(𝒞)$ est acyclique.
@@ -1133,40 +1199,43 @@ composante.
 
 ## Complexité et déterminisme
 
+On note $|𝒮|$ le nombre de nœuds et $A$ le nombre d'arcs du DAG de $S_N$.
+
 | étape | coût |
 | :--- | :--- |
-| unification, tables fusionnées de la plus petite dans la plus grande | $O((N + E) \log N)$ |
-| composantes fortement connexes et raffinement | $O(N + E)$ |
-| ordre et émission | $O(N + E)$, plus la taille des rassemblements |
+| unification, tables fusionnées de la plus petite dans la plus grande | $O((\lvert 𝒮 \rvert + A) \log \lvert 𝒮 \rvert)$ |
+| composantes fortement connexes et raffinement | $O(\lvert 𝒮 \rvert + A)$ |
+| ordre et émission | $O(\lvert 𝒮 \rvert + A)$, plus la taille des rassemblements |
 
-$N$ est le nombre de nœuds et $E$ le nombre d'arcs de $S_N$. Pour que vect soit
+Pour que vect soit
 déterministe, la liste de travail et le choix des représentants suivent
 l'ordre canonique de $S_N$, jamais les adresses des nœuds.
 
 ## Exemples
 
 **Exemple 1 : gains, dont le premier vaut 1.** Le programme multiplie quatre
-entrées par des gains $c_i$, avec $c_0 = 1$. La forme normale a supprimé la
+entrées par des gains $g_i$, avec $g_0 = 1$. La forme normale a supprimé la
 multiplication par 1 :
 
-$$\text{sorties} = \big(\mathtt{I}_0,\; ×\{c_1, \mathtt{I}_1\},\; ×\{c_2, \mathtt{I}_2\},\; ×\{c_3, \mathtt{I}_3\}\big).$$
+$$\text{sorties} = \big(\mathtt{I}_0,\; ×\{g_1, \mathtt{I}_1\},\; ×\{g_2, \mathtt{I}_2\},\; ×\{g_3, \mathtt{I}_3\}\big).$$
 
 - (Graine) sur les sorties : $\mathtt{I}_0$ est seul de sa tête, les trois
   produits s'unifient.
 - Régularisation : $(N_{\mathrm{AC}})$ puis $(N_e)$ relèvent $\mathtt{I}_0$ en
   $×\{1, \mathtt{I}_0\}$, qui a la signature majoritaire.
 - (AC) : les opérandes se partagent en deux classes,
-  $K = (1, c_1, c_2, c_3)$ et $J = (\mathtt{I}_0, …, \mathtt{I}_3)$.
+  $K = (1, g_1, g_2, g_3)$ et $J = (\mathtt{I}_0, …, \mathtt{I}_3)$.
 - Émission : on obtient une réduction alignée sur des blocs, que
   $(L_9)$, $(L_{10})$ et $(L_7)$ simplifient en
 
-$$V_N = ×\big((1, c_1, c_2, c_3),\; \mathtt{I}[(0, 1, 2, 3)]\big).$$
+$$V_N = ×\big((1, g_1, g_2, g_3),\; \mathtt{I}[(0, 1, 2, 3)]\big).$$
 
 Un seul nœud de largeur 4. On a $\mathsf{norm}(φ(V_N)) = S_N$, puisque la
 normalisation retire le facteur 1.
 
 **Exemple 2 : deux filtres de lissage.** Deux filtres indépendants du premier
-ordre forment deux groupes récursifs :
+ordre forment deux groupes récursifs, où les $a_i$ et les $b_i$ sont des
+constantes :
 
 ```math
 \begin{aligned}
@@ -1194,7 +1263,7 @@ Un seul groupe récursif de largeur 2 : un filtre vectoriel. Le retard
 $(1, 1)$ vient d'un seul nœud constant, rassemblé par la réindexation
 $(1)[(1, 1)]$ et simplifié par $(L_6)$.
 
-**Exemple 3 : une chaîne.** Soit $s_1 = f(\mathtt{I}_0)$ et $s_2 = f(s_1)$,
+**Exemple 3 : une chaîne.** Soit $f$ une primitive unaire, $s_1 = f(\mathtt{I}_0)$ et $s_2 = f(s_1)$,
 avec les sorties $(s_1, s_2)$.
 
 - Avec $d = 0$, (Graine) unifie $s_1$ et $s_2$. (Congruence) n'unifie pas
@@ -1207,6 +1276,22 @@ avec les sorties $(s_1, s_2)$.
 Dans les deux cas, le résultat est scalaire. Une récurrence le long d'un
 vecteur ne se vectorise pas sans une construction de balayage.
 
+## Où la vectorisation produit des réindexations
+
+Le rassemblement $Γ$ est une concaténation de classes
+suivie d'une réindexation. Une réindexation y apparaît dans trois cas :
+
+- **Duplication.** Un même nœud figure plusieurs fois dans un tuple, par
+  exemple un retard de 1 commun à plusieurs filtres. On obtient une
+  diffusion : $(1)[(1, 1)]$ dans l'exemple 2.
+- **Désalignement.** Les arguments d'une classe appartiennent à une classe
+  rangée dans un autre ordre. On obtient une permutation.
+- **Mélange de classes.** Les arguments viennent de plusieurs classes. On
+  obtient une sélection dans leur concaténation, souvent un entrelacement.
+
+Dans les deux derniers cas, la phase 3 cherche à rendre π égale à
+l'identité ; l'alignement parfait est précisément l'absence de réindexation.
+
 # La forme de calcul vectorielle
 
 La forme de calcul vectorielle s'obtient à partir de $V_N$ par des
@@ -1215,12 +1300,13 @@ un modèle de coût.
 
 1. **Voies neutres.** Une multiplication par $\vec 1$ sur toutes les voies
    disparaît : $×(\vec 1, V) → V$. Si seules certaines voies valent 1, on peut
-   soit garder le nœud (en SIMD, une voie multipliée par 1 ne coûte presque
+   soit garder le nœud (avec des instructions SIMD, qui traitent plusieurs voies à la fois, une
+   voie multipliée par 1 ne coûte presque
    rien), soit scinder la classe, au prix d'une concaténation et de
    réindexations.
 2. **Voies absorbantes.** Les voies d'une réduction additive dont le terme est
    un produit par 0 sont retirées du domaine de κ :
-   $\mathsf{red}_+[κ](V) → \mathsf{red}_+[κ ∘ ι](V[ι])$, où ι sélectionne les
+   $\mathsf{red}_+[κ](V) → \mathsf{red}_+[κ ∘ θ](V[θ])$, où la sélection θ garde les
    voies non nulles. La transformation repose sur l'hypothèse 0 · v = 0, que
    la forme normale scalaire fait déjà en supprimant ces termes.
 3. **Constantes.** Un nœud dont toutes les voies sont constantes est évalué.
@@ -1246,7 +1332,7 @@ réécritures de $V_C$.
 - **Ordre des membres.** Peut-on approcher l'ordre qui minimise les
   réindexations mieux que par l'ordre descendant ?
 - **Balayages.** Faut-il ajouter une construction de balayage pour
-  vectoriser les récurrences le long d'un vecteur, du type `seq(i,N,f)` ?
+  vectoriser les récurrences le long d'un vecteur, du type `seq(i,n,f)` ?
 
 ## Forme de calcul vectorielle
 
@@ -1265,7 +1351,7 @@ $V_1 ‖ V_2$ quand $V_1$ ne dépend pas de la seconde moitié ?
 
 Avec la vectorisation après la normalisation, une propagation vectorielle
 n'est plus nécessaire. Elle ne redeviendrait utile que si le temps de
-compilation en $O(N)$ devenait limitant. Le rapprochement esquissé en
+compilation, proportionnel à la taille du DAG scalaire, devenait limitant. Le rapprochement esquissé en
 version 0 devient :
 
 | construction | traduction |
@@ -1287,3 +1373,51 @@ un coût en $O(n)$. La même question se pose pour les intervalles.
 
 Horloges (↓, ↑), éléments d'interface (des feuilles à données, comme $\vec k$),
 tables, fonctions étrangères.
+
+# Index des notations
+
+Chaque notation est donnée avec la section où elle est définie. Les sections
+sont désignées par leur titre ; « scalaire » et « vectoriel » renvoient aux
+sections sur le langage des signaux idéalisé et sur le langage des vecteurs de
+signaux.
+
+| notation | signification | définie dans |
+| :--- | :--- | :--- |
+| 𝕊, $𝕊^n$ | termes scalaires, $n$-uplets de termes | Objet |
+| $𝒟 = ℤ → ℝ$ | signaux, fonctions du temps | Objet |
+| ⟦·⟧ | sémantique d'un terme | Objet ; Sémantique (scalaire) |
+| 𝒫, $a(⋆)$, $\hat⋆$ | primitives, arité, interprétation | Syntaxe (scalaire) |
+| 𝒜, ⊕, $e_⊕$ | primitives associatives et commutatives, élément neutre | Syntaxe (scalaire) |
+| $⊕\{S_1, …, S_k\}$ | nœud n-aire d'une primitive de 𝒜 | Syntaxe (scalaire) |
+| modulo AC | égalité aux associativité et commutativité de ⊕ près | Syntaxe (scalaire) |
+| $\widetilde{⊕}\,M$ | $e_⊕$, $S$ ou $⊕\{M\}$ selon que $M$ a 0, 1 ou plusieurs éléments | Syntaxe (scalaire) |
+| 𝒳, $X_i$, $\mathtt{I}_c$ | symboles récursifs, projection, entrée | Syntaxe (scalaire) |
+| $\mathsf{def}⟦X⟧$, $\lvert X \rvert$ | définition d'un groupe récursif, sa largeur | Syntaxe (scalaire) |
+| $𝕍_n$, 𝕍, $\lvert V \rvert$ | termes vectoriels de largeur $n$, leur réunion, largeur d'un terme | Syntaxe (vectoriel) |
+| $⟦V⟧_j$ | $j$-ème composante de $⟦V⟧ ∈ 𝒟^n$ | Syntaxe (vectoriel) |
+| $[n]$ | ensemble des positions $\{1, …, n\}$ | Syntaxe (vectoriel) |
+| $\vec k$, $(k_1, …, k_n)$, $\vec 1$, $\mathtt{I}[\vec c]$ | vecteurs de constantes et d'entrées | Syntaxe (vectoriel) |
+| ε, ‖ | vecteur vide, concaténation | Syntaxe (vectoriel) |
+| $V[π]$, $π : [m] → [n]$ | réindexation | Syntaxe (vectoriel) ; La réindexation π |
+| $\mathsf{red}_⊕[κ](V)$, $κ : [n] → [m]$, $κ^{-1}(i)$ | réduction, fibre | Syntaxe (vectoriel) |
+| θ, δ | sélection et duplication d'une factorisation $π = θ ∘ δ$ | Classification |
+| $⊢ V : n$, (W-…) | jugement et règles de largeur | Largeurs |
+| ·, $λt.\, e$ | concaténation des tuples, fonction $t ↦ e$ | Sémantique (vectoriel) |
+| DAG, partage, $\#V$ | graphe des sous-termes, nombre de nœuds | Mesure |
+| ι | plongement $𝕊 → 𝕍_1$ | Plongement |
+| φ, $φ(V)_j$, $X^{\flat}$ | aplatissement, sa composante, symbole aplati | Aplatissement |
+| sem, semⁿ | sémantique dans les diagrammes | Aplatissement |
+| $(L_1)$ à $(L_{10})$, $\mathrm{inj}_1$, $\mathrm{inj}_2$, $κ_A + κ_B$ | lois structurelles | Lois structurelles |
+| norm | normalisation scalaire | Lois structurelles |
+| $(·)[π]$, $\tilde π$, $\tilde κ$ | actions de π et κ | Lecture catégorique |
+| $S_N$, $V_N$, $V_C$ | formes normale scalaire, normale vectorielle, de calcul vectorielle | La chaîne des formes |
+| 𝒩, $𝕍^N$, $𝕍^C$, vect, cf, $φ^N$, $φ^C$ | ensembles et applications de la chaîne des formes | Critère de correction |
+| 𝒮, $\mathsf{ch}(s)$, arc | nœuds, enfants et arcs du DAG de $S_N$ | Vectorisation |
+| $\mathsf{arg}_p(s)$, $k(s)$, $c(s)$, $i(s)$ | $p$-ième enfant, données des feuilles | Vectorisation |
+| $\mathsf{hd}(s)$, Const, In, Proj | tête d'un nœud | Têtes et signatures |
+| hauteur, $σ_d$, $σ_∞$ | hauteur, signature de profondeur $d$, forme abstraite | Têtes et signatures |
+| 𝒞, $C$, $\lvert C \rvert$, $Q(𝒞)$, (U), (P), (A) | partition, classe, quotient, conditions | Partitions vectorisables |
+| $T_C$, $Γ$, $D(u)$, $\mathsf{rg}(u)$, $\mathsf{off}(D)$ | émission et rassemblement | Partitions vectorisables |
+| ≈, $d$, (Graine), (Congruence), (AC), (Rec), $\mathsf{Tab}_C$ | unification | Phase 1 |
+| ≡, ⊎, $(N_{\mathrm{AC}})$, $(N_e)$, $(N_@)$, $(N_0)$ | régularisation | Régularisation |
+| $\lvert 𝒮 \rvert$, $A$ | nombres de nœuds et d'arcs | Complexité et déterminisme |
