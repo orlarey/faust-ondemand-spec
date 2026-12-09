@@ -690,8 +690,8 @@ modulo AC.
 :::
 
 En identifiant $𝕊^1$ à 𝕊, cela s'écrit $φ ∘ ι = \mathrm{id}_𝕊$ : ι est une
-**section** de φ. Le diagramme ne dessine pas la flèche identité, que porte
-l'équation. La réciproque est fausse : $ι ∘ φ ≠ \mathrm{id}$, puisque
+**section** de φ. Le diagramme dessine l'identité de 𝕊 comme une boucle. La
+réciproque est fausse : $ι ∘ φ ≠ \mathrm{id}$, puisque
 l'aplatissement oublie la structure vectorielle que le plongement ne
 reconstruit pas.
 
@@ -856,8 +856,8 @@ norm . φᴺ . vect = id
 norm . φᶜ . cf = norm . φᴺ
 ```
 
-La première équation est le critère pour $V_N = \mathsf{vect}(S_N)$ ; la
-flèche identité qu'elle mentionne n'est pas dessinée. La seconde dit que la
+La première équation est le critère pour $V_N = \mathsf{vect}(S_N)$ ;
+l'identité de 𝒩 y figure comme une boucle. La seconde dit que la
 forme de calcul ne change pas l'aplatissement normalisé. Ensemble, elles
 donnent $\mathsf{norm} ∘ φ^C ∘ \mathsf{cf} ∘ \mathsf{vect} = \mathrm{id}_𝒩$,
 c'est-à-dire le critère pour $V_C$.
