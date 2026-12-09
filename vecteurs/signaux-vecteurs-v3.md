@@ -151,15 +151,17 @@ sont ceux de l'arborescence du compilateur, communs aux deux dépôts.
 
 Le prototype s'insère juste après le calcul de la forme normale, dans
 `ScalarCompiler::prepare` (`generator/compile_scal.cpp`), qui appelle
-`simplifyToNormalForm`. Il lit $S_{\mathrm{N}}$, calcule $V_{\mathrm{N}}$, vérifie
+`simplifyToNormalForm`, et au point correspondant de
+`InstructionsCompiler::prepare` (`generator/instructions_compiler.cpp`), qu'empruntent
+les back-ends fondés sur le langage intermédiaire FIR. Il lit $S_{\mathrm{N}}$, calcule $V_{\mathrm{N}}$, vérifie
 le critère de correction et écrit ses mesures. Il **ne modifie pas** le
 programme transmis aux étapes suivantes : le code produit reste identique,
 option active ou non. C'est la garantie « rien d'existant ne bouge » de la
 version 2, appliquée à l'expérience elle-même.
 
-Il est activé par une option du compilateur, par exemple `-vec`, et paramétré
-par d'autres options pour la profondeur $d$, la politique de régularisation et
-l'ordre des membres.
+Il est activé par l'option `-vsig` du compilateur et paramétré par d'autres
+options pour la profondeur $d$, la politique de régularisation et l'ordre des
+membres ; la section « Mise en œuvre » les décrit.
 
 ## Sorties
 
@@ -302,6 +304,114 @@ vectorisation correcte en présence d'horloges, sans refondre l'unification.
   représentation des termes vectoriels. Faut-il des arbres partagés comme
   pour les signaux, au prix de nouveaux constructeurs, ou une structure à
   part, propre au prototype ?
+
+# Mise en œuvre
+
+Cette section décrit le prototype tel qu'il est écrit, et les écarts avec ce
+que prévoyaient les sections précédentes. Le code est dans
+`compiler/transform/vectorize.cpp` du dépôt `orlarey/faust-vectoriel`, le
+corpus et les scripts dans `tests/vectorize/`.
+
+## Options
+
+L'option `-vec` existe déjà dans Faust : elle choisit le mode vectoriel de la
+génération de code. Le prototype emploie donc la famille `-vsig` :
+
+| option | rôle |
+| :--- | :--- |
+| `-vsig` | active la vectorisation expérimentale |
+| `-vsig-d <n>` ou `-vsig-d inf` | profondeur $d$ des signatures (1 par défaut) |
+| `-vsig-reg <politique>` | `none`, `ac,e` (par défaut) ou `ac,e,ops` : voir « Régularisation » ci-dessous |
+| `-vsig-order <ordre>` | `down` (l'ordre descendant de la version 2, par défaut) ou `slots` : voir « Ordre » ci-dessous |
+| `-vsig-dump` | écrit $V_{\mathrm{N}}$ sous forme textuelle |
+| `-vsig-tsv <fichier>` | ajoute au fichier une ligne de mesures |
+
+## La forme normale réelle
+
+Trois traits de la forme normale réelle comptent pour la vectorisation.
+
+- **Les nœuds n-aires existent.** Les sommes et les produits de la forme
+  normale sont des nœuds `SigSum` et `SigProd` à $k ≥ 2$ branches : ce sont
+  exactement les nœuds ⊕{} de la version 2. Les additions et multiplications
+  binaires qui subsistent sont regroupées en nœuds n-aires, en ne traversant
+  que les nœuds à un seul parent, pour ne pas détruire le partage.
+- **Les constantes sont des feuilles numériques.** Une constante n'est pas un
+  nœud à part : c'est une feuille qui porte sa valeur.
+- **Des nœuds IIR et FIR remplacent souvent les petits groupes récursifs.** Un
+  filtre du premier ordre `+ ~ *(a)` devient un nœud IIR dont les branches
+  sont l'entrée et les coefficients, et non un groupe récursif. Le prototype
+  le traite comme une primitive : deux IIR de même ordre peuvent former un IIR
+  vectoriel.
+
+## Statuts et clé
+
+| statut | constructeurs |
+| :--- | :--- |
+| feuille à données | constantes, curseurs, boutons, cases à cocher, entrées numériques, constantes et variables étrangères |
+| entrée | `IN[c]` |
+| primitive | opérations binaires autres que + et ×, retards (`@`, `mem`, `prefix`), `select2`, conversions, négation, IIR, FIR, `attach`, bornes, `frac`, et toutes les fonctions mathématiques (`sin`, `max`, `pow`…) |
+| nœud ⊕{} | `SigSum`, `SigProd`, et les chaînes binaires de + et × |
+| opaque | tables, fichiers son, fonctions étrangères, bargraphes, `enable` et `control`, tout autre constructeur |
+
+La clé d'un nœud est le nom de son constructeur, son arité (l'ordre d'un IIR
+ou d'un FIR en fait donc partie), le code de l'opération pour une opération
+binaire, et la nature, entière ou réelle.
+
+## Régularisation
+
+Seules $(\mathrm{Reg}_{\mathrm{AC}})$ et $(\mathrm{Reg}_e)$ sont réalisées.
+Un membre isolé d'une collection, c'est-à-dire seul de sa signature, est
+relevé en $⊕\{e_⊕, u\}$ quand la signature de ce relèvement est la signature
+majoritaire de la collection. La politique `ac,e` l'applique aux collections
+racines (sorties, définitions des groupes) pendant l'unification ; la
+politique `ac,e,ops` l'applique en plus, avant l'unification, aux opérandes
+des nœuds ⊕{}. $(\mathrm{Reg}_@)$ et $(\mathrm{Reg}_0)$ ne sont pas réalisées.
+
+## Simplification des réductions
+
+Une réduction dont chaque voie prend exactement un opérande dans chacune des
+mêmes classes est émise comme une opération voie par voie, avec un
+rassemblement par classe : c'est la simplification par $(L_9)$, $(L_{10})$ et
+$(L_7)$ de la phase 3 de la version 2.
+
+## Ordre
+
+L'ordre `down` est l'ordre descendant de la version 2. L'ordre `slots` le
+complète sur un point : les créneaux d'un groupe fusionné, c'est-à-dire
+l'ordre de ses définitions dans la concaténation, suivent l'ordre dans lequel
+ses projections ont été rangées, au lieu de l'ordre de découverte des
+groupes ; l'ordre est alors recalculé une seconde fois.
+
+## Le critère, tel qu'il est vérifié
+
+Le prototype ne recalcule pas la normalisation complète de $φ(V_{\mathrm{N}})$.
+Il vérifie le critère voie par voie, en suivant la preuve du théorème de
+validité de la version 2 :
+
+- une voie d'une primitive est reconstruite à partir des voies de ses
+  arguments, lues à travers les rassemblements ; grâce au partage des
+  arbres, elle doit être **le même pointeur** que le nœud de $S_{\mathrm{N}}$ ;
+- une voie d'un nœud ⊕{} donne le multi-ensemble de ses opérandes, lus à
+  travers la réduction ; privé des éléments neutres ajoutés par
+  $(\mathrm{Reg}_e)$, il doit être égal au multi-ensemble des opérandes du
+  nœud de $S_{\mathrm{N}}$ : c'est la normalisation restreinte à ce que la
+  régularisation ajoute et à l'ordre des opérandes ;
+- une voie d'une projection, lue dans un groupe fusionné, doit désigner la
+  même projection de $S_{\mathrm{N}}$ : c'est le renommage $X ↦ X^{\flat}$,
+  défait ;
+- les sorties et les définitions des groupes, lues à travers leurs
+  rassemblements, doivent être celles de $S_{\mathrm{N}}$.
+
+Le vérificateur a été mis en défaut volontairement : une variable
+d'environnement, `FAUST_VSIG_FAULT`, permute deux entrées d'une réindexation,
+et le critère échoue alors (trois programmes synthétiques sur quatre ; le
+quatrième permute deux opérandes d'une même somme, ce qui ne change pas la
+sémantique).
+
+## Mesures non réalisées
+
+La mesure $(M_8)$, la comparaison avec les familles de l'option `-fam`, n'est
+pas réalisée.
 
 # Résultats
 
