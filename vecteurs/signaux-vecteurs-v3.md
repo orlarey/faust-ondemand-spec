@@ -24,8 +24,9 @@ tables) est renvoyée à la version 4.
 - La correspondance entre les constructeurs réels des signaux de Faust et le
   langage idéalisé de la version 2, avec la notion de **clé** d'un nœud, qui
   étend la tête.
-- Le prototype : son point d'insertion dans le compilateur, ses sorties, et
-  la garantie qu'il ne modifie pas le code produit.
+- Le prototype : le dépôt qui l'accueille, son point d'insertion dans le
+  compilateur, ses sorties, et la garantie qu'il ne modifie pas le code
+  produit.
 - Neuf hypothèses à tester, $(H_1)$ à $(H_9)$, chacune avec sa mesure et ce
   qui la réfuterait.
 - Le corpus, les paramètres et l'ordre des campagnes de mesure.
@@ -135,6 +136,14 @@ Les nœuds n-aires `sigSum` et `sigProd` de la forme normale correspondent aux
 nœuds ⊕{} de la version 2, avec ⊕ égal à + et × respectivement.
 
 # Le prototype
+
+## Dépôt
+
+Le prototype est développé dans le fork `orlarey/faust`, et non dans
+`grame-cncm/faust`. Il est expérimental : il sert à mesurer, et n'a pas
+vocation à être intégré tel quel au compilateur. Les chemins de fichiers
+cités ci-dessous sont ceux de l'arborescence du compilateur, communs aux deux
+dépôts.
 
 ## Point d'insertion
 
