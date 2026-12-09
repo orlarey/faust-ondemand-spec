@@ -13,7 +13,11 @@ ne la modifie plus, même pour une coquille.
 | :--- | :--- | :--- | :--- |
 | 0 | 8 décembre 2026 | `signaux-vecteurs-v0.md` | langage des signaux idéalisé, langage des vecteurs de signaux, uniformité des opérations, plongement et aplatissement, lois structurelles |
 | 1 | 8 décembre 2026 | `signaux-vecteurs-v1.md` | réduction, chaîne des formes (normale scalaire, normale vectorielle, de calcul vectorielle), algorithme de vectorisation, régularisation par éléments neutres |
-| 2 | 8 décembre 2026 | `signaux-vecteurs-v2.md` | la réindexation π explicitée : classification, factorisation, composition, exemples, routage de Faust (`route` = réindexation puis réduction, strictement plus général que la réindexation) |
+| 2 | 8 décembre 2026 | `signaux-vecteurs-v2.md` | la réindexation π explicitée : classification, factorisation, composition, exemples, routage de Faust (`route` = réindexation puis réduction, strictement plus général que la réindexation), diagrammes commutatifs des traductions entre scalaire et vectoriel |
+
+Hors versions, `markpage-diagrammes-categories.md` rassemble les anomalies et
+les suggestions d'évolution de markpage relevées en écrivant les diagrammes
+de catégories de la version 2.
 
 Pour produire le PDF d'une version :
 
