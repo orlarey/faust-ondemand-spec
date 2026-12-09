@@ -30,7 +30,21 @@ tables) est renvoyée à la version 4.
 - Neuf hypothèses à tester, $(H_1)$ à $(H_9)$, chacune avec sa mesure et ce
   qui la réfuterait.
 - Le corpus, les paramètres et l'ordre des campagnes de mesure.
-- Une section « Résultats », vide à ce stade, que les campagnes rempliront.
+- Une section « Mise en œuvre », qui décrit le prototype tel qu'il est
+  écrit : options, traits de la forme normale réelle, régularisation
+  réalisée, vérification du critère.
+- Une section « Résultats » : les six campagnes, exécutées sur 245
+  programmes, et le verdict sur chaque hypothèse.
+
+**Corrections de l'algorithme proposées par les mesures**
+
+- En phase 2, ne découper que les classes dont un membre dépend d'un autre
+  membre : la règle de la version 2 découpe aussi des classes qui n'en ont
+  pas besoin.
+- En phase 3, ranger les définitions d'un groupe fusionné dans l'ordre de
+  ses projections.
+- Appliquer la régularisation aussi aux opérandes des classes de nœuds ⊕{},
+  en refaisant l'unification après chaque relèvement.
 
 **Points de la version 2 repris**
 
@@ -173,8 +187,9 @@ Pour chaque programme compilé, le prototype écrit :
 - sur demande, $V_{\mathrm{N}}$ sous forme textuelle, pour l'inspection et
   pour les tests de canonicité.
 
-Un échec du critère arrête la campagne : c'est une erreur, de l'algorithme ou
-du prototype, et non une mesure.
+Un échec du critère n'est pas une mesure : c'est une erreur, de l'algorithme
+ou du prototype. Le verdict est écrit dans la ligne de mesures, et
+l'agrégation compte les échecs à part.
 
 # Mesures
 
@@ -323,7 +338,8 @@ génération de code. Le prototype emploie donc la famille `-vsig` :
 | `-vsig-d <n>` ou `-vsig-d inf` | profondeur $d$ des signatures (1 par défaut) |
 | `-vsig-reg <politique>` | `none`, `ac,e` (par défaut) ou `ac,e,ops` : voir « Régularisation » ci-dessous |
 | `-vsig-order <ordre>` | `down` (l'ordre descendant de la version 2, par défaut) ou `slots` : voir « Ordre » ci-dessous |
-| `-vsig-dump` | écrit $V_{\mathrm{N}}$ sous forme textuelle |
+| `-vsig-split <mode>` | `all` (la phase 2 de la version 2, par défaut) ou `chains` : voir « Phase 2 » ci-dessous |
+| `-vsig-dump` | écrit $V_{\mathrm{N}}$ sous forme textuelle, précédée de la liste des classes découpées en phase 2 |
 | `-vsig-tsv <fichier>` | ajoute au fichier une ligne de mesures |
 
 ## La forme normale réelle
@@ -363,9 +379,18 @@ Seules $(\mathrm{Reg}_{\mathrm{AC}})$ et $(\mathrm{Reg}_e)$ sont réalisées.
 Un membre isolé d'une collection, c'est-à-dire seul de sa signature, est
 relevé en $⊕\{e_⊕, u\}$ quand la signature de ce relèvement est la signature
 majoritaire de la collection. La politique `ac,e` l'applique aux collections
-racines (sorties, définitions des groupes) pendant l'unification ; la
-politique `ac,e,ops` l'applique en plus, avant l'unification, aux opérandes
-des nœuds ⊕{}. $(\mathrm{Reg}_@)$ et $(\mathrm{Reg}_0)$ ne sont pas réalisées.
+racines (sorties, définitions des groupes) pendant l'unification. La
+politique `ac,e,ops` l'applique en plus à deux sortes de collections
+d'opérandes :
+
+- avant l'unification, aux opérandes de chaque nœud ⊕{} ;
+- après l'unification, aux opérandes de chaque classe de nœuds ⊕{},
+  c'est-à-dire à tous les opérandes de tous ses membres. Un relèvement
+  change alors les opérandes d'un nœud déjà classé : l'unification est
+  refaite entièrement, et l'on recommence jusqu'à ce qu'aucun relèvement ne
+  s'applique.
+
+$(\mathrm{Reg}_@)$ et $(\mathrm{Reg}_0)$ ne sont pas réalisées.
 
 ## Simplification des réductions
 
@@ -381,6 +406,30 @@ complète sur un point : les créneaux d'un groupe fusionné, c'est-à-dire
 l'ordre de ses définitions dans la concaténation, suivent l'ordre dans lequel
 ses projections ont été rangées, au lieu de l'ordre de découverte des
 groupes ; l'ordre est alors recalculé une seconde fois.
+
+## Phase 2
+
+On dit qu'une classe **contient une chaîne** quand l'un de ses membres est un
+descendant strict d'un autre dans le DAG de $S_{\mathrm{N}}$, comme les deux
+`sin` de l'exemple 3 de la version 2. Une telle classe est forcément dans une
+composante cyclique du graphe des classes ; la réciproque est fausse.
+
+Le mode `all` est la phase 2 de la version 2 : toute classe d'une composante
+cyclique est découpée selon la hauteur de ses membres. Le mode `chains` ne
+découpe que les classes qui contiennent une chaîne ; il est décrit, avec sa
+justification, dans la section « Résultats ».
+
+## Rassemblements
+
+Chaque rassemblement $Γ$ émis est compté dans une seule catégorie, dans cet
+ordre de priorité :
+
+- **parfait** : il lit une seule classe, en entier et dans l'ordre ; c'est
+  l'identité ;
+- **duplication** : une même voie est lue plusieurs fois ;
+- **mélange** : il lit plusieurs classes ;
+- **permutation ou sélection** : il lit une seule classe, dans un autre ordre
+  ou en partie.
 
 ## Le critère, tel qu'il est vérifié
 
@@ -411,13 +460,264 @@ sémantique).
 ## Mesures non réalisées
 
 La mesure $(M_8)$, la comparaison avec les familles de l'option `-fam`, n'est
-pas réalisée.
+pas réalisée. L'écriture textuelle de $V_{\mathrm{N}}$ désigne les nœuds
+opaques par leur clé, sans les imprimer : `ppsig` déplie le DAG sans partage,
+et son temps est exponentiel sur certains programmes.
 
 # Résultats
 
-Cette section sera remplie au fil des campagnes. Pour chacune : la date, la
-version du compilateur, les paramètres, les mesures agrégées, et le verdict
-sur les hypothèses concernées.
+## Conditions communes
+
+Toutes les campagnes ont été exécutées le 9 décembre 2026, avec le même
+binaire : dépôt `orlarey/faust-vectoriel`, branche `ccr-2142cacb-x7mc69`,
+`Source commit: ddfd6b6ea`. La commande est `tests/vectorize/run-all.sh` ;
+l'agrégation est faite par `tests/vectorize/summarize.py`. Les mesures brutes,
+une ligne par programme, sont copiées dans le dossier `vecteurs/v3-mesures/`
+de ce dépôt.
+
+Le corpus réel compte 245 programmes : les 113 tests de réponse
+impulsionnelle et 132 programmes de `examples/`. Un seul,
+`examples/generator/dx7.dsp`, est refusé par le compilateur lui-même, avec ou
+sans `-vsig`. Les 244 autres totalisent $\lvert 𝒮 \rvert = 79\,460$ nœuds.
+
+Chaque outil de contrôle a été mis en défaut une fois avant d'être cru :
+
+- la comparaison des codes produits avec et sans `-vsig` détecte une
+  différence quand on ajoute `-double` à l'une des deux compilations ;
+- le vérificateur du critère échoue quand `FAUST_VSIG_FAULT` fausse une
+  réindexation (section « Mise en œuvre ») ;
+- la comparaison aux $V_{\mathrm{N}}$ attendus du corpus synthétique détecte
+  une altération volontaire d'un fichier attendu ;
+- la comparaison textuelle de deux $V_{\mathrm{N}}$, utilisée pour la
+  canonicité, détecte la différence entre les ordres `down` et `slots` sur le
+  banc `bank-4.dsp`.
+
+## Corpus synthétique
+
+Les 13 programmes donnent le $V_{\mathrm{N}}$ attendu, et le critère est vrai
+pour chacun. Les cas de la version 2 se retrouvent tels quels.
+
+- **Exemple 1, gains constants.** Avec $d = 1$, l'entrée $I_0$, multipliée
+  par un gain 1 que la forme normale a fait disparaître, est relevée par
+  $(\mathrm{Reg}_e)$ en $1 × I_0$ : on obtient une seule classe de 4
+  produits. Sans régularisation, $I_0$ reste isolée et la sortie est un
+  mélange.
+- **Exemple 1, gains réglés par curseurs.** Le gain de la première voie est
+  une primitive (le `max`/`min` qui borne un curseur), non une constante :
+  $(\mathrm{Reg}_e)$ ne s'applique pas, et la sortie est un mélange.
+- **Exemple 2.** Les deux filtres de lissage deviennent un IIR vectoriel de
+  largeur 2 ; avec une non-linéarité dans la boucle, un groupe récursif
+  fusionné de largeur 2.
+- **Exemple 3.** Avec $d = 1$, les deux `sin` ont des signatures différentes
+  et ne sont pas unifiés. Avec $d = 0$, ils le sont, puis la phase 2 découpe
+  la classe : c'est la chaîne de la version 2.
+- **Bancs `par(i, n, …)`, $n = 2, 4, 8, 16$.** Un seul groupe fusionné de
+  largeur $n$. Avec l'ordre `down`, ses créneaux sont rangés à l'envers et
+  la sortie passe par une permutation ; avec l'ordre `slots`, toutes les
+  réindexations sont l'identité.
+- **Routage, transposition, diffusion.** La transposition est absorbée dans
+  l'ordre des membres de la classe des entrées, sans aucune réindexation ; la
+  diffusion `<:` donne une duplication ; deux voies que `route` envoie sur une
+  même sortie donnent une réduction.
+- **Natures mêlées.** Les opérations entières et réelles forment des classes
+  distinctes.
+
+## Campagne 1 — validité
+
+Paramètres : $d = 1$, régularisation `ac,e`, ordre `down`, phase 2 `all`.
+
+| mesure | valeur |
+| :--- | :--- |
+| programmes vectorisés | 244 |
+| critère vrai | 244 |
+| code produit identique avec et sans `-vsig` | 244 |
+| classes | 28 376, soit $ρ = 0{,}357$ globalement |
+| $ρ$ par programme | médiane 0,936 ; 130 programmes sur 244 ont $ρ < 1$ |
+| programmes ayant une classe de largeur $≥ 4$ | 84 |
+| membres dans une classe de largeur 1, 2, 3–4, 5–8, 9–16, $≥ 17$ | 27,2 %, 5,5 %, 10,2 %, 9,2 %, 7,2 %, 40,7 % |
+| rassemblements | 38 328, dont 80,9 % parfaits ; duplication 4 137, mélange 691, permutation ou sélection 2 511 |
+| réductions simplifiées voie par voie | 7 149 |
+| régularisation | aucune application ; un tour d'unification |
+| phase 2 | 137 classes découpées dans 37 programmes, 236 classes de plus |
+| temps total | 0,34 s pour les 244 programmes ; au plus 20,7 ms |
+
+Les plus fortes compressions sont celles des programmes construits autour
+d'une matrice ou d'un banc : `matrix.dsp` ($ρ = 0{,}030$, classe la plus
+large 64), `bells.dsp` (0,046 ; 100), `nfc_decoder.dsp` (0,061 ; 112),
+`DNN.dsp` (0,065 ; 40), `reverb_designer.dsp` (0,071 ; 128), `fdnRev.dsp`
+(0,089 ; 544).
+
+## Campagne 2 — profondeur
+
+Régularisation `ac,e`, ordre `down`, phase 2 `all`.
+
+| $d$ | classes | $ρ$ global | $ρ$ médian | programmes à $ρ < 1$ | largeur 1 | largeur $≥ 17$ | rassemblements | parfaits | non parfaits | découpées en phase 2 |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 24 120 | 0,303 | 0,818 | 168 | 21,8 % | 45,8 % | 30 141 | 72,6 % | 8 266 | 523 (+1 303) |
+| 1 | 28 376 | 0,357 | 0,936 | 130 | 27,2 % | 40,7 % | 38 328 | 80,9 % | 7 339 | 137 (+236) |
+| 2 | 34 367 | 0,433 | 1,000 | 118 | 35,2 % | 34,3 % | 49 199 | 86,6 % | 6 573 | 72 (+123) |
+| 3 | 37 700 | 0,474 | 1,000 | 111 | 39,5 % | 30,8 % | 55 635 | 88,2 % | 6 573 | 60 (+107) |
+| ∞ | 44 956 | 0,566 | 1,000 | 103 | 49,4 % | 26,9 % | 69 506 | 89,3 % | 7 441 | 24 (+24) |
+
+Le critère est vrai pour les 244 programmes à chaque profondeur. Quand $d$
+croît, la compression baisse et la part des rassemblements parfaits monte,
+de façon monotone. Aucune valeur ne domine les autres sur tous les critères ;
+mais à partir de $d = 2$ plus de la moitié des programmes n'ont plus aucun
+regroupement ($ρ$ médian égal à 1), et à $d = 0$ la phase 2 doit défaire une
+grande partie de ce que l'unification a fait (1 303 classes ajoutées, pour 267
+classes découpées qui contiennent une chaîne sur 523). Le nombre absolu de
+rassemblements non parfaits est minimal pour $d = 2$ et $d = 3$, mais il
+s'applique alors à moins de regroupements.
+
+## Campagne 3 — régularisation
+
+| politique | $(\mathrm{Reg}_{\mathrm{AC}})$ et $(\mathrm{Reg}_e)$ appliquées | nœuds ajoutés | classes | rassemblements parfaits |
+| :--- | ---: | ---: | ---: | ---: |
+| `none` | 0 | 0 | 28 376 | 30 989 |
+| `ac,e` | 0 | 0 | 28 376 | 30 989 |
+| `ac,e,ops` | 8, dans 5 programmes | 16 | 28 376 | 30 977 |
+
+À $d = 1$, la régularisation des collections racines ne s'applique jamais
+dans le corpus réel : la situation de l'exemple 1 (un gain 1 effacé par la
+normalisation, dans une sortie par ailleurs régulière) ne s'y présente pas.
+Elle ne s'applique qu'à $d = 0$ : 39 relèvements dans 9 programmes, dont 28
+dans `math.dsp`, avec deux tours d'unification au plus. Étendue aux opérandes
+(politique `ops`), elle relève 8 opérandes, tous à l'intérieur d'un même
+nœud ⊕{}, dans `DNN.dsp`, `churchOrgan.dsp`, `marimbaMIDI.dsp`, `zitaRev.dsp`
+et `modulations.dsp`, sans changer le nombre de classes ; le relèvement dans
+la collection des opérandes d'une classe ne s'applique jamais dans le corpus
+réel. La politique `ops` est en revanche indispensable à deux programmes
+synthétiques. Dans le mélangeur `canon/b-par.dsp`, $\sum_i a_i x_i$ avec
+$a_4 = 1$, l'entrée $I_3$ reste sans elle hors de la classe des produits.
+Dans le banc de la campagne 5 avec $n = 1\,024$, le coefficient de la voie 900
+vaut exactement 1 : la forme normale efface le produit, l'entrée $I_{900}$
+reste seule, et la somme de chaque voie devient une réduction ; avec `ops`,
+$I_{900}$ est relevée en $1 × I_{900}$ au second tour, et la somme redevient
+une opération voie par voie.
+
+$(\mathrm{Reg}_@)$ et $(\mathrm{Reg}_0)$ ne sont pas réalisées : cette partie
+du plan reste à faire.
+
+## Campagne 4 — ordre
+
+L'ordre `slots` rend parfaits 18 rassemblements de plus que l'ordre `down`
+(31 007 contre 30 989), autant de permutations en moins, et ne change rien
+d'autre. Sur les bancs synthétiques, il supprime toutes les permutations. La
+comparaison avec l'ordre optimal calculé exhaustivement n'a pas été faite.
+
+## Phase 2 et chaînes
+
+Une classe contient une chaîne quand l'un de ses membres est un descendant
+strict d'un autre (section « Mise en œuvre », « Phase 2 »).
+
+À $d = 1$, sur les 137 classes découpées, 97 contiennent une chaîne. Les 40
+autres n'en contiennent pas : elles sont découpées seulement parce qu'elles
+appartiennent à la même composante cyclique qu'une classe qui en contient
+une. Dans `filterBank.dsp`, par exemple, une somme et un produit contiennent
+une chaîne, et une négation et un autre produit, de 3 membres chacun, sont
+découpés avec eux sans nécessité.
+
+La variante `-vsig-split chains` ne découpe, dans une composante cyclique,
+que les classes qui contiennent une chaîne, recalcule les composantes, et
+recommence. Une composante cyclique sans aucune chaîne est découpée
+entièrement, comme dans la version 2. Chaque tour ajoute des classes, puisque
+les membres d'une classe qui contient une chaîne ont au moins deux hauteurs ;
+le procédé termine donc, et son résultat est acyclique.
+
+| phase 2 | classes découpées | dont avec chaîne | classes ajoutées | classes | rassemblements | parfaits |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `all` (version 2) | 137 | 97 | 236 | 28 376 | 38 328 | 80,9 % |
+| `chains` | 98 | 97 | 173 | 28 313 | 38 214 | 80,8 % |
+
+Le seul découpage sans chaîne qui subsiste est celui d'une composante
+cyclique qui ne contient aucune chaîne, dans `jprev.dsp`. Le
+critère reste vrai pour les 244 programmes.
+
+## Campagne 5 — coût
+
+Bancs `import("stdfaust.lib"); process = par(i, n, *(0.1 + 0.001 * i) : + ~
+(*(0.5 + 0.0001 * i) : ma.tanh));`, avec $d = 1$.
+
+| $n$ | $\lvert 𝒮 \rvert$ | $\lvert ℰ \rvert$ | classes | temps (µs) | µs par nœud ou arc |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 16 | 162 | 176 | 12 | 736 | 2,18 |
+| 32 | 322 | 352 | 12 | 1 268 | 1,88 |
+| 64 | 642 | 704 | 12 | 2 106 | 1,56 |
+| 128 | 1 282 | 1 408 | 12 | 2 877 | 1,07 |
+| 256 | 2 562 | 2 816 | 12 | 5 451 | 1,01 |
+| 512 | 5 070 | 5 632 | 11 | 6 226 | 0,58 |
+| 1 024 | 10 148 | 11 262 | 12 | 17 313 | 0,81 |
+
+Jusqu'à $n = 256$, chaque rôle du banc donne une classe de largeur $n$ :
+12 classes, quel que soit $n$. À $n = 512$ et $n = 1\,024$, des valeurs des deux
+suites de coefficients coïncident ; les constantes égales sont partagées par
+la forme normale, et les deux classes de coefficients, qui ont alors des
+membres communs, n'en font plus qu'une (largeur 972 pour $n = 512$). À
+$n = 1\,024$, la voie 900 isole de plus une entrée (campagne 3) ; avec la
+politique `ops`, le banc retrouve 11 classes, pour un temps du même ordre
+(21,6 ms).
+
+Sur le corpus réel, le temps par nœud ou arc des programmes de plus de 2 000
+nœuds et arcs ne dépasse pas 2,4 µs, dans aucune campagne. Chaque temps est
+celui d'une seule exécution : d'une exécution complète des campagnes à
+l'autre, les temps d'un même programme varient jusqu'à un facteur 2, sans
+que les autres mesures changent. La décroissance du temps par nœud ou arc
+entre $n = 16$ et $n = 256$ vient du coût fixe de la vectorisation.
+
+## Campagne 6 — canonicité
+
+Les 244 programmes ont été vectorisés deux fois, avec $V_{\mathrm{N}}$ écrit
+sous forme textuelle : aucune différence. Les deux paires du dossier
+`tests/vectorize/canon/` donnent chacune le même $S_{\mathrm{N}}$ et le même
+$V_{\mathrm{N}}$ : un banc de trois filtres écrit avec `par` et développé à la
+main ; un mélangeur écrit avec `par` et `:>`, et comme une somme explicite
+dans un autre ordre.
+
+## Bilan des hypothèses
+
+| hypothèse | verdict | appui |
+| :--- | :--- | :--- |
+| $(H_1)$ validité | confirmée sur le corpus | critère vrai dans les 9 campagnes sur le corpus réel (2 196 vectorisations), pour les 7 bancs sous deux politiques et pour les 13 programmes synthétiques |
+| $(H_2)$ régularité | confirmée | bancs : une classe de largeur $n$ par rôle jusqu'à $n = 256$, puis deux classes de coefficients réunies par le partage des constantes ; programmes réels : jusqu'à 544 (`fdnRev.dsp`) |
+| $(H_3)$ profondeur | confirmée dans sa forme, à nuancer | compromis monotone, sans valeur dominante ; $d = 1$ est la plus grande profondeur qui laisse un regroupement à plus de la moitié des programmes |
+| $(H_4)$ terminaison | confirmée empiriquement | au plus 2 tours (à $d = 0$, et avec `ops` sur le banc de taille 1 024) ; le plafond de 1 000 n'est jamais atteint ; la preuve reste à écrire |
+| $(H_5)$ chaînes | réfutée en partie | 40 découpages sur 137 hors chaînes, pour une perte faible (63 classes sur 28 376) ; la variante `chains` les supprime sauf un |
+| $(H_6)$ ordre | non testée | la comparaison exhaustive n'est pas faite ; l'ordre `slots` corrige le seul défaut observé |
+| $(H_7)$ canonicité | confirmée sur l'échantillon | 244 programmes deux fois, deux paires |
+| $(H_8)$ complexité | confirmée | temps par nœud ou arc borné (au plus 2,4 µs), de $n = 16$ à $n = 1\,024$ et sur le corpus réel |
+| $(H_9)$ clé | non réfutée | $M_1$ partout vrai ; l'inspection des classes reste à faire |
+
+## Corrections du prototype
+
+Deux erreurs du prototype, et non de l'algorithme, ont été trouvées pendant
+les campagnes et corrigées avant les mesures rapportées ici :
+
+- `-vsig-reg none` activait la régularisation, parce que l'option était
+  analysée en cherchant la lettre `e` ; les valeurs des options sont
+  désormais vérifiées exactement ;
+- l'écriture textuelle de $V_{\mathrm{N}}$ imprimait les nœuds opaques avec
+  `ppsig`, qui déplie le DAG sans partage ; 16 programmes dépassaient le
+  délai de 120 s du compilateur. Les nœuds opaques sont maintenant désignés
+  par leur clé.
+
+## Corrections proposées pour l'algorithme
+
+1. **Phase 2.** Ne découper que les classes qui contiennent une chaîne, et
+   ne découper toute une composante que si elle n'en contient aucune
+   (variante `chains`).
+2. **Ordre.** Ranger les créneaux d'un groupe fusionné dans l'ordre de ses
+   projections (variante `slots`).
+3. **Profondeur.** Garder $d = 1$ par défaut.
+4. **Régularisation.** Appliquer $(\mathrm{Reg}_{\mathrm{AC}})$ et
+   $(\mathrm{Reg}_e)$ aussi aux collections d'opérandes des classes de
+   nœuds ⊕{}, en refaisant l'unification après chaque relèvement. La version 2
+   ne le prévoit pas ; le banc de taille 1 024 montre qu'il le faut pour
+   retrouver une opération voie par voie, même si le corpus réel n'en offre
+   aucun cas.
+
+Ces points sont à reporter dans la description de l'algorithme. La
+politique de régularisation par défaut reste à trancher avec
+$(\mathrm{Reg}_@)$ et $(\mathrm{Reg}_0)$.
 
 # Index des notations nouvelles
 
@@ -430,3 +730,6 @@ notations ». Celles qu'introduit la présente note sont les suivantes.
 | feuille à données, primitive, opaque | statuts des constructeurs réels | Correspondance des constructeurs |
 | $(M_1)$ à $(M_8)$, $ρ$ | mesures, taux de compression | Mesures |
 | $(H_1)$ à $(H_9)$ | hypothèses à tester | Hypothèses à tester |
+| créneau | position d'une définition dans un groupe fusionné | Mise en œuvre, Ordre |
+| rassemblement parfait, duplication, mélange, permutation ou sélection | catégories de rassemblements | Mise en œuvre, Rassemblements |
+| classe qui contient une chaîne | un membre est descendant strict d'un autre | Mise en œuvre, Phase 2 |

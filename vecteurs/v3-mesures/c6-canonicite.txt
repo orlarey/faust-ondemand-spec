@@ -1,0 +1,5 @@
+Source commit: ddfd6b6ea
+non compilé : examples/generator/dx7.dsp
+244 programmes exécutés deux fois, 0 différence(s)
+paire a : même S_N : oui ; même V_N : oui
+paire b : même S_N : oui ; même V_N : oui

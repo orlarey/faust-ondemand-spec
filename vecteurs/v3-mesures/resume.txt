@@ -1,0 +1,132 @@
+== c1-validite
+paramètres : d=1 reg=ac,e order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 28376 ; rho global = 0.357
+rho par programme : min 0.030, médiane 0.936, max 1.000
+membres par largeur de classe : w1=21615 (27.2 %), w2=4392 (5.5 %), w3_4=8104 (10.2 %), w5_8=7308 (9.2 %), w9_16=5690 (7.2 %), w17p=32351 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38328 ; parfaits 30989 (80.9 %) ; duplication 4137 ; mélange 691 ; permutation/sélection 2511
+réductions simplifiées voie par voie : 7149
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 137 classes découpées (236 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.34 s ; max 20.7 ms (programme de taille 17492)
+== c2-d0
+paramètres : d=0 reg=ac,e order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 78 virtuels) ; classes : 24120 ; rho global = 0.303
+rho par programme : min 0.030, médiane 0.818, max 1.000
+membres par largeur de classe : w1=17357 (21.8 %), w2=4574 (5.8 %), w3_4=7188 (9.0 %), w5_8=7200 (9.1 %), w9_16=6793 (8.5 %), w17p=36426 (45.8 %)
+programmes avec au moins une classe de largeur >= 4 : 106 / 244
+rassemblements : 30141 ; parfaits 21875 (72.6 %) ; duplication 4013 ; mélange 1260 ; permutation/sélection 2993
+réductions simplifiées voie par voie : 4895
+régularisation : Reg_AC 39, Reg_e 39 ; tours : max 2, programmes à plus de 2 tours : 0
+phase 2 : 523 classes découpées (1303 classes en plus) dans 65 programmes, dont 267 contenant une chaîne
+temps : total 0.30 s ; max 19.8 ms (programme de taille 17492)
+== c2-d2
+paramètres : d=2 reg=ac,e order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 34367 ; rho global = 0.433
+rho par programme : min 0.030, médiane 1.000, max 1.000
+membres par largeur de classe : w1=27931 (35.2 %), w2=3806 (4.8 %), w3_4=8703 (11.0 %), w5_8=6885 (8.7 %), w9_16=4860 (6.1 %), w17p=27275 (34.3 %)
+programmes avec au moins une classe de largeur >= 4 : 73 / 244
+rassemblements : 49199 ; parfaits 42626 (86.6 %) ; duplication 4000 ; mélange 619 ; permutation/sélection 1954
+réductions simplifiées voie par voie : 9219
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 72 classes découpées (123 classes en plus) dans 30 programmes, dont 60 contenant une chaîne
+temps : total 0.35 s ; max 20.7 ms (programme de taille 17492)
+== c2-d3
+paramètres : d=3 reg=ac,e order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 37700 ; rho global = 0.474
+rho par programme : min 0.030, médiane 1.000, max 1.000
+membres par largeur de classe : w1=31391 (39.5 %), w2=3732 (4.7 %), w3_4=9001 (11.3 %), w5_8=6426 (8.1 %), w9_16=4445 (5.6 %), w17p=24465 (30.8 %)
+programmes avec au moins une classe de largeur >= 4 : 72 / 244
+rassemblements : 55635 ; parfaits 49062 (88.2 %) ; duplication 3911 ; mélange 605 ; permutation/sélection 2057
+réductions simplifiées voie par voie : 11361
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 60 classes découpées (107 classes en plus) dans 19 programmes, dont 49 contenant une chaîne
+temps : total 0.37 s ; max 23.9 ms (programme de taille 17492)
+== c2-dinf
+paramètres : d=inf reg=ac,e order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 44956 ; rho global = 0.566
+rho par programme : min 0.030, médiane 1.000, max 1.000
+membres par largeur de classe : w1=39247 (49.4 %), w2=7388 (9.3 %), w3_4=2737 (3.4 %), w5_8=4860 (6.1 %), w9_16=3814 (4.8 %), w17p=21414 (26.9 %)
+programmes avec au moins une classe de largeur >= 4 : 63 / 244
+rassemblements : 69506 ; parfaits 62065 (89.3 %) ; duplication 3487 ; mélange 885 ; permutation/sélection 3069
+réductions simplifiées voie par voie : 15044
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 24 classes découpées (24 classes en plus) dans 9 programmes, dont 24 contenant une chaîne
+temps : total 0.36 s ; max 19.5 ms (programme de taille 17492)
+== c3-sans-reg
+paramètres : d=1 reg=none order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 28376 ; rho global = 0.357
+rho par programme : min 0.030, médiane 0.936, max 1.000
+membres par largeur de classe : w1=21615 (27.2 %), w2=4392 (5.5 %), w3_4=8104 (10.2 %), w5_8=7308 (9.2 %), w9_16=5690 (7.2 %), w17p=32351 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38328 ; parfaits 30989 (80.9 %) ; duplication 4137 ; mélange 691 ; permutation/sélection 2511
+réductions simplifiées voie par voie : 7149
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 137 classes découpées (236 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.34 s ; max 21.8 ms (programme de taille 17492)
+== c3b-ops
+paramètres : d=1 reg=ac,e,ops order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 16 virtuels) ; classes : 28376 ; rho global = 0.357
+rho par programme : min 0.030, médiane 0.936, max 1.000
+membres par largeur de classe : w1=21614 (27.2 %), w2=4394 (5.5 %), w3_4=8088 (10.2 %), w5_8=7331 (9.2 %), w9_16=5696 (7.2 %), w17p=32353 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38327 ; parfaits 30977 (80.8 %) ; duplication 4137 ; mélange 689 ; permutation/sélection 2524
+réductions simplifiées voie par voie : 7148
+régularisation : Reg_AC 8, Reg_e 8 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 137 classes découpées (236 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.34 s ; max 18.2 ms (programme de taille 17492)
+== c4-ordre-slots
+paramètres : d=1 reg=ac,e order=slots split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 28376 ; rho global = 0.357
+rho par programme : min 0.030, médiane 0.936, max 1.000
+membres par largeur de classe : w1=21615 (27.2 %), w2=4392 (5.5 %), w3_4=8104 (10.2 %), w5_8=7308 (9.2 %), w9_16=5690 (7.2 %), w17p=32351 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38328 ; parfaits 31007 (80.9 %) ; duplication 4137 ; mélange 691 ; permutation/sélection 2493
+réductions simplifiées voie par voie : 7149
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 137 classes découpées (236 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.39 s ; max 28.5 ms (programme de taille 17492)
+== c4b-split-chains
+paramètres : d=1 reg=ac,e order=down split=chains
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 0 virtuels) ; classes : 28313 ; rho global = 0.356
+rho par programme : min 0.030, médiane 0.932, max 1.000
+membres par largeur de classe : w1=21522 (27.1 %), w2=4386 (5.5 %), w3_4=8203 (10.3 %), w5_8=7308 (9.2 %), w9_16=5690 (7.2 %), w17p=32351 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38214 ; parfaits 30868 (80.8 %) ; duplication 4143 ; mélange 716 ; permutation/sélection 2487
+réductions simplifiées voie par voie : 7113
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 98 classes découpées (173 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.34 s ; max 25.7 ms (programme de taille 17492)
+== c5-cout
+paramètres : d=1 reg=ac,e order=down split=all
+programmes vectorisés : 7 ; critère vrai : 7 ; faux : 0
+nœuds |S| : 20188 (+ 0 virtuels) ; classes : 83 ; rho global = 0.004
+rho par programme : min 0.001, médiane 0.009, max 0.074
+membres par largeur de classe : w1=15 (0.1 %), w2=0 (0.0 %), w3_4=0 (0.0 %), w5_8=0 (0.0 %), w9_16=160 (0.8 %), w17p=20013 (99.1 %)
+programmes avec au moins une classe de largeur >= 4 : 7 / 7
+rassemblements : 90 ; parfaits 64 (71.1 %) ; duplication 14 ; mélange 1 ; permutation/sélection 11
+réductions simplifiées voie par voie : 20
+régularisation : Reg_AC 0, Reg_e 0 ; tours : max 1, programmes à plus de 2 tours : 0
+phase 2 : 0 classes découpées (0 classes en plus) dans 0 programmes, dont 0 contenant une chaîne
+temps : total 0.04 s ; max 17.3 ms (programme de taille 21410)
+== c5b-cout-ops
+paramètres : d=1 reg=ac,e,ops order=down split=all
+programmes vectorisés : 7 ; critère vrai : 7 ; faux : 0
+nœuds |S| : 20188 (+ 2 virtuels) ; classes : 82 ; rho global = 0.004
+rho par programme : min 0.001, médiane 0.009, max 0.074
+membres par largeur de classe : w1=14 (0.1 %), w2=0 (0.0 %), w3_4=0 (0.0 %), w5_8=0 (0.0 %), w9_16=160 (0.8 %), w17p=20016 (99.1 %)
+programmes avec au moins une classe de largeur >= 4 : 7 / 7
+rassemblements : 91 ; parfaits 66 (72.5 %) ; duplication 14 ; mélange 0 ; permutation/sélection 11
+réductions simplifiées voie par voie : 21
+régularisation : Reg_AC 1, Reg_e 1 ; tours : max 2, programmes à plus de 2 tours : 0
+phase 2 : 0 classes découpées (0 classes en plus) dans 0 programmes, dont 0 contenant une chaîne
+temps : total 0.04 s ; max 21.6 ms (programme de taille 21410)
