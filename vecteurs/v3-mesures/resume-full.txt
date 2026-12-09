@@ -1,0 +1,126 @@
+Source commit: d5ac26f24
+== c7-full
+paramètres : d=1 reg=full order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 30 virtuels) ; classes : 28372 ; rho global = 0.357
+rho par programme : min 0.030, médiane 0.936, max 1.000
+membres par largeur de classe : w1=21609 (27.2 %), w2=4382 (5.5 %), w3_4=8114 (10.2 %), w5_8=7324 (9.2 %), w9_16=5708 (7.2 %), w17p=32353 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 84 / 244
+rassemblements : 38325 ; parfaits 30936 (80.7 %) ; duplication 4137 ; mélange 684 ; permutation/sélection 2568
+réductions simplifiées voie par voie : 7147
+régularisation : Reg_AC 14, Reg_e 14, dont relèvements de voies 8, Reg_@ 1 ; tours : max 2, programmes à plus de 2 tours : 0
+phase 2 : 137 classes découpées (236 classes en plus) dans 37 programmes, dont 97 contenant une chaîne
+temps : total 0.41 s ; max 29.4 ms (programme de taille 17492)
+plus forte compression (rho, nœuds, largeur max) :
+   tests/impulse-tests/dsp/matrix.dsp : 0.030, 404, 64
+   examples/misc/matrix.dsp : 0.030, 404, 64
+   tests/impulse-tests/dsp/bells.dsp : 0.046, 2709, 100
+   tests/impulse-tests/dsp/nfc_decoder.dsp : 0.061, 1650, 112
+   examples/filtering/DNN.dsp : 0.064, 217, 40
+   examples/spat/spcap.dsp : 0.068, 649, 72
+   tests/impulse-tests/dsp/reverb_designer.dsp : 0.071, 3065, 128
+   examples/reverb/fdnRev.dsp : 0.089, 6577, 544
+== c7b-full-d0
+paramètres : d=0 reg=full order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 2988 virtuels) ; classes : 24273 ; rho global = 0.294
+rho par programme : min 0.030, médiane 0.793, max 1.000
+membres par largeur de classe : w1=17244 (20.9 %), w2=4448 (5.4 %), w3_4=7927 (9.6 %), w5_8=7525 (9.1 %), w9_16=7032 (8.5 %), w17p=38272 (46.4 %)
+programmes avec au moins une classe de largeur >= 4 : 122 / 244
+rassemblements : 30341 ; parfaits 21458 (70.7 %) ; duplication 3997 ; mélange 1253 ; permutation/sélection 3633
+réductions simplifiées voie par voie : 4994
+régularisation : Reg_AC 1421, Reg_e 1421, dont relèvements de voies 518, Reg_@ 73 ; tours : max 4, programmes à plus de 2 tours : 20
+phase 2 : 574 classes découpées (1619 classes en plus) dans 67 programmes, dont 305 contenant une chaîne
+temps : total 0.39 s ; max 23.9 ms (programme de taille 17492)
+plus forte compression (rho, nœuds, largeur max) :
+   tests/impulse-tests/dsp/matrix.dsp : 0.030, 404, 64
+   examples/misc/matrix.dsp : 0.030, 404, 64
+   tests/impulse-tests/dsp/bells.dsp : 0.039, 2709, 150
+   tests/impulse-tests/dsp/nfc_decoder.dsp : 0.048, 1650, 114
+   tests/impulse-tests/dsp/reverb_designer.dsp : 0.050, 3065, 352
+   examples/filtering/DNN.dsp : 0.064, 217, 40
+   examples/spat/spcap.dsp : 0.066, 649, 72
+   examples/misc/statespace.dsp : 0.079, 392, 35
+== c7c-full-jd
+paramètres : d=1 reg=full,j,d order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 334 virtuels) ; classes : 27991 ; rho global = 0.351
+rho par programme : min 0.030, médiane 0.923, max 1.000
+membres par largeur de classe : w1=21132 (26.5 %), w2=4018 (5.0 %), w3_4=8740 (11.0 %), w5_8=7317 (9.2 %), w9_16=6117 (7.7 %), w17p=32470 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 86 / 244
+rassemblements : 37561 ; parfaits 30081 (80.1 %) ; duplication 4147 ; mélange 696 ; permutation/sélection 2637
+réductions simplifiées voie par voie : 6942
+régularisation : Reg_AC 166, Reg_e 166, dont relèvements de voies 177, Reg_@ 1 ; tours : max 3, programmes à plus de 2 tours : 8
+phase 2 : 149 classes découpées (269 classes en plus) dans 38 programmes, dont 109 contenant une chaîne
+temps : total 0.45 s ; max 30.2 ms (programme de taille 17492)
+plus forte compression (rho, nœuds, largeur max) :
+   tests/impulse-tests/dsp/matrix.dsp : 0.030, 404, 64
+   examples/misc/matrix.dsp : 0.030, 404, 64
+   tests/impulse-tests/dsp/bells.dsp : 0.046, 2709, 100
+   tests/impulse-tests/dsp/nfc_decoder.dsp : 0.061, 1650, 112
+   examples/filtering/DNN.dsp : 0.064, 217, 40
+   examples/spat/spcap.dsp : 0.068, 649, 72
+   tests/impulse-tests/dsp/reverb_designer.dsp : 0.071, 3065, 128
+   examples/reverb/fdnRev.dsp : 0.089, 6577, 544
+== c7d-d0-full-d
+paramètres : d=0 reg=full,d order=down split=all
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 2988 virtuels) ; classes : 24273 ; rho global = 0.294
+rho par programme : min 0.030, médiane 0.793, max 1.000
+membres par largeur de classe : w1=17244 (20.9 %), w2=4448 (5.4 %), w3_4=7927 (9.6 %), w5_8=7525 (9.1 %), w9_16=7032 (8.5 %), w17p=38272 (46.4 %)
+programmes avec au moins une classe de largeur >= 4 : 122 / 244
+rassemblements : 30341 ; parfaits 21458 (70.7 %) ; duplication 3997 ; mélange 1253 ; permutation/sélection 3633
+réductions simplifiées voie par voie : 4994
+régularisation : Reg_AC 1421, Reg_e 1421, dont relèvements de voies 518, Reg_@ 73 ; tours : max 4, programmes à plus de 2 tours : 20
+phase 2 : 574 classes découpées (1619 classes en plus) dans 67 programmes, dont 305 contenant une chaîne
+temps : total 0.42 s ; max 34.6 ms (programme de taille 17492)
+plus forte compression (rho, nœuds, largeur max) :
+   tests/impulse-tests/dsp/matrix.dsp : 0.030, 404, 64
+   examples/misc/matrix.dsp : 0.030, 404, 64
+   tests/impulse-tests/dsp/bells.dsp : 0.039, 2709, 150
+   tests/impulse-tests/dsp/nfc_decoder.dsp : 0.048, 1650, 114
+   tests/impulse-tests/dsp/reverb_designer.dsp : 0.050, 3065, 352
+   examples/filtering/DNN.dsp : 0.064, 217, 40
+   examples/spat/spcap.dsp : 0.066, 649, 72
+   examples/misc/statespace.dsp : 0.079, 392, 35
+== c7e-propose
+paramètres : d=1 reg=full,j,d order=slots split=chains
+programmes vectorisés : 244 ; critère vrai : 244 ; faux : 0
+nœuds |S| : 79460 (+ 334 virtuels) ; classes : 27928 ; rho global = 0.350
+rho par programme : min 0.030, médiane 0.920, max 1.000
+membres par largeur de classe : w1=21041 (26.4 %), w2=4004 (5.0 %), w3_4=8845 (11.1 %), w5_8=7317 (9.2 %), w9_16=6117 (7.7 %), w17p=32470 (40.7 %)
+programmes avec au moins une classe de largeur >= 4 : 86 / 244
+rassemblements : 37447 ; parfaits 29978 (80.1 %) ; duplication 4151 ; mélange 721 ; permutation/sélection 2597
+réductions simplifiées voie par voie : 6906
+régularisation : Reg_AC 166, Reg_e 166, dont relèvements de voies 177, Reg_@ 1 ; tours : max 3, programmes à plus de 2 tours : 8
+phase 2 : 110 classes découpées (206 classes en plus) dans 38 programmes, dont 109 contenant une chaîne
+temps : total 0.45 s ; max 29.8 ms (programme de taille 17492)
+plus forte compression (rho, nœuds, largeur max) :
+   tests/impulse-tests/dsp/matrix.dsp : 0.030, 404, 64
+   examples/misc/matrix.dsp : 0.030, 404, 64
+   tests/impulse-tests/dsp/bells.dsp : 0.046, 2709, 100
+   tests/impulse-tests/dsp/nfc_decoder.dsp : 0.061, 1650, 112
+   examples/filtering/DNN.dsp : 0.064, 217, 40
+   examples/spat/spcap.dsp : 0.068, 649, 72
+   tests/impulse-tests/dsp/reverb_designer.dsp : 0.071, 3065, 128
+   examples/reverb/fdnRev.dsp : 0.089, 6577, 544
+== c5c-cout-full
+paramètres : d=1 reg=full,j,d order=down split=all
+programmes vectorisés : 7 ; critère vrai : 7 ; faux : 0
+nœuds |S| : 20188 (+ 2 virtuels) ; classes : 82 ; rho global = 0.004
+rho par programme : min 0.001, médiane 0.009, max 0.074
+membres par largeur de classe : w1=14 (0.1 %), w2=0 (0.0 %), w3_4=0 (0.0 %), w5_8=0 (0.0 %), w9_16=160 (0.8 %), w17p=20016 (99.1 %)
+programmes avec au moins une classe de largeur >= 4 : 7 / 7
+rassemblements : 91 ; parfaits 66 (72.5 %) ; duplication 14 ; mélange 0 ; permutation/sélection 11
+réductions simplifiées voie par voie : 21
+régularisation : Reg_AC 1, Reg_e 1, dont relèvements de voies 1, Reg_@ 0 ; tours : max 2, programmes à plus de 2 tours : 0
+phase 2 : 0 classes découpées (0 classes en plus) dans 0 programmes, dont 0 contenant une chaîne
+temps : total 0.04 s ; max 22.5 ms (programme de taille 21410)
+plus forte compression (rho, nœuds, largeur max) :
+   results/c5-bancs/bank-1024.dsp : 0.001, 10148, 1956
+   results/c5-bancs/bank-512.dsp : 0.002, 5070, 972
+   results/c5-bancs/bank-256.dsp : 0.005, 2562, 256
+   results/c5-bancs/bank-128.dsp : 0.009, 1282, 128
+   results/c5-bancs/bank-64.dsp : 0.019, 642, 64
+   results/c5-bancs/bank-32.dsp : 0.037, 322, 32
+   results/c5-bancs/bank-16.dsp : 0.074, 162, 16
