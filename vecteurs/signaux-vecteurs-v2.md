@@ -732,7 +732,7 @@ cette fois **covariant**, modulo AC puisque $(L_8)$ réassocie ⊕.
 **L'aplatissement est naturel.** Du côté scalaire, π et κ agissent sur les
 tuples de termes :
 
-$$π^s : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad κ^s : (S_1, …, S_n) ↦ \big(\widetilde{⊕}\,\{S_j \mid κ(j) = i\}\big)_{i ∈ [m]}.$$
+$$\tilde π : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad \tilde κ : (S_1, …, S_n) ↦ \big(\widetilde{⊕}\,\{S_j \mid κ(j) = i\}\big)_{i ∈ [m]}.$$
 
 Les équations de φ pour $V[π]$ et pour $\mathsf{red}_⊕[κ](V)$ disent
 exactement que les deux carrés suivants commutent : le premier strictement, le
@@ -744,18 +744,18 @@ scalaires.
 rπ : 𝕍ₙ -> 𝕍ₘ
 φₙ : 𝕍ₙ -> 𝕊ⁿ
 φₘ : 𝕍ₘ -> 𝕊ᵐ
-πˢ : 𝕊ⁿ -> 𝕊ᵐ
+πt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\pi}$
 
-φₘ . rπ = πˢ . φₙ
+φₘ . rπ = πt . φₙ
 ```
 
 ```category "Naturalité de φ pour la réduction, modulo AC"
 rκ : 𝕍ₙ -> 𝕍ₘ
 φₙ : 𝕍ₙ -> 𝕊ⁿ
 φₘ : 𝕍ₘ -> 𝕊ᵐ
-κˢ : 𝕊ⁿ -> 𝕊ᵐ
+κt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\kappa}$
 
-φₘ . rκ = κˢ . φₙ
+φₘ . rκ = κt . φₙ
 ```
 
 C'est la forme précise de la dualité entre π et κ : la réindexation *lit*, et
