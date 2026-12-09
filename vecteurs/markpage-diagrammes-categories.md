@@ -70,18 +70,23 @@ Dans la v2, deux équations font intervenir `id` (`φ . ι = id`, `norm . φᴺ 
 - pour `id`, ne rien dessiner mais l'annoncer dans `check` (« endomorphisme non dessiné ») ;
 - traiter `id` comme un symbole réservé, que l'on n'a pas à déclarer, puisque `id_A` existe dans toute catégorie.
 
-## A3. Flèches parallèles de même sens fusionnées
+## A3. Flèches parallèles fusionnées en présence d'une équation avec boucle
+
+Deux flèches parallèles de même sens, seules, sont bien dessinées séparément. Elles fusionnent en un seul trait, avec les étiquettes superposées, dès que le bloc contient une équation dont un chemin passe par un endomorphisme :
 
 ```text
-m : A -> B
-g : A -> B
+m  : A -> B
+g  : A -> B
+id : A -> A
+
+g . id = g
 ```
 
-Ces deux flèches donnent un seul trait, avec les étiquettes `m` et `g` superposées.
+Le même bloc sans l'équation donne deux flèches distinctes. C'est aussi le cas avec une équation sans boucle (`h . m = h . g`) ou avec un endomorphisme sans équation. Le défaut rejoint donc A2. Une hypothèse plausible, non vérifiée : la cellule dégénérée ferait basculer le rendu sur le repli dagre.
 
 Deux flèches de sens opposés (`ι : 𝕊 -> 𝕍₁`, `φ : 𝕍₁ -> 𝕊`) sont, elles, dessinées séparément. Elles sont toutefois serrées l'une contre l'autre.
 
-**Correction proposée.** Écarter les flèches parallèles, droites décalées ou courbes, et les écarter un peu plus pour un aller-retour.
+**Correction proposée.** Conserver l'écart des flèches parallèles dans ce cas aussi, et les écarter un peu plus pour un aller-retour.
 
 ## A4. Message d'erreur de `check` concaténé
 
@@ -181,7 +186,7 @@ Deux options seraient utiles : une taille par défaut alignée sur le corps du t
 Du point de vue d'un auteur de notes mathématiques :
 
 1. **A1 et S1.** Ensemble, ils suppriment tous les compromis de notation de la v2.
-2. **A2 et A3.** Ce sont des pertes silencieuses d'information : la figure dit moins que le bloc.
+2. **A2 et A3.** Ce sont des pertes silencieuses d'information : la figure dit moins que le bloc. A3 ne se produit qu'avec une équation qui passe par un endomorphisme.
 3. **S3.** C'est la plus utile pour la suite de l'étude, où la vectorisation produit beaucoup d'égalités modulo AC.
 4. **S2 et S7.** Ce sont des questions de lisibilité.
 5. **A4, A5, S4, S5, S6.** Elles sont confortables, mais non bloquantes.
