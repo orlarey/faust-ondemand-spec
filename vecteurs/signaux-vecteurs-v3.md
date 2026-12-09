@@ -223,7 +223,7 @@ Le corpus a trois parties.
    le $V_{\mathrm{N}}$ attendu est écrit à l'avance : c'est un test de
    non-régression du prototype.
 2. **Les tests de réponse impulsionnelle du compilateur**
-   (`tests/impulse-tests/dsp`, 125 programmes). Ils couvrent les
+   (`tests/impulse-tests/dsp`, 113 programmes). Ils couvrent les
    constructeurs du langage, et leurs réponses de référence donnent un second
    contrôle, indépendant du critère de correction, lorsque la forme de calcul
    sera utilisée pour produire du code.
