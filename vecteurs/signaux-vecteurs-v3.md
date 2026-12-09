@@ -139,11 +139,13 @@ nœuds ⊕{} de la version 2, avec ⊕ égal à + et × respectivement.
 
 ## Dépôt
 
-Le prototype est développé dans le fork `orlarey/faust`, et non dans
-`grame-cncm/faust`. Il est expérimental : il sert à mesurer, et n'a pas
-vocation à être intégré tel quel au compilateur. Les chemins de fichiers
-cités ci-dessous sont ceux de l'arborescence du compilateur, communs aux deux
-dépôts.
+Le prototype est développé dans le dépôt privé `orlarey/faust-vectoriel`,
+et non dans `grame-cncm/faust`. Il est expérimental : il sert à mesurer, et
+n'a pas vocation à être intégré tel quel au compilateur. La branche
+`master-dev` de ce dépôt est un instantané de celle de `grame-cncm/faust` au
+commit `b5d30e1` du 8 décembre 2026, sans son historique ; le prototype se
+développe sur une branche à part. Les chemins de fichiers cités ci-dessous
+sont ceux de l'arborescence du compilateur, communs aux deux dépôts.
 
 ## Point d'insertion
 
