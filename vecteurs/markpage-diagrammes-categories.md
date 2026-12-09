@@ -28,7 +28,35 @@ object Vn $\mathbb{V}_n$
 pt : Vn -> Vm $\tilde{\pi}$
 ```
 
-Restent ouverts : S3 (commutation modulo AC), S4, S5 et S6.
+Restent ouverts : S3 (commutation modulo AC), S4, S5 et S6. Ils sont tranchés ci-dessous.
+
+## Décisions pour S3 à S6
+
+**S3, à réaliser.** L'annotation d'une équation est une étiquette LaTeX placée après l'équation, comme pour les flèches et les objets :
+
+```text
+φₘ . rκ = κt . φₙ $\equiv_{\mathrm{AC}}$
+```
+
+- **Contenu.** L'étiquette accepte tout LaTeX composable par MathJax (≡, ≅, ⇒, texte). Aucune liste fermée.
+- **Vérification.** Elle reste celle de `=` : mêmes source et but pour les deux chemins. L'annotation est purement typographique et markpage ne vérifie pas l'équivalence.
+- **Placement.** La marque se place au centre de la cellule, c'est-à-dire au barycentre des objets des deux chemins.
+- **Cas dégénérés.** Si les deux chemins délimitent une cellule dégénérée (boucle), la marque se place près de l'objet commun.
+- **Équation sans annotation.** Rien ne change : aucune marque.
+
+**S4, à réaliser.** `(mono)` donne une queue sur la flèche (↣) et `(epi)` une double pointe (↠). `(iso)` donne ≅ au-dessus de la flèche, à côté de l'étiquette.
+
+- Le symbole n'est plus ajouté à l'étiquette.
+- C'est le nouveau rendu par défaut, sans option, car c'est la convention usuelle.
+- Les marques se combinent avec une étiquette LaTeX : `m : A -> B (mono) $\iota$` donne une flèche à queue étiquetée ι.
+
+**S5, reporté.** Aucune figure de l'étude n'en a besoin : la naturalité de φ s'exprime par ses composantes, avec deux carrés. La syntaxe envisagée reste `α : F => G`, pour F et G parallèles, avec vérification que F et G ont mêmes source et but.
+
+**S6, reporté.** Les triangles et les carrés se placent bien automatiquement. Si une figure plus riche l'exige (cube, carrés accolés), la piste retenue combine trois réglages :
+
+- des positions partielles sur une grille entière (`at X (i,j)`), les objets non fixés restant placés automatiquement ;
+- une courbure par flèche (`bend left`, `bend right`) ;
+- un côté d'étiquette par flèche.
 
 La v2 utilise maintenant des étiquettes LaTeX pour π̃ et κ̃. Une tilde Unicode combinante reste mal placée sur une lettre grecque, car la police du texte ne sait pas la positionner. Il faut donc passer par une étiquette LaTeX.
 
