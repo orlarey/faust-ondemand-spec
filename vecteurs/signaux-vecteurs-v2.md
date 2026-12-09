@@ -120,6 +120,9 @@ pour chacune la section qui la définit.
     désigne un élément neutre ;
   - les classes des exemples s'écrivent $C_g$, $C_{\mathtt{I}}$, $C_a$, $C_b$
     au lieu de $K$, $J$, $A$, $B$ ;
+  - les indices des formes s'écrivent en romain, $S_{\mathrm{N}}$, $V_{\mathrm{N}}$,
+    $V_{\mathrm{C}}$, $𝕍^{\mathrm{N}}$, $φ^{\mathrm{C}}$…, car ce sont des
+    étiquettes (« normale », « calcul ») et non des variables ;
   - les applications $V ↦ V[π]$ et $V ↦ \mathsf{red}_⊕[κ](V)$ s'écrivent
     $(·)[π]$ et $\mathsf{red}_⊕[κ]$, au lieu de $r_π$ et $r_κ$ ;
   - les sorties de `route` s'écrivent avec les composantes $(a, b, c)$, au
@@ -898,35 +901,37 @@ calculs pour leur coût. La version vectorielle suit le même schéma.
 
 | forme | rôle | obtenue par |
 | :--- | :--- | :--- |
-| $S_N$, forme normale scalaire | référence canonique | la normalisation actuelle |
-| $V_N$, forme normale vectorielle | le plus de régularité possible | la vectorisation |
-| $V_C$, forme de calcul vectorielle | le moindre coût | les transformations de la section « La forme de calcul vectorielle » |
+| $S_{\mathrm{N}}$, forme normale scalaire | référence canonique | la normalisation actuelle |
+| $V_{\mathrm{N}}$, forme normale vectorielle | le plus de régularité possible | la vectorisation |
+| $V_{\mathrm{C}}$, forme de calcul vectorielle | le moindre coût | les transformations de la section « La forme de calcul vectorielle » |
 
-La génération de code part de $V_C$.
+La génération de code part de $V_{\mathrm{C}}$.
 
 ## Critère de correction
 
 Soit norm la normalisation scalaire. Les deux formes vectorielles doivent
 vérifier :
 
-$$\mathsf{norm}(φ(V_N)) = S_N \qquad\text{et}\qquad \mathsf{norm}(φ(V_C)) = S_N.$$
+$$\mathsf{norm}(φ(V_{\mathrm{N}})) = S_{\mathrm{N}} \qquad\text{et}\qquad \mathsf{norm}(φ(V_{\mathrm{C}})) = S_{\mathrm{N}}.$$
 
-Comme $S_N$ est représenté par des arbres partagés, cette égalité est une
+Comme $S_{\mathrm{N}}$ est représenté par des arbres partagés, cette égalité est une
 comparaison de pointeurs. Chaque compilation peut donc **valider** son propre
 résultat. Sans régularisation (ajout d'éléments
-neutres, sous-section « Régularisation »), le critère se réduit à $φ(V_N) = S_N$ modulo AC.
+neutres, sous-section « Régularisation »), le critère se réduit à $φ(V_{\mathrm{N}}) = S_{\mathrm{N}}$ modulo AC.
 
-On note 𝒩 ⊆ 𝕊ⁿ les tuples de termes scalaires en forme normale, $𝕍^N$ et
-$𝕍^C$ les termes vectoriels en forme normale et en forme de calcul,
-$\mathsf{vect} : 𝒩 → 𝕍^N$ la vectorisation et $\mathsf{cf} : 𝕍^N → 𝕍^C$ le
-passage à la forme de calcul. $φ^N$ et $φ^C$ sont l'aplatissement restreint à
+On note 𝒩 ⊆ 𝕊ⁿ les tuples de termes scalaires en forme normale, $𝕍^{\mathrm{N}}$ et
+$𝕍^{\mathrm{C}}$ les termes vectoriels en forme normale et en forme de calcul,
+$\mathsf{vect} : 𝒩 → 𝕍^{\mathrm{N}}$ la vectorisation et $\mathsf{cf} : 𝕍^{\mathrm{N}} → 𝕍^{\mathrm{C}}$ le
+passage à la forme de calcul. $φ^{\mathrm{N}}$ et $φ^{\mathrm{C}}$ sont l'aplatissement restreint à
 ces deux ensembles. Le critère dit que le diagramme suivant commute :
 
 ```category "Chaîne des formes et critère de validation"
+object 𝕍ᴺ $\mathbb{V}^{\mathrm{N}}$
+object 𝕍ᶜ $\mathbb{V}^{\mathrm{C}}$
 vect : 𝒩 -> 𝕍ᴺ
 cf   : 𝕍ᴺ -> 𝕍ᶜ
-φᴺ   : 𝕍ᴺ -> 𝕊ⁿ
-φᶜ   : 𝕍ᶜ -> 𝕊ⁿ
+φᴺ   : 𝕍ᴺ -> 𝕊ⁿ $\varphi^{\mathrm{N}}$
+φᶜ   : 𝕍ᶜ -> 𝕊ⁿ $\varphi^{\mathrm{C}}$
 norm : 𝕊ⁿ -> 𝒩
 id   : 𝒩 -> 𝒩
 
@@ -934,18 +939,18 @@ norm . φᴺ . vect = id
 norm . φᶜ . cf = norm . φᴺ
 ```
 
-La première équation est le critère pour $V_N = \mathsf{vect}(S_N)$ ;
+La première équation est le critère pour $V_{\mathrm{N}} = \mathsf{vect}(S_{\mathrm{N}})$ ;
 l'identité de 𝒩 y figure comme une boucle. La seconde dit que la
 forme de calcul ne change pas l'aplatissement normalisé. Ensemble, elles
-donnent $\mathsf{norm} ∘ φ^C ∘ \mathsf{cf} ∘ \mathsf{vect} = \mathrm{id}_𝒩$,
-c'est-à-dire le critère pour $V_C$.
+donnent $\mathsf{norm} ∘ φ^{\mathrm{C}} ∘ \mathsf{cf} ∘ \mathsf{vect} = \mathrm{id}_𝒩$,
+c'est-à-dire le critère pour $V_{\mathrm{C}}$.
 
 ## Canonicité
 
-$V_N = \mathsf{vect}(S_N)$, où vect est l'algorithme de la section suivante.
-Si vect est une fonction déterministe de la *structure* de $S_N$, deux
+$V_{\mathrm{N}} = \mathsf{vect}(S_{\mathrm{N}})$, où vect est l'algorithme de la section suivante.
+Si vect est une fonction déterministe de la *structure* de $S_{\mathrm{N}}$, deux
 programmes de même forme normale scalaire ont la même forme normale
-vectorielle : $V_N$ hérite de la canonicité de $S_N$. Cela exige que vect ne
+vectorielle : $V_{\mathrm{N}}$ hérite de la canonicité de $S_{\mathrm{N}}$. Cela exige que vect ne
 dépende ni des adresses des nœuds ni d'un ordre de parcours non spécifié.
 
 ## Pourquoi vectoriser après la normalisation
@@ -973,7 +978,7 @@ Les réserves :
 
 # Vectorisation
 
-L'entrée est la forme normale scalaire $S_N$, vue comme un DAG : un ensemble
+L'entrée est la forme normale scalaire $S_{\mathrm{N}}$, vue comme un DAG : un ensemble
 𝒮 de nœuds partagés, et pour chaque nœud $s$ ses enfants $\mathsf{ch}(s)$,
 ordonnés pour ⋆ et @, en multi-ensemble pour $⊕\{…\}$. Un **arc** va de
 chaque nœud à chacun de ses enfants ; on note ℰ l'ensemble des arcs. L'ensemble 𝒮 n'est pas l'ensemble 𝒩
@@ -1080,7 +1085,7 @@ $\mathsf{def}⟦X⟧ = Γ(\text{tuple de définition de } X)$.
 ::: theorem [Validité]
 Pour toute partition vectorisable, l'émission est bien définie et
 $φ(T_C)_j = s_j$ pour toute classe $C$ et tout $j$, modulo AC. En particulier
-$φ(V_{\text{out}})$ est le tuple des sorties de $S_N$, au renommage
+$φ(V_{\text{out}})$ est le tuple des sorties de $S_{\mathrm{N}}$, au renommage
 $X ↦ X^{\flat}$ près.
 :::
 
@@ -1100,7 +1105,7 @@ immédiats.
 Chaque nœud scalaire appartient à exactement une classe. Le programme
 vectoriel calcule donc **chaque valeur scalaire une seule fois** ; les
 rassemblements ne font que du routage. La partition en singletons est
-toujours vectorisable, puisque $S_N$ est un DAG : elle redonne le programme
+toujours vectorisable, puisque $S_{\mathrm{N}}$ est un DAG : elle redonne le programme
 scalaire, en largeur 1.
 
 **Vectoriser, c'est donc choisir une partition vectorisable aussi grossière
@@ -1173,7 +1178,7 @@ c'est-à-dire la signature la plus fréquente parmi ses membres ; multiplié par
 
 $(\mathrm{Reg}_{\mathrm{AC}})$ ne change pas l'aplatissement : un singleton se réduit à
 lui-même. Les trois autres le changent, et le critère de correction devient
-alors $\mathsf{norm}(φ(V_N)) = S_N$, la normalisation retirant exactement ce
+alors $\mathsf{norm}(φ(V_{\mathrm{N}})) = S_{\mathrm{N}}$, la normalisation retirant exactement ce
 qu'elles ajoutent.
 
 La politique proposée :
@@ -1233,7 +1238,7 @@ composante.
 ## Complexité et déterminisme
 
 Les coûts s'expriment en fonction du nombre $|𝒮|$ de nœuds et du nombre
-$|ℰ|$ d'arcs du DAG de $S_N$.
+$|ℰ|$ d'arcs du DAG de $S_{\mathrm{N}}$.
 
 | étape | coût |
 | :--- | :--- |
@@ -1243,7 +1248,7 @@ $|ℰ|$ d'arcs du DAG de $S_N$.
 
 Pour que vect soit
 déterministe, la liste de travail et le choix des représentants suivent
-l'ordre canonique de $S_N$, jamais les adresses des nœuds.
+l'ordre canonique de $S_{\mathrm{N}}$, jamais les adresses des nœuds.
 
 ## Exemples
 
@@ -1262,9 +1267,9 @@ $$\text{sorties} = \big(\mathtt{I}_0,\; ×\{g_1, \mathtt{I}_1\},\; ×\{g_2, \mat
 - Émission : on obtient une réduction alignée sur des blocs, que
   $(L_9)$, $(L_{10})$ et $(L_7)$ simplifient en
 
-$$V_N = ×\big((1, g_1, g_2, g_3),\; \mathtt{I}[(0, 1, 2, 3)]\big).$$
+$$V_{\mathrm{N}} = ×\big((1, g_1, g_2, g_3),\; \mathtt{I}[(0, 1, 2, 3)]\big).$$
 
-Un seul nœud de largeur 4. On a $\mathsf{norm}(φ(V_N)) = S_N$, puisque la
+Un seul nœud de largeur 4. On a $\mathsf{norm}(φ(V_{\mathrm{N}})) = S_{\mathrm{N}}$, puisque la
 normalisation retire le facteur 1.
 
 **Exemple 2 : deux filtres de lissage.** Deux filtres indépendants du premier
@@ -1328,7 +1333,7 @@ l'identité ; l'alignement parfait est précisément l'absence de réindexation.
 
 # La forme de calcul vectorielle
 
-La forme de calcul vectorielle s'obtient à partir de $V_N$ par des
+La forme de calcul vectorielle s'obtient à partir de $V_{\mathrm{N}}$ par des
 transformations qui préservent $\mathsf{norm} ∘ φ$. Chacune est choisie selon
 un modèle de coût.
 
@@ -1353,7 +1358,7 @@ un modèle de coût.
 La forme de calcul scalaire actuelle réécrit aussi les calculs pour leur coût.
 Elle ne s'applique pas avant la vectorisation, qui perdrait sinon la
 canonicité de son entrée. Ses réécritures devront plutôt être transposées en
-réécritures de $V_C$.
+réécritures de $V_{\mathrm{C}}$.
 
 # Questions ouvertes
 
@@ -1448,9 +1453,9 @@ signaux.
 | $(L_1)$ à $(L_{10})$, $\mathrm{inj}_1$, $\mathrm{inj}_2$, $[κ_A, κ_B]$, → | lois structurelles, loi orientée | Lois structurelles |
 | norm | normalisation scalaire | Lois structurelles |
 | $(·)[π]$, $\tilde π$, $\tilde κ$ | actions de π et κ | Lecture catégorique |
-| $S_N$, $V_N$, $V_C$ | formes normale scalaire, normale vectorielle, de calcul vectorielle | La chaîne des formes |
-| 𝒩, $𝕍^N$, $𝕍^C$, vect, cf, $φ^N$, $φ^C$ | ensembles et applications de la chaîne des formes | Critère de correction |
-| 𝒮, $\mathsf{ch}(s)$, arc, ℰ | nœuds, enfants, arcs du DAG de $S_N$ | Vectorisation |
+| $S_{\mathrm{N}}$, $V_{\mathrm{N}}$, $V_{\mathrm{C}}$ | formes normale scalaire, normale vectorielle, de calcul vectorielle | La chaîne des formes |
+| 𝒩, $𝕍^{\mathrm{N}}$, $𝕍^{\mathrm{C}}$, vect, cf, $φ^{\mathrm{N}}$, $φ^{\mathrm{C}}$ | ensembles et applications de la chaîne des formes | Critère de correction |
+| 𝒮, $\mathsf{ch}(s)$, arc, ℰ | nœuds, enfants, arcs du DAG de $S_{\mathrm{N}}$ | Vectorisation |
 | $\mathsf{arg}_p(s)$, $k(s)$, $c(s)$, $i(s)$ | $p$-ième enfant, données des feuilles | Vectorisation |
 | $\mathsf{hd}(s)$, Const, In, Proj | tête d'un nœud | Têtes et signatures |
 | hauteur, $d$, $σ_d$, $σ_∞$ | hauteur, profondeur, signature de profondeur $d$, forme abstraite | Têtes et signatures |
