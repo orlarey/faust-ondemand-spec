@@ -690,14 +690,16 @@ modulo AC.
 :::
 
 En identifiant $𝕊^1$ à 𝕊, cela s'écrit $φ ∘ ι = \mathrm{id}_𝕊$ : ι est une
-**section** de φ. Le diagramme dessine l'identité de 𝕊 comme une boucle. La
+**section** de φ. Le diagramme dessine l'identité de 𝕊 comme une boucle. Une
+section est un monomorphisme, et φ, qui en est une rétraction, un
+épimorphisme : d'où la queue sur ι et la double pointe sur φ. La
 réciproque est fausse : $ι ∘ φ ≠ \mathrm{id}$, puisque
 l'aplatissement oublie la structure vectorielle que le plongement ne
 reconstruit pas.
 
 ```category "Le plongement est une section de l'aplatissement"
-ι  : 𝕊 -> 𝕍₁
-φ  : 𝕍₁ -> 𝕊
+ι  : 𝕊 -> 𝕍₁ (mono)
+φ  : 𝕍₁ -> 𝕊 (epi)
 id : 𝕊 -> 𝕊
 
 φ . ι = id
@@ -736,7 +738,8 @@ $$\tilde π : (S_1, …, S_n) ↦ (S_{π(1)}, …, S_{π(m)}), \qquad \tilde κ 
 
 Les équations de φ pour $V[π]$ et pour $\mathsf{red}_⊕[κ](V)$ disent
 exactement que les deux carrés suivants commutent : le premier strictement, le
-second modulo AC. Aplatir commute avec le routage : φ est une
+second modulo AC, ce que rappelle la marque $≡_{\mathrm{AC}}$ au centre du
+second carré. Aplatir commute avec le routage : φ est une
 **transformation naturelle** des termes vectoriels vers les tuples de termes
 scalaires.
 
@@ -755,7 +758,7 @@ rκ : 𝕍ₙ -> 𝕍ₘ
 φₘ : 𝕍ₘ -> 𝕊ᵐ
 κt : 𝕊ⁿ -> 𝕊ᵐ $\tilde{\kappa}$
 
-φₘ . rκ = κt . φₙ
+φₘ . rκ = κt . φₙ $\equiv_{\mathrm{AC}}$
 ```
 
 C'est la forme précise de la dualité entre π et κ : la réindexation *lit*, et
