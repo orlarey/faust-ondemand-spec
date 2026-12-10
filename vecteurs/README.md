@@ -15,11 +15,15 @@ ne la modifie plus, même pour une coquille.
 | 1 | 8 décembre 2026 | `signaux-vecteurs-v1.md` | réduction, chaîne des formes (normale scalaire, normale vectorielle, de calcul vectorielle), algorithme de vectorisation, régularisation par éléments neutres |
 | 2 | 8 décembre 2026 | `signaux-vecteurs-v2.md` | la réindexation π explicitée : classification, factorisation, composition, exemples, routage de Faust (`route` = réindexation puis réduction, strictement plus général que la réindexation), diagrammes commutatifs des traductions entre scalaire et vectoriel |
 | 3 | 9 décembre 2026 | `signaux-vecteurs-v3.md` | consolidation expérimentale : correspondance entre constructeurs réels et langage idéalisé (clé d'un nœud), prototype branché sur la forme normale, mesures, hypothèses à tester, corpus et plan d'expérience |
+| 3, complément | 10 décembre 2026 | `generation-code-v3.md` | génération de code C++ depuis la forme normale vectorielle, vérification, comparaison des temps avec `-scal` et `-vec` sur des bancs et sur le corpus, hypothèse $(H_{10})$ |
 
 Les versions 0 à 2 posent le modèle et l'algorithme sur un noyau sans
 horloges. La version 3 les confronte au compilateur réel sur ce même noyau.
 L'extension du langage (on-demand, horloges, éléments d'interface, tables)
 est prévue pour la version 4.
+
+Les mesures de la version 3 sont dans `v3-mesures/`, celles du complément
+sur la génération de code dans `v3-mesures/codegen/`.
 
 Hors versions, `markpage-diagrammes-categories.md` rassemble les anomalies et
 les suggestions d'évolution de markpage relevées en écrivant les diagrammes

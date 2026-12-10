@@ -1272,6 +1272,15 @@ zéros, que la version 2 laissait en option, a été réalisée :
 - Les classes trouvées n'ont pas été inspectées à la main pour confirmer
   $(H_9)$, et la comparaison avec l'option `-fam` $(M_8)$ n'est pas faite.
 
+**Génération de code.** Le complément `generation-code-v3.md` écrit du code
+C++ à partir de $V_{\mathrm{N}}$ et le compare aux modes `-scal` et `-vec` de
+Faust. Le code est juste sur tout ce qui est émis. Sur les bancs de
+récursions parallèles d'au moins 64 voies, il est de 1,2 à 4,9 fois plus
+rapide que le meilleur mode de Faust, mais il ne l'est pas en général :
+sur le corpus, il est en moyenne aussi rapide que `-vec`. L'hypothèse
+$(H_{10})$, selon laquelle le gain croît avec la largeur, est réfutée : ce
+qui compte est la présence de cycles larges et réguliers.
+
 **La suite.** Les corrections ci-dessus sont à reporter dans la description
 de l'algorithme. La version 4 étendra le langage (on-demand, horloges,
 éléments d'interface, tables), sur la base d'un algorithme désormais validé
