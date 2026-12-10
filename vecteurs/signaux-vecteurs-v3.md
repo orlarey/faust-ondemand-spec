@@ -39,6 +39,8 @@ tables) est renvoyée à la version 4.
   hasard, écrits en Faust voie par voie, dont on vérifie que la
   vectorisation retrouve les classes. Ils testent $(H_2)$ directement et
   donnent une première mesure de $(H_6)$.
+- Une **conclusion** qui résume, sans le détail des mesures, ce qui est
+  établi, ce qui a été corrigé et ce qui reste ouvert.
 - Une **régularisation généralisée** (politiques `full`), qui réalise
   $(\mathrm{Reg}_@)$ et étend $(\mathrm{Reg}_e)$ aux positions des
   primitives, avec deux variantes : le joker et la descente.
@@ -1030,6 +1032,69 @@ pendant les campagnes et corrigées avant les mesures rapportées ici :
 Ces points sont à reporter dans la description de l'algorithme.
 $(\mathrm{Reg}_0)$ reste à réaliser et à mesurer, ainsi que la comparaison
 de l'ordre à l'optimum calculé exhaustivement.
+
+# Conclusion
+
+**La question.** La version 2 décrit un algorithme qui regroupe en vecteurs
+les signaux d'un programme Faust qui font le même calcul. La version 3 a
+vérifié, sur le compilateur réel, que cet algorithme est correct, qu'il
+trouve les vecteurs qu'on attend, et qu'il reste rapide.
+
+**Ce qui est établi.**
+
+- **L'algorithme est correct.** Dans plus de 78 000 vectorisations (245
+  programmes réels sous 14 réglages, bancs de filtres, programmes
+  synthétiques, 2 200 programmes plantés sous 17 réglages), le critère de
+  correction est vrai : le programme vectoriel, remis à plat, redonne
+  exactement le programme d'origine. Le code produit par le compilateur
+  n'est pas modifié.
+- **Il retrouve la structure attendue.** Un banc `par(i, n, …)` donne un
+  vecteur de largeur $n$ par rôle, jusqu'à $n = 256$ ; au-delà, des
+  coefficients égaux, partagés par le compilateur, réunissent deux de ces
+  vecteurs. Dans les programmes plantés,
+  dont on connaît d'avance les vecteurs, ceux des programmes réguliers sont
+  tous retrouvés.
+- **Il est rapide.** Le temps croît à peu près comme la taille du programme :
+  au plus 2,4 µs par nœud ou arc, et au plus 35 ms pour le plus grand
+  programme du corpus.
+- **Il est déterministe.** Deux exécutions, ou deux écritures d'un même
+  programme, donnent le même résultat.
+
+**Ce qui a dû être corrigé.** Les mesures ont montré quatre faiblesses de la
+version 2, chacune corrigée et mesurée :
+
+1. **Les voies irrégulières.** Quand une voie d'un vecteur est simplifiée
+   par le compilateur (un gain qui vaut 1, un retard nul, un opérande
+   absent), la version 2 ne retrouve pas ce vecteur et coupe souvent ceux
+   qui en dépendent. La régularisation
+   généralisée (`full,j,d`) remet la voie dans la forme des autres : sur les
+   programmes plantés, la part des vecteurs perdus passe de 3,0 % à 0,4 %.
+2. **Les découpages inutiles.** La phase 2 coupait des vecteurs qui
+   n'avaient pas besoin de l'être ; il suffit de couper ceux qui contiennent
+   une chaîne (`chains`).
+3. **L'ordre des voies.** L'ordre de la version 2 range mal les groupes
+   récursifs fusionnés, ce qui ajoute des permutations ; l'ordre `slots` le
+   corrige (programmes où l'heuristique fait pire que l'ordre planté : de 125
+   à 22 sur 2 200).
+4. **La profondeur.** Le réglage $d = 1$ est le bon compromis : plus petit,
+   il réunit des calculs qui devraient rester séparés ; plus grand, il en
+   sépare qui devraient être réunis.
+
+**Ce qui reste ouvert.**
+
+- $(\mathrm{Reg}_0)$, le remplissage par des zéros, n'est ni réalisé ni
+  mesuré.
+- L'ordre n'est pas comparé à l'ordre optimal ; on sait seulement qu'il fait
+  rarement pire que l'ordre planté.
+- La terminaison est démontrée pour la régularisation généralisée, mais la
+  borne par la hauteur du programme, annoncée par $(H_4)$, ne l'est pas.
+- Les classes trouvées n'ont pas été inspectées à la main pour confirmer
+  $(H_9)$, et la comparaison avec l'option `-fam` $(M_8)$ n'est pas faite.
+
+**La suite.** Les corrections ci-dessus sont à reporter dans la description
+de l'algorithme. La version 4 étendra le langage (on-demand, horloges,
+éléments d'interface, tables), sur la base d'un algorithme désormais validé
+par l'expérience.
 
 # Index des notations nouvelles
 
