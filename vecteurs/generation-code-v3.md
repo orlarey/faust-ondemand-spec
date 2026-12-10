@@ -477,7 +477,15 @@ La forme à mettre à l'épreuve dans la suite est donc la suivante :
   lissages ni les formes de calcul que le code scalaire applique après la
   forme normale. Le banc tient les curseurs fixes, ce qui favorise le
   raccourci des lissages.
-- **Bruit.** @@BRUIT@@
+- **Bruit.** 36 programmes (26 du corpus, un sur sept, et 10 bancs) ont été
+  mesurés une seconde fois, seuls sur les cœurs 2 et 3. D'une mesure à
+  l'autre, un temps change de 1,6 % en médiane, de 24 % au 9ᵉ décile et
+  d'un facteur 2 au plus. Le gain, rapport de temps pris dans une même
+  exécution, est plus stable : 2,5 % en médiane, 12 % au 9ᵉ décile et 36 %
+  au plus (`tapiir`, 0,45 puis 0,33). Trois des 36 programmes changent de
+  catégorie (gain au-dessus de 1,25, entre 0,8 et 1,25, au-dessous de 0,8),
+  tous près d'un seuil. Des écarts de cet ordre, de signe variable, changent
+  peu une moyenne géométrique sur 178 programmes.
 - **Une machine, un compilateur.** Les mesures sont faites sur une machine
   virtuelle à 4 cœurs AVX-512, avec `clang++` 18 seulement.
 - **Parcours choisi après coup.** Le gain retenu est celui du meilleur des
