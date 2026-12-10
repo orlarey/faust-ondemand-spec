@@ -1,4 +1,4 @@
-Source commit: d5ac26f24
+Source commit: 6f12ea79c
 == results/plant/p1-defaut ; options : -vsig-d 1 -vsig-reg ac,e
 famille      prog  err  crit sorti |  exacte incluse  coupée absente |  rappel retrouv | Γ-heur Γ-plan   h>p   h<p
 aligne        200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    223    275     0    50
@@ -12,17 +12,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  78.7 %   0.0 %  11.1 %  10.2 % |  96.9 %  87.7 % |    100    139     0    31
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.7 %   2.6 %   2.7 %   3.0 % |  99.9 %  97.2 % |   4382   5310   125   726
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.62 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.3 %   6.2 %   2.1 %   3.3 % |  99.9 %  97.8 % |   4776   5738   125   760
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.78 s
+réductions : voie par voie 3774, uniformes 1228, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.2 %, incluse 4.0 %, coupee 1.2 %, absente 1.6 % (absente : valeur 38, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.1 %, incluse 11.7 %, coupee 1.0 %, absente 4.2 % (absente : valeur 125, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 91.8 %, incluse 2.0 %, coupee 6.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.1 %, incluse 17.4 %, coupee 4.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 89.9 %, incluse 5.9 %, coupee 4.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.4 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 92.5 %, incluse 2.1 %, coupee 1.7 %, absente 3.7 % (absente : valeur 0, forme 46)
+   mulc     1829 : exacte 76.5 %, incluse 15.1 %, coupee 1.1 %, absente 7.3 % (absente : valeur 87, forme 46)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -39,17 +44,22 @@ large         200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  86.4 %   0.0 %   3.4 %  10.2 % |  99.0 %  96.2 % |     87    127     0    35
 irr-somme     200    0   200   200 |  85.4 %   0.0 %   3.3 %  11.3 % |  99.3 %  96.3 % |    169    219     0    43
 irr-retard    200    0   200   200 |  69.2 %   0.2 %  12.1 %  18.5 % |  96.7 %  85.2 % |    352    380     1    24
-total        2200    0  2200  2200 |  90.1 %   5.9 %   1.3 %   2.6 % |  99.9 %  98.7 % |   4401   5293   118   727
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.50 s
+irr-zero      200    0   200   200 |  44.8 %  48.8 %   0.0 %   6.5 % | 100.0 % 100.0 % |    206    397     0   167
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  84.0 %  11.9 %   1.0 %   3.1 % |  99.9 %  99.0 % |   4822   5905   118   894
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.52 s
+réductions : voie par voie 3211, uniformes 1462, autres 304 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 87.5 %, incluse 3.4 %, coupee 2.9 %, absente 6.3 % (absente : valeur 3, forme 51)
-   const    2388 : exacte 91.1 %, incluse 6.3 %, coupee 1.0 %, absente 1.6 % (absente : valeur 38, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 73.5 %, incluse 21.5 %, coupee 0.8 %, absente 4.2 % (absente : valeur 125, forme 0)
    delay    1100 : exacte 86.3 %, incluse 5.2 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 92.6 %, incluse 5.1 %, coupee 2.4 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.0 %, incluse 18.1 %, coupee 3.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 89.0 %, incluse 9.4 %, coupee 1.6 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.4 %, incluse 20.4 %, coupee 3.2 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 91.2 %, incluse 8.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 94.0 %, incluse 6.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 89.6 %, incluse 5.5 %, coupee 1.3 %, absente 3.7 % (absente : valeur 0, forme 46)
+   mulc     1829 : exacte 61.5 %, incluse 30.3 %, coupee 0.9 %, absente 7.3 % (absente : valeur 87, forme 46)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 83.7 %, incluse 16.3 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -66,17 +76,22 @@ large         200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  72.6 %   0.0 %  16.5 %  10.9 % |  95.9 %  81.5 % |    102    141     0    31
 irr-somme     200    0   200   200 |  67.5 %   0.0 %  15.9 %  16.6 % |  96.1 %  81.0 % |    188    247     1    46
 irr-retard    200    0   200   200 |  59.9 %   0.0 %  21.6 %  18.5 % |  94.3 %  73.5 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.4 %   2.1 %   3.6 %   3.0 % |  99.8 %  96.3 % |   4391   5326   123   726
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.44 s
+irr-zero      200    0   200   200 |  60.8 %  23.4 %   9.3 %   6.5 % |  97.4 %  90.0 % |    163    202     0    30
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  87.4 %   5.1 %   4.2 %   3.4 % |  99.8 %  95.7 % |   4769   5743   123   756
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.59 s
+réductions : voie par voie 3981, uniformes 1196, autres 270 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 84.4 %, incluse 0.0 %, coupee 6.6 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 92.9 %, incluse 3.6 %, coupee 1.7 %, absente 1.8 % (absente : valeur 44, forme 0)
+   add3      191 : exacte 84.8 %, incluse 0.0 %, coupee 15.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 82.9 %, incluse 9.2 %, coupee 3.4 %, absente 4.4 % (absente : valeur 131, forme 0)
    delay    1100 : exacte 90.0 %, incluse 0.8 %, coupee 1.1 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 90.7 %, incluse 1.5 %, coupee 7.9 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.2 %, incluse 17.2 %, coupee 4.5 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 88.0 %, incluse 5.5 %, coupee 6.6 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 75.8 %, incluse 19.2 %, coupee 5.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 98.0 %, incluse 2.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 99.4 %, incluse 0.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 91.4 %, incluse 1.9 %, coupee 2.8 %, absente 3.9 % (absente : valeur 0, forme 49)
+   mulc     1829 : exacte 75.8 %, incluse 11.5 %, coupee 5.2 %, absente 7.4 % (absente : valeur 87, forme 49)
    rec       631 : exacte 91.8 %, incluse 8.2 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 90.1 %, incluse 9.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -93,17 +108,22 @@ large         200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  71.5 %   0.0 %  17.6 %  10.9 % |  95.7 %  80.2 % |    106    145     0    31
 irr-somme     200    0   200   200 |  67.1 %   0.0 %  16.3 %  16.6 % |  95.5 %  80.4 % |    194    253     1    46
 irr-retard    200    0   200   200 |  57.7 %   0.0 %  23.8 %  18.5 % |  93.9 %  70.8 % |    371    397     1    23
-total        2200    0  2200  2200 |  91.1 %   2.1 %   3.8 %   3.0 % |  99.8 %  96.1 % |   4408   5343   123   726
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.43 s
+irr-zero      200    0   200   200 |  49.7 %  20.9 %  22.9 %   6.5 % |  94.3 %  75.5 % |    177    228     0    30
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  85.5 %   4.7 %   6.4 %   3.4 % |  99.6 %  93.4 % |   4800   5786   123   756
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.65 s
+réductions : voie par voie 4116, uniformes 1220, autres 238 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 83.8 %, incluse 0.0 %, coupee 7.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 92.6 %, incluse 3.6 %, coupee 1.9 %, absente 1.8 % (absente : valeur 44, forme 0)
+   add3      191 : exacte 66.5 %, incluse 0.0 %, coupee 33.5 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 81.3 %, incluse 8.2 %, coupee 6.1 %, absente 4.4 % (absente : valeur 131, forme 0)
    delay    1100 : exacte 89.9 %, incluse 0.8 %, coupee 1.2 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 90.4 %, incluse 1.5 %, coupee 8.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.2 %, incluse 17.2 %, coupee 4.6 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 85.2 %, incluse 5.4 %, coupee 9.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 74.8 %, incluse 18.4 %, coupee 6.7 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 98.0 %, incluse 2.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 99.4 %, incluse 0.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 90.9 %, incluse 1.9 %, coupee 3.3 %, absente 3.9 % (absente : valeur 0, forme 49)
+   mulc     1829 : exacte 73.0 %, incluse 10.0 %, coupee 9.6 %, absente 7.4 % (absente : valeur 87, forme 49)
    rec       631 : exacte 91.8 %, incluse 8.2 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 90.1 %, incluse 9.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -120,17 +140,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  59.7 %   0.0 %  19.0 %  21.3 % |  94.2 %  75.9 % |    150    167     0    13
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  90.6 %   2.6 %   3.2 %   3.7 % |  99.8 %  96.7 % |   4432   5338   125   708
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.45 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  87.4 %   6.2 %   2.5 %   3.9 % |  99.9 %  97.4 % |   4826   5766   125   742
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.77 s
+réductions : voie par voie 3786, uniformes 1230, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 84.5 %, incluse 0.7 %, coupee 5.8 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 91.0 %, incluse 4.0 %, coupee 1.0 %, absente 3.9 % (absente : valeur 94, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 81.4 %, incluse 11.7 %, coupee 0.8 %, absente 6.1 % (absente : valeur 181, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 90.4 %, incluse 2.0 %, coupee 7.7 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 77.0 %, incluse 17.4 %, coupee 5.7 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 88.9 %, incluse 5.9 %, coupee 5.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 75.5 %, incluse 19.9 %, coupee 4.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 88.4 %, incluse 2.1 %, coupee 1.9 %, absente 7.6 % (absente : valeur 0, forme 95)
+   mulc     1829 : exacte 73.6 %, incluse 15.1 %, coupee 1.3 %, absente 10.0 % (absente : valeur 87, forme 95)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -147,17 +172,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  80.1 %   0.0 %  10.4 %   9.5 % |  97.1 %  88.5 % |     98    137     0    31
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.8 %   2.6 %   2.6 %   2.9 % |  99.9 %  97.3 % |   4380   5308   125   726
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.58 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.4 %   6.2 %   2.1 %   3.3 % |  99.9 %  97.8 % |   4774   5736   125   760
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.59 s
+réductions : voie par voie 3776, uniformes 1226, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.3 %, incluse 4.0 %, coupee 1.2 %, absente 1.5 % (absente : valeur 36, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.2 %, incluse 11.7 %, coupee 1.0 %, absente 4.2 % (absente : valeur 123, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 91.9 %, incluse 2.0 %, coupee 6.1 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.2 %, incluse 17.4 %, coupee 4.3 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 90.0 %, incluse 5.9 %, coupee 4.1 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.5 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 92.8 %, incluse 2.1 %, coupee 1.7 %, absente 3.4 % (absente : valeur 0, forme 43)
+   mulc     1829 : exacte 76.7 %, incluse 15.1 %, coupee 1.1 %, absente 7.1 % (absente : valeur 87, forme 43)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -174,17 +204,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  78.7 %   0.0 %  11.1 %  10.2 % |  96.9 %  87.7 % |    100    139     0    31
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.7 %   2.6 %   2.7 %   3.0 % |  99.9 %  97.2 % |   4090   5310    24   796
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.66 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.3 %   6.2 %   2.1 %   3.3 % |  99.9 %  97.8 % |   4484   5738    24   830
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 2.52 s
+réductions : voie par voie 3774, uniformes 1228, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.2 %, incluse 4.0 %, coupee 1.2 %, absente 1.6 % (absente : valeur 38, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.1 %, incluse 11.7 %, coupee 1.0 %, absente 4.2 % (absente : valeur 125, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 91.8 %, incluse 2.0 %, coupee 6.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.1 %, incluse 17.4 %, coupee 4.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 89.9 %, incluse 5.9 %, coupee 4.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.4 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 92.5 %, incluse 2.1 %, coupee 1.7 %, absente 3.7 % (absente : valeur 0, forme 46)
+   mulc     1829 : exacte 76.5 %, incluse 15.1 %, coupee 1.1 %, absente 7.3 % (absente : valeur 87, forme 46)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -201,17 +236,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  78.7 %   0.0 %  11.1 %  10.2 % |  96.9 %  87.7 % |    100    139     0    31
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.7 %   2.6 %   2.7 %   3.0 % |  99.9 %  97.2 % |   4382   5310   125   726
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.56 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.3 %   6.2 %   2.1 %   3.3 % |  99.9 %  97.8 % |   4776   5738   125   760
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 3.35 s
+réductions : voie par voie 3774, uniformes 1228, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.2 %, incluse 4.0 %, coupee 1.2 %, absente 1.6 % (absente : valeur 38, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.1 %, incluse 11.7 %, coupee 1.0 %, absente 4.2 % (absente : valeur 125, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 91.8 %, incluse 2.0 %, coupee 6.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.1 %, incluse 17.4 %, coupee 4.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 89.9 %, incluse 5.9 %, coupee 4.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.4 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 92.5 %, incluse 2.1 %, coupee 1.7 %, absente 3.7 % (absente : valeur 0, forme 46)
+   mulc     1829 : exacte 76.5 %, incluse 15.1 %, coupee 1.1 %, absente 7.3 % (absente : valeur 87, forme 46)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -228,17 +268,22 @@ large         200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  89.1 %   0.0 %   2.0 %   8.8 % |  99.3 %  97.8 % |     82    124     0    37
 irr-somme     200    0   200   200 |  85.4 %   0.0 %   3.3 %  11.3 % |  99.3 %  96.3 % |    169    219     0    43
 irr-retard    200    0   200   200 |  69.2 %   0.2 %  12.1 %  18.5 % |  96.7 %  85.2 % |    352    380     1    24
-total        2200    0  2200  2200 |  90.3 %   5.9 %   1.2 %   2.6 % |  99.9 %  98.8 % |   4396   5290   118   729
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.58 s
+irr-zero      200    0   200   200 |  44.8 %  48.8 %   0.0 %   6.5 % | 100.0 % 100.0 % |    206    397     0   167
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  84.1 %  11.9 %   0.9 %   3.0 % |  99.9 %  99.0 % |   4817   5902   118   896
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 3.34 s
+réductions : voie par voie 3214, uniformes 1458, autres 304 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 87.5 %, incluse 3.4 %, coupee 2.9 %, absente 6.3 % (absente : valeur 3, forme 51)
-   const    2388 : exacte 91.4 %, incluse 6.3 %, coupee 1.0 %, absente 1.4 % (absente : valeur 33, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 73.7 %, incluse 21.5 %, coupee 0.8 %, absente 4.1 % (absente : valeur 120, forme 0)
    delay    1100 : exacte 86.3 %, incluse 5.2 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 92.8 %, incluse 5.1 %, coupee 2.1 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.2 %, incluse 18.1 %, coupee 3.7 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 89.2 %, incluse 9.4 %, coupee 1.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.5 %, incluse 20.4 %, coupee 3.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 91.2 %, incluse 8.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 94.0 %, incluse 6.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 90.1 %, incluse 5.5 %, coupee 1.2 %, absente 3.2 % (absente : valeur 0, forme 40)
+   mulc     1829 : exacte 61.9 %, incluse 30.3 %, coupee 0.8 %, absente 6.9 % (absente : valeur 87, forme 40)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 83.7 %, incluse 16.3 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -255,17 +300,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  80.1 %   0.0 %  10.4 %   9.5 % |  97.1 %  88.5 % |     98    137     0    31
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
-total        2200    0  2200  2200 |  91.8 %   2.6 %   2.6 %   2.9 % |  99.9 %  97.3 % |   4088   5308    24   796
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.63 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.4 %   6.2 %   2.1 %   3.3 % |  99.9 %  97.8 % |   4482   5736    24   830
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 2.92 s
+réductions : voie par voie 3776, uniformes 1226, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.3 %, incluse 4.0 %, coupee 1.2 %, absente 1.5 % (absente : valeur 36, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.2 %, incluse 11.7 %, coupee 1.0 %, absente 4.2 % (absente : valeur 123, forme 0)
    delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
-   fun      1908 : exacte 91.9 %, incluse 2.0 %, coupee 6.1 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 78.2 %, incluse 17.4 %, coupee 4.3 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 90.0 %, incluse 5.9 %, coupee 4.1 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.5 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 92.8 %, incluse 2.1 %, coupee 1.7 %, absente 3.4 % (absente : valeur 0, forme 43)
+   mulc     1829 : exacte 76.7 %, incluse 15.1 %, coupee 1.1 %, absente 7.1 % (absente : valeur 87, forme 43)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -282,17 +332,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  81.0 %   0.0 %  10.4 %   8.6 % |  97.1 %  88.6 % |     94    135     0    32
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  86.1 %   0.0 %   6.7 %   7.1 % |  98.5 %  92.7 % |    296    330     0    27
-total        2200    0  2200  2200 |  93.4 %   2.6 %   1.9 %   2.1 % |  99.9 %  98.1 % |   4308   5246   124   731
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.48 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  89.6 %   6.2 %   1.5 %   2.6 % |  99.9 %  98.5 % |   4702   5674   124   765
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.58 s
+réductions : voie par voie 3769, uniformes 1208, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 87.6 %, incluse 0.7 %, coupee 2.7 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 93.6 %, incluse 4.0 %, coupee 1.1 %, absente 1.3 % (absente : valeur 32, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.5 %, incluse 11.7 %, coupee 0.9 %, absente 4.0 % (absente : valeur 119, forme 0)
    delay    1100 : exacte 95.5 %, incluse 1.4 %, coupee 0.3 %, absente 2.9 % (absente : valeur 3, forme 29)
-   fun      1908 : exacte 93.2 %, incluse 2.0 %, coupee 4.8 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 79.2 %, incluse 17.7 %, coupee 3.1 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 90.9 %, incluse 5.9 %, coupee 3.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 77.4 %, incluse 20.1 %, coupee 2.5 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 93.3 %, incluse 2.1 %, coupee 1.4 %, absente 3.1 % (absente : valeur 0, forme 39)
+   mulc     1829 : exacte 77.0 %, incluse 15.1 %, coupee 1.0 %, absente 6.9 % (absente : valeur 87, forme 39)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -309,17 +364,22 @@ large         200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  97.1 %   0.0 %   0.5 %   2.5 % |  99.9 %  99.5 % |     53    103     0    42
 irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
 irr-retard    200    0   200   200 |  95.0 %   0.4 %   0.6 %   4.0 % |  99.9 %  99.4 % |    266    307     0    31
-total        2200    0  2200  2200 |  93.5 %   5.9 %   0.1 %   0.4 % | 100.0 %  99.9 % |   4251   5166   117   742
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.42 s
+irr-zero      200    0   200   200 |  44.8 %  48.8 %   0.0 %   6.5 % | 100.0 % 100.0 % |    206    397     0   167
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  86.7 %  11.9 %   0.1 %   1.3 % | 100.0 %  99.9 % |   4672   5778   117   909
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 2.19 s
+réductions : voie par voie 3183, uniformes 1448, autres 304 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 96.3 %, incluse 3.4 %, coupee 0.0 %, absente 0.3 % (absente : valeur 3, forme 0)
-   const    2388 : exacte 92.8 %, incluse 6.3 %, coupee 0.4 %, absente 0.5 % (absente : valeur 11, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 74.9 %, incluse 21.5 %, coupee 0.3 %, absente 3.3 % (absente : valeur 98, forme 0)
    delay    1100 : exacte 93.1 %, incluse 5.3 %, coupee 0.1 %, absente 1.5 % (absente : valeur 3, forme 14)
-   fun      1908 : exacte 94.7 %, incluse 5.1 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 80.5 %, incluse 18.6 %, coupee 0.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 90.4 %, incluse 9.4 %, coupee 0.1 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.4 %, incluse 20.9 %, coupee 0.7 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 91.2 %, incluse 8.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 94.0 %, incluse 6.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 93.6 %, incluse 5.5 %, coupee 0.0 %, absente 0.9 % (absente : valeur 0, forme 11)
+   mulc     1829 : exacte 64.3 %, incluse 30.3 %, coupee 0.0 %, absente 5.4 % (absente : valeur 87, forme 11)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 83.7 %, incluse 16.3 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -336,17 +396,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  81.0 %   0.0 %  10.4 %   8.6 % |  97.1 %  88.6 % |     94    135     0    32
 irr-somme     200    0   200   200 |  86.1 %   0.0 %   7.3 %   6.6 % |  98.4 %  92.2 % |    165    220     0    47
 irr-retard    200    0   200   200 |  86.1 %   0.0 %   6.7 %   7.1 % |  98.5 %  92.7 % |    296    330     0    27
-total        2200    0  2200  2200 |  94.3 %   2.6 %   1.6 %   1.5 % |  99.9 %  98.4 % |   4293   5229   123   732
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.45 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  90.4 %   6.2 %   1.2 %   2.1 % |  99.9 %  98.7 % |   4687   5657   123   766
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 2.69 s
+réductions : voie par voie 3741, uniformes 1224, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 92.8 %, incluse 0.7 %, coupee 2.7 %, absente 3.8 % (absente : valeur 3, forme 30)
-   const    2388 : exacte 94.1 %, incluse 4.0 %, coupee 0.6 %, absente 1.3 % (absente : valeur 32, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 83.9 %, incluse 11.7 %, coupee 0.5 %, absente 4.0 % (absente : valeur 119, forme 0)
    delay    1100 : exacte 95.5 %, incluse 1.4 %, coupee 0.3 %, absente 2.9 % (absente : valeur 3, forme 29)
-   fun      1908 : exacte 93.8 %, incluse 2.0 %, coupee 4.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 79.7 %, incluse 17.9 %, coupee 2.4 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 91.2 %, incluse 5.9 %, coupee 2.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 77.7 %, incluse 20.3 %, coupee 2.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 94.3 %, incluse 2.1 %, coupee 0.5 %, absente 3.1 % (absente : valeur 0, forme 39)
+   mulc     1829 : exacte 77.7 %, incluse 15.1 %, coupee 0.3 %, absente 6.9 % (absente : valeur 87, forme 39)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -363,17 +428,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
 irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
 irr-retard    200    0   200   200 |  93.1 %   0.0 %   3.0 %   4.0 % |  99.4 %  96.9 % |    284    323     0    30
-total        2200    0  2200  2200 |  94.8 %   2.6 %   1.1 %   1.5 % |  99.9 %  98.9 % |   4268   5224   124   744
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.52 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  90.7 %   6.2 %   0.9 %   2.1 % |  99.9 %  99.1 % |   4662   5652   124   778
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.82 s
+réductions : voie par voie 3771, uniformes 1194, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 88.3 %, incluse 0.7 %, coupee 2.0 %, absente 9.0 % (absente : valeur 3, forme 75)
-   const    2388 : exacte 94.6 %, incluse 4.0 %, coupee 1.0 %, absente 0.5 % (absente : valeur 11, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 84.3 %, incluse 11.7 %, coupee 0.8 %, absente 3.3 % (absente : valeur 98, forme 0)
    delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
-   fun      1908 : exacte 95.6 %, incluse 2.0 %, coupee 2.4 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 80.3 %, incluse 17.8 %, coupee 1.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 92.5 %, incluse 5.9 %, coupee 1.6 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.3 %, incluse 20.2 %, coupee 1.6 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 95.8 %, incluse 2.1 %, coupee 1.1 %, absente 1.0 % (absente : valeur 0, forme 12)
+   mulc     1829 : exacte 78.7 %, incluse 15.1 %, coupee 0.8 %, absente 5.4 % (absente : valeur 87, forme 12)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -390,17 +460,22 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
 irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
 irr-retard    200    0   200   200 |  93.1 %   0.0 %   3.0 %   4.0 % |  99.4 %  96.9 % |    282    321     0    30
-total        2200    0  2200  2200 |  96.6 %   2.6 %   0.3 %   0.4 % | 100.0 %  99.6 % |   4225   5174   123   742
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.67 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  92.2 %   6.2 %   0.3 %   1.3 % | 100.0 %  99.7 % |   4619   5602   123   776
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.59 s
+réductions : voie par voie 3745, uniformes 1206, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 97.0 %, incluse 0.7 %, coupee 2.0 %, absente 0.3 % (absente : valeur 3, forme 0)
-   const    2388 : exacte 95.1 %, incluse 4.0 %, coupee 0.4 %, absente 0.5 % (absente : valeur 11, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 84.7 %, incluse 11.7 %, coupee 0.3 %, absente 3.3 % (absente : valeur 98, forme 0)
    delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
-   fun      1908 : exacte 97.7 %, incluse 2.0 %, coupee 0.3 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 80.9 %, incluse 18.2 %, coupee 0.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 93.9 %, incluse 5.9 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.7 %, incluse 20.5 %, coupee 0.8 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 96.9 %, incluse 2.1 %, coupee 0.0 %, absente 1.0 % (absente : valeur 0, forme 12)
+   mulc     1829 : exacte 79.5 %, incluse 15.1 %, coupee 0.0 %, absente 5.4 % (absente : valeur 87, forme 12)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -417,17 +492,22 @@ large         200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  97.1 %   0.0 %   0.5 %   2.5 % |  99.9 %  99.5 % |     53    103     0    42
 irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
 irr-retard    200    0   200   200 |  95.0 %   0.4 %   0.6 %   4.0 % |  99.9 %  99.4 % |    266    307     0    31
-total        2200    0  2200  2200 |  93.5 %   5.9 %   0.1 %   0.4 % | 100.0 %  99.9 % |   4251   5166   117   742
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.55 s
+irr-zero      200    0   200   200 |  44.8 %  48.8 %   0.0 %   6.5 % | 100.0 % 100.0 % |    206    397     0   167
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  86.7 %  11.9 %   0.1 %   1.3 % | 100.0 %  99.9 % |   4672   5778   117   909
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.68 s
+réductions : voie par voie 3183, uniformes 1448, autres 304 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 96.3 %, incluse 3.4 %, coupee 0.0 %, absente 0.3 % (absente : valeur 3, forme 0)
-   const    2388 : exacte 92.8 %, incluse 6.3 %, coupee 0.4 %, absente 0.5 % (absente : valeur 11, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 74.9 %, incluse 21.5 %, coupee 0.3 %, absente 3.3 % (absente : valeur 98, forme 0)
    delay    1100 : exacte 93.1 %, incluse 5.3 %, coupee 0.1 %, absente 1.5 % (absente : valeur 3, forme 14)
-   fun      1908 : exacte 94.7 %, incluse 5.1 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 80.5 %, incluse 18.6 %, coupee 0.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 90.4 %, incluse 9.4 %, coupee 0.1 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.4 %, incluse 20.9 %, coupee 0.7 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 91.2 %, incluse 8.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 94.0 %, incluse 6.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 93.6 %, incluse 5.5 %, coupee 0.0 %, absente 0.9 % (absente : valeur 0, forme 11)
+   mulc     1829 : exacte 64.3 %, incluse 30.3 %, coupee 0.0 %, absente 5.4 % (absente : valeur 87, forme 11)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 83.7 %, incluse 16.3 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 
@@ -444,17 +524,150 @@ large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 1
 irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
 irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
 irr-retard    200    0   200   200 |  93.1 %   0.0 %   3.0 %   4.0 % |  99.4 %  96.9 % |    282    321     0    30
-total        2200    0  2200  2200 |  96.6 %   2.6 %   0.3 %   0.4 % | 100.0 %  99.6 % |   3933   5174    22   812
-classes plantées (hors entrées et constantes) : 7147 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.59 s
+irr-zero      200    0   200   200 |  65.4 %  28.1 %   0.0 %   6.5 % | 100.0 % 100.0 % |    179    213     0    34
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  92.2 %   6.2 %   0.3 %   1.3 % | 100.0 %  99.7 % |   4327   5602    22   846
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.67 s
+réductions : voie par voie 3745, uniformes 1206, autres 296 ; zéros ajoutés par (Reg_0) : 0
 par opération :
    add       863 : exacte 97.0 %, incluse 0.7 %, coupee 2.0 %, absente 0.3 % (absente : valeur 3, forme 0)
-   const    2388 : exacte 95.1 %, incluse 4.0 %, coupee 0.4 %, absente 0.5 % (absente : valeur 11, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 84.7 %, incluse 11.7 %, coupee 0.3 %, absente 3.3 % (absente : valeur 98, forme 0)
    delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
-   fun      1908 : exacte 97.7 %, incluse 2.0 %, coupee 0.3 %, absente 0.0 % (absente : valeur 0, forme 0)
-   in       3519 : exacte 80.9 %, incluse 18.2 %, coupee 0.9 %, absente 0.0 % (absente : valeur 0, forme 0)
+   fun      2822 : exacte 93.9 %, incluse 5.9 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.7 %, incluse 20.5 %, coupee 0.8 %, absente 0.0 % (absente : valeur 0, forme 0)
    lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
-   mulc     1256 : exacte 96.9 %, incluse 2.1 %, coupee 0.0 %, absente 1.0 % (absente : valeur 0, forme 12)
+   mulc     1829 : exacte 79.5 %, incluse 15.1 %, coupee 0.0 %, absente 5.4 % (absente : valeur 87, forme 12)
+   rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+
+== results/plant/p18-reg0-10 ; options : -vsig-d 1 -vsig-reg full,j,d -vsig-reg0 0.1
+famille      prog  err  crit sorti |  exacte incluse  coupée absente |  rappel retrouv | Γ-heur Γ-plan   h>p   h<p
+aligne        200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    223    275     0    50
+permute       200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    244    494     0   150
+diffusion     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    378    388     0    10
+recursif      200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    373    351    35    12
+reduction     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |     56    177     0   100
+mele          200    0   200   200 |  90.6 %   9.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |   1241   1494    19   138
+profond       200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 100.0 % |    868    957    39    93
+large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    357    411    30    73
+irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
+irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
+irr-retard    200    0   200   200 |  93.1 %   0.0 %   3.0 %   4.0 % |  99.4 %  96.9 % |    282    321     0    30
+irr-zero      200    0   200   200 |  68.9 %  30.5 %   0.4 %   0.3 % |  99.9 %  99.6 % |    232    277     0    45
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  92.7 %   6.6 %   0.3 %   0.4 % | 100.0 %  99.7 % |   4674   5669   123   787
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.75 s
+réductions : voie par voie 3770, uniformes 1296, autres 181 ; zéros ajoutés par (Reg_0) : 245
+par opération :
+   add       863 : exacte 97.0 %, incluse 0.7 %, coupee 2.0 %, absente 0.3 % (absente : valeur 3, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 86.3 %, incluse 12.7 %, coupee 0.5 %, absente 0.5 % (absente : valeur 15, forme 0)
+   delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
+   fun      2822 : exacte 93.9 %, incluse 5.9 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.7 %, incluse 20.5 %, coupee 0.8 %, absente 0.0 % (absente : valeur 0, forme 0)
+   lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mulc     1829 : exacte 82.1 %, incluse 16.8 %, coupee 0.3 %, absente 0.9 % (absente : valeur 4, forme 12)
+   rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+
+== results/plant/p19-reg0-25 ; options : -vsig-d 1 -vsig-reg full,j,d -vsig-reg0 0.25
+famille      prog  err  crit sorti |  exacte incluse  coupée absente |  rappel retrouv | Γ-heur Γ-plan   h>p   h<p
+aligne        200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    223    275     0    50
+permute       200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    244    494     0   150
+diffusion     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    378    388     0    10
+recursif      200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    373    351    35    12
+reduction     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |     56    177     0   100
+mele          200    0   200   200 |  90.6 %   9.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |   1246   1500    19   138
+profond       200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 100.0 % |    868    957    39    93
+large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    357    411    30    73
+irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
+irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
+irr-retard    200    0   200   200 |  93.1 %   0.0 %   3.0 %   4.0 % |  99.4 %  96.9 % |    282    321     0    30
+irr-zero      200    0   200   200 |  69.0 %  30.6 %   0.4 %   0.0 % |  99.9 %  99.6 % |    235    280     0    45
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  92.7 %   6.6 %   0.3 %   0.3 % | 100.0 %  99.7 % |   4682   5678   123   787
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.90 s
+réductions : voie par voie 3771, uniformes 1471, autres 5 ; zéros ajoutés par (Reg_0) : 2376
+par opération :
+   add       863 : exacte 97.0 %, incluse 0.7 %, coupee 2.0 %, absente 0.3 % (absente : valeur 3, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 86.4 %, incluse 12.8 %, coupee 0.5 %, absente 0.4 % (absente : valeur 11, forme 0)
+   delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
+   fun      2822 : exacte 93.9 %, incluse 5.9 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.7 %, incluse 20.5 %, coupee 0.8 %, absente 0.0 % (absente : valeur 0, forme 0)
+   lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mulc     1829 : exacte 82.2 %, incluse 16.9 %, coupee 0.3 %, absente 0.7 % (absente : valeur 0, forme 12)
+   rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+
+== results/plant/p20-reg0-50 ; options : -vsig-d 1 -vsig-reg full,j,d -vsig-reg0 0.5
+famille      prog  err  crit sorti |  exacte incluse  coupée absente |  rappel retrouv | Γ-heur Γ-plan   h>p   h<p
+aligne        200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    223    275     0    50
+permute       200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    244    494     0   150
+diffusion     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    378    388     0    10
+recursif      200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    373    351    35    12
+reduction     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |     56    177     0   100
+mele          200    0   200   200 |  90.5 %   9.5 %   0.0 %   0.0 % | 100.0 % 100.0 % |   1247   1501    19   138
+profond       200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 100.0 % |    868    957    39    93
+large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    357    411    30    73
+irregulier    200    0   200   200 |  95.2 %   0.0 %   2.3 %   2.5 % |  99.2 %  97.7 % |     66    120     0    42
+irr-somme     200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    139    189     0    44
+irr-retard    200    0   200   200 |  92.7 %   0.4 %   3.0 %   4.0 % |  99.4 %  96.9 % |    284    323     0    30
+irr-zero      200    0   200   200 |  69.0 %  30.6 %   0.4 %   0.0 % |  99.9 %  99.6 % |    235    280     0    45
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  92.7 %   6.7 %   0.3 %   0.3 % | 100.0 %  99.7 % |   4685   5681   123   787
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.84 s
+réductions : voie par voie 3772, uniformes 1473, autres 2 ; zéros ajoutés par (Reg_0) : 2433
+par opération :
+   add       863 : exacte 97.0 %, incluse 0.7 %, coupee 2.0 %, absente 0.3 % (absente : valeur 3, forme 0)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 86.3 %, incluse 12.9 %, coupee 0.5 %, absente 0.4 % (absente : valeur 11, forme 0)
+   delay    1100 : exacte 96.9 %, incluse 1.4 %, coupee 0.3 %, absente 1.5 % (absente : valeur 3, forme 13)
+   fun      2822 : exacte 93.9 %, incluse 5.9 %, coupee 0.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 78.7 %, incluse 20.5 %, coupee 0.8 %, absente 0.0 % (absente : valeur 0, forme 0)
+   lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mulc     1829 : exacte 82.0 %, incluse 17.1 %, coupee 0.3 %, absente 0.7 % (absente : valeur 0, forme 12)
+   rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+
+== results/plant/p21-ace-reg0-25 ; options : -vsig-d 1 -vsig-reg ac,e -vsig-reg0 0.25
+famille      prog  err  crit sorti |  exacte incluse  coupée absente |  rappel retrouv | Γ-heur Γ-plan   h>p   h<p
+aligne        200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    223    275     0    50
+permute       200    0   200   200 |  99.6 %   0.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |    244    494     0   150
+diffusion     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    378    388     0    10
+recursif      200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    373    351    35    12
+reduction     200    0   200   200 |  98.2 %   1.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |     56    177     0   100
+mele          200    0   200   200 |  90.6 %   9.4 %   0.0 %   0.0 % | 100.0 % 100.0 % |   1246   1500    19   138
+profond       200    0   200   200 |  98.9 %   1.1 %   0.0 %   0.0 % | 100.0 % 100.0 % |    868    957    39    93
+large         200    0   200   200 |  99.2 %   0.8 %   0.0 %   0.0 % | 100.0 % 100.0 % |    357    411    30    73
+irregulier    200    0   200   200 |  78.7 %   0.0 %  11.1 %  10.2 % |  96.9 %  87.7 % |    100    139     0    31
+irr-somme     200    0   200   200 |  71.3 %   0.0 %  12.1 %  16.6 % |  96.9 %  85.4 % |    180    237     1    46
+irr-retard    200    0   200   200 |  64.3 %   0.0 %  17.3 %  18.5 % |  95.5 %  78.8 % |    364    390     1    23
+irr-zero      200    0   200   200 |  69.0 %  30.6 %   0.4 %   0.0 % |  99.9 %  99.6 % |    235    280     0    45
+matrice       200    0   200   200 | 100.0 %   0.0 %   0.0 %   0.0 % | 100.0 % 100.0 % |    215    215     0     0
+total        2600    0  2600  2600 |  88.9 %   6.6 %   2.2 %   2.4 % |  99.9 %  97.8 % |   4839   5814   125   771
+classes plantées (hors entrées et constantes) : 9040 ; critère faux avec l'ordre planté : 0 ; temps total de vectorisation : 1.74 s
+réductions : voie par voie 3800, uniformes 1493, autres 5 ; zéros ajoutés par (Reg_0) : 2376
+par opération :
+   add       863 : exacte 85.1 %, incluse 0.7 %, coupee 5.2 %, absente 9.0 % (absente : valeur 3, forme 75)
+   add3      191 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   const    2961 : exacte 84.8 %, incluse 12.8 %, coupee 1.1 %, absente 1.3 % (absente : valeur 38, forme 0)
+   delay    1100 : exacte 90.0 %, incluse 1.4 %, coupee 0.5 %, absente 8.1 % (absente : valeur 3, forme 86)
+   fun      2822 : exacte 89.9 %, incluse 5.9 %, coupee 4.2 %, absente 0.0 % (absente : valeur 0, forme 0)
+   in       4301 : exacte 76.4 %, incluse 19.9 %, coupee 3.6 %, absente 0.0 % (absente : valeur 0, forme 0)
+   lin       501 : exacte 97.2 %, incluse 2.8 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   matvec    215 : exacte 100.0 %, incluse 0.0 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mul       686 : exacte 98.4 %, incluse 1.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
+   mulc     1829 : exacte 79.2 %, incluse 16.9 %, coupee 1.4 %, absente 2.5 % (absente : valeur 0, forme 46)
    rec       631 : exacte 91.4 %, incluse 8.6 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
    reduce    202 : exacte 89.1 %, incluse 10.9 %, coupee 0.0 %, absente 0.0 % (absente : valeur 0, forme 0)
 

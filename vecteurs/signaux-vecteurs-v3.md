@@ -35,7 +35,7 @@ tables) est renvoyée à la version 4.
   réalisée, vérification du critère.
 - Une section « Résultats » : les six campagnes, exécutées sur 245
   programmes, et le verdict sur chaque hypothèse.
-- Des **tests à structure plantée** : 2 200 programmes vectoriels tirés au
+- Des **tests à structure plantée** : 2 600 programmes vectoriels tirés au
   hasard, écrits en Faust voie par voie, dont on vérifie que la
   vectorisation retrouve les classes. Ils testent $(H_2)$ directement et
   donnent une première mesure de $(H_6)$.
@@ -44,6 +44,9 @@ tables) est renvoyée à la version 4.
 - Une **régularisation généralisée** (politiques `full`), qui réalise
   $(\mathrm{Reg}_@)$ et étend $(\mathrm{Reg}_e)$ aux positions des
   primitives, avec deux variantes : le joker et la descente.
+- Le **remplissage par des zéros**, $(\mathrm{Reg}_0)$, réalisé avec un
+  budget de zéros et mesuré sur le corpus réel et sur deux familles
+  plantées de plus.
 
 **Corrections de l'algorithme proposées par les mesures**
 
@@ -58,6 +61,8 @@ tables) est renvoyée à la version 4.
   l'unification après chaque relèvement ; à $d ≥ 1$, comparer les
   signatures avec un joker pour l'élément neutre, et régulariser par
   descente.
+- Compléter les classes de sommes par $(\mathrm{Reg}_0)$, avec un budget de
+  25 % de zéros.
 
 **Points de la version 2 repris**
 
@@ -350,6 +355,7 @@ génération de code. Le prototype emploie donc la famille `-vsig` :
 | `-vsig` | active la vectorisation expérimentale |
 | `-vsig-d <n>` ou `-vsig-d inf` | profondeur $d$ des signatures (1 par défaut) |
 | `-vsig-reg <politique>` | `none`, `ac,e` (par défaut), `ac,e,ops`, `full`, `full,j`, `full,d` ou `full,j,d` : voir « Régularisation » ci-dessous |
+| `-vsig-reg0 <β>` | active $(\mathrm{Reg}_0)$ avec un budget de zéros $β ∈ [0, 1]$ (0, c'est-à-dire inactive, par défaut) : voir « Régularisation » ci-dessous |
 | `-vsig-order <ordre>` | `down` (l'ordre descendant de la version 2, par défaut) ou `slots` : voir « Ordre » ci-dessous |
 | `-vsig-split <mode>` | `all` (la phase 2 de la version 2, par défaut) ou `chains` : voir « Phase 2 » ci-dessous |
 | `-vsig-dump` | écrit $V_{\mathrm{N}}$ sous forme textuelle, précédée de la liste des classes découpées en phase 2 |
@@ -439,7 +445,46 @@ Chaque créneau de $S_{\mathrm{N}}$ n'est donc relevé qu'une fois : le nombre
 de relèvements est borné par le nombre d'arcs, de sorties et de définitions
 de groupes, et l'alternance termine.
 
-$(\mathrm{Reg}_0)$ n'est pas réalisée.
+**$(\mathrm{Reg}_0)$.** La règle ajoute à une somme un terme $×\{0, v\}$
+qui lui manque. Elle est réalisée sous deux formes, avec un budget de zéros
+$β$ (option `-vsig-reg0`).
+
+- **Dans une classe de sommes.** Après chaque unification, on calcule le
+  **profil** de chaque classe de nœuds $+\{\}$ qui a au moins deux membres :
+  pour chaque classe $K$ d'opérandes, le plus grand nombre d'opérandes de
+  $K$ dans un membre. Chaque membre est complété jusqu'au profil. La classe
+  n'est complétée que si le nombre de zéros ajoutés ne dépasse pas $β$ fois
+  le nombre de créneaux de la classe complétée, c'est-à-dire la somme des
+  nombres du profil multipliée par le nombre de membres.
+- **Dans une collection.** Une somme $u$, seule de sa classe dans une
+  collection dont la plus grande classe est une classe de sommes, est
+  complétée jusqu'au profil des membres majoritaires de cette classe si
+  elle reçoit alors leur signature, avec le même budget, compté sur la
+  classe augmentée de $u$. Cette forme fait partie du relèvement ; elle
+  n'existe qu'avec les politiques `full`.
+
+Le terme ajouté est construit sur un **terme modèle** $×\{c, v\}$ de la même
+classe $K$, pris dans un autre membre : un produit qui a une seule
+constante $c$ et dont $v$, le multi-ensemble des autres opérandes, forme les
+**partenaires**. Le terme ajouté est $×\{0, v\}$, où 0 a la nature de $c$ ;
+c'est un nœud virtuel, marqué neutre pour la somme, qui entre dans la classe
+du modèle à l'unification suivante. On prend d'abord, dans l'ordre des
+membres, les modèles dont la somme n'a pas encore les partenaires : dans un
+produit matrice-vecteur creux, ce sont les colonnes manquantes de la ligne.
+Les opérandes de la somme sont ensuite rangés par classe, puis par premier
+partenaire, de sorte que chaque zéro prend la place de sa colonne.
+
+Trois gardes assurent la validité et la terminaison :
+
+- aucun partenaire ne dépend de la somme complétée, sans quoi le terme
+  ajouté ferait un cycle ;
+- un terme qui contient un élément neutre ajouté par $(\mathrm{Reg}_e)$
+  n'est pas un modèle ;
+- une somme n'est complétée qu'une fois, et les termes ajoutés ne sont
+  jamais relevés.
+
+Le nombre de complétions est donc borné par le nombre de sommes, et
+l'alternance termine encore.
 
 ## Simplification des réductions
 
@@ -496,6 +541,10 @@ validité de la version 2 :
   $(\mathrm{Reg}_e)$, il doit être égal au multi-ensemble des opérandes du
   nœud de $S_{\mathrm{N}}$ : c'est la normalisation restreinte à ce que la
   régularisation ajoute et à l'ordre des opérandes ;
+- un terme $×\{0, v\}$ ajouté par $(\mathrm{Reg}_0)$ est retiré, comme un
+  élément neutre, du multi-ensemble de la somme qui le contient ; dans sa
+  propre classe, sa voie est vérifiée comme celle d'un produit : elle doit
+  être le produit de 0 et des voies de ses partenaires ;
 - une voie d'une projection, lue dans un groupe fusionné, doit désigner la
   même projection de $S_{\mathrm{N}}$ : c'est le renommage $X ↦ X^{\flat}$,
   défait ;
@@ -508,7 +557,11 @@ et le critère échoue alors (trois programmes synthétiques sur quatre ; le
 quatrième permute deux opérandes d'une même somme, ce qui ne change pas la
 sémantique). Le contrôle des retards relevés a été mis en défaut de même :
 inversé volontairement, il échoue pour les 8 programmes, sur 40 de la famille
-`irr-retard` des tests plantés, où $(\mathrm{Reg}_@)$ s'applique.
+`irr-retard` des tests plantés, où $(\mathrm{Reg}_@)$ s'applique. Enfin,
+un terme ajouté par $(\mathrm{Reg}_0)$ marqué volontairement non neutre fait
+échouer le critère sur les deux programmes écrits pour tester la règle, une
+matrice creuse $4 × 5$ et une famille de sommes de trois termes dont un
+coefficient est nul.
 
 ## Mesures non réalisées
 
@@ -528,8 +581,13 @@ Les campagnes 1 à 6 ont été exécutées le 9 décembre 2026 avec le binaire
 des campagnes 1 à 6 sont identiques, programme par programme, à l'exception
 des temps, et la canonicité est de nouveau vérifiée. Les mesures des
 politiques `full` et des tests plantés sont celles de `d5ac26f24` ; les temps
-rapportés pour la campagne 5 sont ceux de la première exécution. La commande
-est `tests/vectorize/run-all.sh` ;
+rapportés pour la campagne 5 sont ceux de la première exécution. Le 10
+décembre, tout a été refait avec le binaire `Source commit: 6f12ea79c`, qui
+réalise $(\mathrm{Reg}_0)$ : sans l'option `-vsig-reg0`, les mesures du
+corpus réel (campagnes `c1` à `c7`) et des 17 premières configurations des
+tests plantés sont de nouveau identiques, programme par programme, temps
+exceptés. Les mesures de $(\mathrm{Reg}_0)$ sont celles de `6f12ea79c`. La
+commande est `tests/vectorize/run-all.sh` ;
 l'agrégation est faite par `tests/vectorize/summarize.py`. Les mesures brutes,
 une ligne par programme, sont copiées dans le dossier `vecteurs/v3-mesures/`
 de ce dépôt.
@@ -549,7 +607,10 @@ Chaque outil de contrôle a été mis en défaut une fois avant d'être cru :
   une altération volontaire d'un fichier attendu ;
 - la comparaison textuelle de deux $V_{\mathrm{N}}$, utilisée pour la
   canonicité, détecte la différence entre les ordres `down` et `slots` sur le
-  banc `bank-4.dsp`.
+  banc `bank-4.dsp` ;
+- les deux comparaisons, programme par programme, des mesures refaites avec
+  `6f12ea79c` aux mesures précédentes (corpus réel et tests plantés)
+  détectent une valeur altérée volontairement dans une ligne.
 
 ## Corpus synthétique
 
@@ -687,6 +748,43 @@ programmes (un nœud $⊕\{e', e\}$ n'est pas neutre, et sa voie, la constante
 chacun détecté le défaut qu'ils devaient détecter ; la règle de terminaison
 de la section « Mise en œuvre » le corrige.
 
+**Remplissage par des zéros.** $(\mathrm{Reg}_0)$ a été appliquée au corpus
+réel avec la politique `full,j,d` à $d = 1$, sous le contrôle du code
+produit, pour quatre budgets $β$. Une réduction est **uniforme** quand
+toutes ses voies ont la même forme ; $(\mathrm{Reg}_0)$ vise les réductions
+qui ne le sont pas.
+
+| β | zéros | sommes complétées | programmes | réductions voie par voie | autres réductions | dont non uniformes |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 0 | 0 | 0 | 6 942 | 1 078 | 102 |
+| 0,1 | 5 | 3 | 2 | 6 942 | 1 078 | 99 |
+| 0,25 | 38 | 20 | 4 | 6 942 | 1 078 | 96 |
+| 0,5 | 282 | 261 | 39 | 6 996 | 1 012 | 92 |
+| 1 | 310 | 265 | 40 | 6 997 | 1 011 | 91 |
+
+| β | classes | rassemblements | dont duplications | rassemblements parfaits |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 | 27 991 | 37 561 | 4 147 | 30 081 |
+| 0,1 | 27 991 | 37 561 | 4 147 | 30 081 |
+| 0,25 | 27 991 | 37 561 | 4 147 | 30 079 |
+| 0,5 | 27 969 | 37 647 | 4 343 | 29 946 |
+| 1 | 27 969 | 37 648 | 4 350 | 29 943 |
+
+Le critère est vrai pour les 244 programmes et le code produit est inchangé
+dans les quatre cas. Jusqu'à $β = 0{,}25$, la règle est rare et fait ce
+qu'on attend d'elle : dans `oneSourceToStereo.dsp`, `DNN.dsp`,
+`nfc_decoder.dsp` (32 zéros dans 16 sommes) et `marimbaMIDI.dsp`, elle rend
+uniformes 6 réductions qui ne l'étaient pas, sans changer ni les classes ni
+les rassemblements, à deux permutations près. À partir de $β = 0{,}5$, elle
+s'applique dans 39 programmes, le plus souvent à des sommes
+complétées d'un seul zéro (64 dans `vocoder.dsp`, 18 dans `brightOrgan.dsp`).
+54 réductions deviennent des opérations voie par voie, 22 classes
+disparaissent, et la largeur maximale de `vocoder.dsp` passe de 18 à 65 ;
+mais les termes ajoutés lisent les partenaires d'autres voies, ce qui
+ajoute 196 duplications et retire 135 rassemblements parfaits, et chaque
+zéro est un produit calculé pour rien. Au-delà de $β = 0{,}5$, presque rien
+ne change : les sommes que le budget admet encore sont rares.
+
 ## Campagne 4 — ordre
 
 L'ordre `slots` rend parfaits 18 rassemblements de plus que l'ordre `down`
@@ -818,9 +916,13 @@ avec lui-même que par une permutation sans point fixe. Ce sont des faits sur
 la forme normale réelle : un programme qui les contient n'a pas, après
 normalisation, la structure qu'il a écrite.
 
-**Familles.** Onze familles de 200 programmes chacune, graines 1 000 à
-1 199 : 2 200 programmes, 25 977 classes plantées, dont 7 147 hors entrées et
-constantes, et $\lvert 𝒮 \rvert = 189\,526$ nœuds au total.
+**Familles.** Treize familles de 200 programmes chacune, graines 1 000 à
+1 199 : 2 600 programmes, 32 466 classes plantées, dont 9 040 hors entrées et
+constantes, et $\lvert 𝒮 \rvert = 241\,902$ nœuds au total. Les onze
+premières familles (2 200 programmes, 25 977 classes plantées, dont 7 147
+hors entrées et constantes) ont servi aux 17 premières configurations ; les
+deux dernières ont été ajoutées pour $(\mathrm{Reg}_0)$, et l'ajout ne change
+pas les programmes des onze autres.
 
 | famille | contenu |
 | :--- | :--- |
@@ -835,9 +937,12 @@ constantes, et $\lvert 𝒮 \rvert = 189\,526$ nœuds au total.
 | irregulier | un coefficient sur deux vaut exactement 1 sur une voie : la forme normale efface le produit |
 | irr-somme | une somme sur deux n'a pas de second opérande sur une voie |
 | irr-retard | un retard sur deux vaut 0 sur une voie : $x@0 = x$ |
+| irr-zero | sommes de trois produits par des constantes, $c_1 x_1 + c_2 x_2 + c_3 x_3$ ; dans une somme sur deux, $c_3$ vaut 0 sur une voie : la forme normale efface le terme |
+| matrice | produits matrice-vecteur $A x$, $A$ carrée de taille 3 à 16, 15 % de coefficients nuls, au moins deux non nuls par ligne |
 
-Les trois dernières familles plantent exactement les situations de
-$(\mathrm{Reg}_e)$ et de $(\mathrm{Reg}_@)$.
+Les familles irregulier, irr-somme et irr-retard plantent exactement les
+situations de $(\mathrm{Reg}_e)$ et de $(\mathrm{Reg}_@)$ ; irr-zero et
+matrice, celles de $(\mathrm{Reg}_0)$.
 
 **Ordre planté.** Pour juger l'ordre de la phase 3, chaque programme est
 vectorisé une seconde fois avec l'ordre des voies de $V$ imposé aux membres
@@ -846,7 +951,7 @@ rassemblements non parfaits. L'ordre planté n'est pas l'ordre optimal : il
 reproduit les permutations que le générateur a placées sur les arcs. C'est
 une référence naturelle, et un majorant de l'optimum.
 
-La commande est `tests/vectorize/plant/run-plant.sh` (17 configurations) ;
+La commande est `tests/vectorize/plant/run-plant.sh` (21 configurations) ;
 l'agrégation est faite par `tests/vectorize/plant/report.py`, et
 `tests/vectorize/plant/compact.py` donne une ligne par programme. Les
 tableaux par famille et les lignes par programme sont copiés dans le
@@ -854,11 +959,18 @@ dossier `vecteurs/v3-mesures/plant/` de ce dépôt.
 
 ### Validité
 
-Dans les 17 configurations, les 2 200 programmes sont compilés, le critère
+Dans les 21 configurations, les 2 600 programmes sont compilés, le critère
 est vrai pour chacun, avec l'ordre heuristique comme avec l'ordre planté, et
-les sorties de $S_{\mathrm{N}}$ sont égales à celles de $V$ : 74 800
-vectorisations sans échec. Le temps de vectorisation des 2 200 programmes est
-de 1,4 à 1,7 s par configuration.
+les sorties de $S_{\mathrm{N}}$ sont égales à celles de $V$ : 109 200
+vectorisations sans échec. Refaites avec le binaire qui réalise
+$(\mathrm{Reg}_0)$, les 17 premières configurations donnent, pour les onze
+premières familles, exactement les mesures précédentes, programme par
+programme, temps exceptés. Le temps de vectorisation des 2 600 programmes est
+de 1,5 à 3,4 s par configuration ; les plus longs ont été mesurés pendant
+qu'une autre campagne occupait la machine.
+
+Les sections qui suivent, jusqu'à « L'ordre » inclus, portent sur les onze
+premières familles et les 17 premières configurations.
 
 ### Familles régulières
 
@@ -974,12 +1086,56 @@ l'ordre de découverte, que l'ordre planté range dans l'ordre des
 projections. Avec toutes les corrections, il reste 22 programmes, dans les
 familles mele (4), profond (11) et large (7).
 
+### Le remplissage par des zéros
+
+Les configurations 18 à 20 ajoutent $(\mathrm{Reg}_0)$ à la politique
+`full,j,d`, à $d = 1$, avec les budgets 0,1, 0,25 et 0,5 ; la configuration
+21 l'ajoute, avec le budget 0,25, à la politique `ac,e`. Dans la famille
+irr-zero, une voie où $c_3 = 0$ rend absente la classe plantée des produits
+$c_3 x_3$, et la somme de cette voie n'a que deux termes : la réduction n'est
+pas uniforme. Dans la famille matrice, toutes les classes plantées sont
+exactes, même sans $(\mathrm{Reg}_0)$ ; ce sont les réductions qui ne sont
+pas uniformes, une ligne de $A$ n'ayant pas le même nombre de termes non
+nuls que les autres.
+
+| β | irr-zero : exactes, incluses, coupées, absentes | irr-zero : réductions non uniformes | matrice : réductions uniformes | zéros ajoutés : irr-zero, matrice, onze autres familles |
+| ---: | :--- | ---: | ---: | :--- |
+| 0 | 65,4 / 28,1 / 0,0 / 6,5 | 87 sur 186 | 15 sur 215 | 0, 0, 0 |
+| 0,1 | 68,9 / 30,5 / 0,4 / 0,3 | 4 sur 161 | 45 sur 215 | 83, 158, 4 |
+| 0,25 | 69,0 / 30,6 / 0,4 / 0,0 | 0 sur 160 | 212 sur 215 | 87, 2 248, 41 |
+| 0,5 | 69,0 / 30,6 / 0,4 / 0,0 | 0 sur 160 | 215 sur 215 | 87, 2 281, 65 |
+
+Les parts de la famille irr-zero sont en pour cent de ses 1 343 classes
+plantées hors entrées et constantes ; la ligne $β = 0$ est la configuration
+15 (`full,j,d`).
+
+Avec $β = 0{,}25$, $(\mathrm{Reg}_0)$ corrige les deux familles :
+
+- dans la famille irr-zero, les 87 classes absentes sont retrouvées (49
+  exactes, 33 incluses), et toutes les réductions deviennent uniformes ; 26
+  deviennent même des opérations voie par voie. Cinq classes de produits
+  deviennent coupées, un cas qui n'a pas été analysé ;
+- dans la famille matrice, 212 réductions sur 215 deviennent uniformes : la
+  somme $\sum_k a_{jk} x_k$ de chaque ligne reçoit un terme $0 · x_k$ pour
+  chaque coefficient nul, à la place de sa colonne, et le produit $A x$
+  devient une seule réduction de même forme sur toutes les voies. Le budget
+  0,1 ne suffit pas, puisqu'il est inférieur à la proportion de
+  coefficients nuls (15 %).
+
+La forme dans une collection n'ajoute rien ici : avec `ac,e`, les zéros et
+les statuts des deux familles sont exactement ceux de la configuration 19.
+Sur les onze autres familles, les statuts des classes plantées ne changent
+pas jusqu'à $β = 0{,}25$ ; à $β = 0{,}5$, 4 classes exactes deviennent
+incluses. Les rassemblements non parfaits passent de 4 225 à 4 232 à
+$β = 0{,}25$. Sur les treize familles, avec `full,j,d`, les classes absentes
+passent de 1,3 % à 0,3 % des 9 040 classes plantées.
+
 ## Bilan des hypothèses
 
 | hypothèse | verdict | appui |
 | :--- | :--- | :--- |
-| $(H_1)$ validité | confirmée sur le corpus | critère vrai dans les 14 campagnes sur le corpus réel (3 416 vectorisations), pour les 7 bancs sous trois politiques, pour les 13 programmes synthétiques, et pour les 74 800 vectorisations des tests plantés ; seule la première version de `full` l'a mis en défaut, à juste titre |
-| $(H_2)$ régularité | confirmée | bancs : une classe de largeur $n$ par rôle jusqu'à $n = 256$, puis deux classes de coefficients réunies par le partage des constantes ; programmes réels : jusqu'à 544 (`fdnRev.dsp`) ; tests plantés : toutes les classes des familles régulières retrouvées, dans les 17 configurations |
+| $(H_1)$ validité | confirmée sur le corpus | critère vrai dans les 18 campagnes sur le corpus réel (4 392 vectorisations), pour les 7 bancs sous trois politiques, pour les 13 programmes synthétiques, et pour les 109 200 vectorisations des tests plantés ; seule la première version de `full` l'a mis en défaut, à juste titre |
+| $(H_2)$ régularité | confirmée | bancs : une classe de largeur $n$ par rôle jusqu'à $n = 256$, puis deux classes de coefficients réunies par le partage des constantes ; programmes réels : jusqu'à 544 (`fdnRev.dsp`) ; tests plantés : toutes les classes des familles régulières retrouvées, dans les 21 configurations ; avec $(\mathrm{Reg}_0)$, les produits matrice-vecteur creux deviennent des réductions uniformes |
 | $(H_3)$ profondeur | confirmée dans sa forme, à nuancer | compromis monotone, sans valeur dominante ; $d = 1$ est la plus grande profondeur qui laisse un regroupement à plus de la moitié des programmes ; tests plantés : $d = 0$ inclut plus de classes plantées dans des classes plus larges (5,9 % contre 2,6 %), $d ≥ 2$ en coupe plus (3,6 % contre 2,7 %) ; avec le joker et la descente, $d = 1$ rattrape $d = 0$ sur les familles irrégulières |
 | $(H_4)$ terminaison | confirmée, démontrée pour `full` | au plus 2 tours avec `ac,e` et `ops`, au plus 4 avec `full` ; le plafond de 1 000 n'est atteint que par la première version de `full`, qui relevait les éléments neutres ; avec la règle de terminaison, chaque créneau est relevé au plus une fois, ce qui borne le nombre de tours ; la borne par la hauteur reste à démontrer |
 | $(H_5)$ chaînes | réfutée en partie | 40 découpages sur 137 hors chaînes, pour une perte faible (63 classes sur 28 376) ; la variante `chains` les supprime sauf un |
@@ -1002,6 +1158,13 @@ pendant les campagnes et corrigées avant les mesures rapportées ici :
   par leur clé ;
 - la première version de la politique `full` relevait les éléments neutres
   et les opérandes des nœuds relevés (campagne 3) ;
+- la première version de $(\mathrm{Reg}_0)$ pouvait prendre pour partenaire
+  d'un terme ajouté un nœud qui dépend de la somme : le terme faisait un
+  cycle, et le calcul des hauteurs ne terminait pas (`brass.dsp` et
+  `brassMIDI.dsp`, à partir de $β = 0{,}25$). Elle prenait aussi pour modèle
+  un terme qui contenait un élément neutre ajouté par $(\mathrm{Reg}_e)$, et
+  le critère échouait (`brass.dsp`). Les deux premières gardes de la section
+  « Mise en œuvre » corrigent ces erreurs ;
 - dans les outils des tests plantés, l'export écrivait l'élément neutre
   d'un produit relevé comme 0, et l'évaluateur rejetait $\mathrm{pow}(x, 2)$
   pour $x < 0$ : les sorties de 5 programmes ne concordaient pas, et
@@ -1029,9 +1192,17 @@ pendant les campagnes et corrigées avant les mesures rapportées ici :
    le nombre de classes baisse de 1,4 %, et la part des rassemblements
    parfaits de 80,9 % à 80,1 %.
 
-Ces points sont à reporter dans la description de l'algorithme.
-$(\mathrm{Reg}_0)$ reste à réaliser et à mesurer, ainsi que la comparaison
-de l'ordre à l'optimum calculé exhaustivement.
+5. **Remplissage par des zéros.** Ajouter $(\mathrm{Reg}_0)$ dans les
+   classes de sommes, avec un budget $β = 0{,}25$. Sur les tests plantés, les
+   réductions des produits matrice-vecteur creux deviennent uniformes (212
+   sur 215, contre 15), et les classes absentes de la famille irr-zero sont
+   toutes retrouvées ; sur le corpus réel, la règle est rare (38 zéros dans
+   4 programmes) et ne dégrade rien. Un budget de 0,5 l'applique dans 39
+   programmes, au prix de 196 duplications et de 282 produits calculés pour
+   rien. La forme dans une collection n'a pas montré d'effet propre.
+
+Ces points sont à reporter dans la description de l'algorithme. Reste à
+comparer l'ordre à l'optimum calculé exhaustivement.
 
 # Conclusion
 
@@ -1042,9 +1213,9 @@ trouve les vecteurs qu'on attend, et qu'il reste rapide.
 
 **Ce qui est établi.**
 
-- **L'algorithme est correct.** Dans plus de 78 000 vectorisations (245
-  programmes réels sous 14 réglages, bancs de filtres, programmes
-  synthétiques, 2 200 programmes plantés sous 17 réglages), le critère de
+- **L'algorithme est correct.** Dans plus de 113 000 vectorisations (245
+  programmes réels sous 18 réglages, bancs de filtres, programmes
+  synthétiques, 2 600 programmes plantés sous 21 réglages), le critère de
   correction est vrai : le programme vectoriel, remis à plat, redonne
   exactement le programme d'origine. Le code produit par le compilateur
   n'est pas modifié.
@@ -1060,8 +1231,9 @@ trouve les vecteurs qu'on attend, et qu'il reste rapide.
 - **Il est déterministe.** Deux exécutions, ou deux écritures d'un même
   programme, donnent le même résultat.
 
-**Ce qui a dû être corrigé.** Les mesures ont montré quatre faiblesses de la
-version 2, chacune corrigée et mesurée :
+**Ce qui a dû être corrigé ou ajouté.** Les mesures ont montré quatre
+faiblesses de la version 2, chacune corrigée et mesurée, et la règle des
+zéros, que la version 2 laissait en option, a été réalisée :
 
 1. **Les voies irrégulières.** Quand une voie d'un vecteur est simplifiée
    par le compilateur (un gain qui vaut 1, un retard nul, un opérande
@@ -1079,11 +1251,20 @@ version 2, chacune corrigée et mesurée :
 4. **La profondeur.** Le réglage $d = 1$ est le bon compromis : plus petit,
    il réunit des calculs qui devraient rester séparés ; plus grand, il en
    sépare qui devraient être réunis.
+5. **Les termes nuls.** Quand un coefficient vaut 0 sur une voie, par
+   exemple dans une matrice creuse, le compilateur efface le terme, et la
+   somme de cette voie n'a plus la forme des autres. $(\mathrm{Reg}_0)$
+   remet un terme $0 · x$ à sa place, dans la limite de 25 % de zéros : les
+   produits par des matrices creuses plantées redeviennent une seule
+   opération de même forme sur toutes les voies. Dans les programmes
+   réels, le cas est rare ; un budget plus large y ajoute surtout des
+   calculs inutiles.
 
 **Ce qui reste ouvert.**
 
-- $(\mathrm{Reg}_0)$, le remplissage par des zéros, n'est ni réalisé ni
-  mesuré.
+- Le budget de zéros est fixé par les mesures, et non par un modèle de
+  coût : le choix entre un zéro calculé pour rien et une réduction non
+  uniforme dépend de la génération de code.
 - L'ordre n'est pas comparé à l'ordre optimal ; on sait seulement qu'il fait
   rarement pire que l'ordre planté.
 - La terminaison est démontrée pour la régularisation généralisée, mais la
@@ -1111,5 +1292,7 @@ notations ». Celles qu'introduit la présente note sont les suivantes.
 | rassemblement parfait, duplication, mélange, permutation ou sélection | catégories de rassemblements | Mise en œuvre, Rassemblements |
 | classe qui contient une chaîne | un membre est descendant strict d'un autre | Mise en œuvre, Phase 2 |
 | politiques `full`, joker, descente | régularisation généralisée | Mise en œuvre, Régularisation |
+| profil, terme modèle, partenaires, budget $β$ | remplissage par des zéros, $(\mathrm{Reg}_0)$ | Mise en œuvre, Régularisation |
+| réduction uniforme | réduction dont toutes les voies ont la même forme | Campagne 3 |
 | classe plantée, ordre planté | nœud du programme vectoriel tiré au hasard, ordre de ses voies | Tests à structure plantée |
 | classe exacte, incluse, coupée, absente, retrouvée | statuts d'une classe plantée | Tests à structure plantée |
