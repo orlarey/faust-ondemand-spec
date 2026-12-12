@@ -23,7 +23,7 @@ L'extension du langage (on-demand, horloges, éléments d'interface, tables)
 est prévue pour la version 4.
 
 Les mesures de la version 3 sont dans `v3-mesures/`, celles du complément
-sur la génération de code dans `v3-mesures/codegen/`.
+sur la génération de code dans `v3-mesures/codegen/`. L'expérience à la main des classes vectorielles (proposition `LES-CLASSES-VECTORIELLES.md`) sur `2dKirchhoffThinPlate` est dans `v3-mesures/classes-kirchhoff/`.
 
 Hors versions, `markpage-diagrammes-categories.md` rassemble les anomalies et
 les suggestions d'évolution de markpage relevées en écrivant les diagrammes

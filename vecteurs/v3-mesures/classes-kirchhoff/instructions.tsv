@@ -1,0 +1,17 @@
+compilateur	variante	instructions par échantillon (x86-64-v3, callgrind)	taille de compute en octets (-march=native)
+clang++ 18.1.3	scal	5207.2	71499
+clang++ 18.1.3	cl1	4936.0	74195
+clang++ 18.1.3	cl2	3650.1	65799
+clang++ 18.1.3	cl3	3712.5	63468
+clang++ 18.1.3	cl4	3893.2	61277
+clang++ 18.1.3	vsig	6425.3	41552
+clang++ 18.1.3	vsigt	6177.9	44697
+clang++ 18.1.3	vsigm	6459.3	42416
+g++ 13.3.0	scal	5762.6	107877
+g++ 13.3.0	cl1	5622.8	111682
+g++ 13.3.0	cl2	4291.1	100869
+g++ 13.3.0	cl3	4080.7	96327
+g++ 13.3.0	cl4	4180.7	94603
+g++ 13.3.0	vsig	7150.4	26195
+g++ 13.3.0	vsigt	7127.0	37232
+g++ 13.3.0	vsigm	7059.7	28176
