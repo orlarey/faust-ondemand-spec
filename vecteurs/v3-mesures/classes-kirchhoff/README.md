@@ -127,18 +127,55 @@ Lecture :
 4. **La taille du code ne baisse que de 8 à 11 %.** Le stencil déroulé
    domine. Le nombre d'instructions exécutées baisse de 30 %.
 
-## Limites
+## Sur Zen 5
 
-- **La machine.** Le Xeon n'a pas la falaise mesurée sur Zen 5. La boucle
-  scalaire de 5 000 instructions dépasse de toute façon son cache
-  d'opérations. Le gain mesuré ici vient de la vectorisation, pas d'un
-  retour sous la falaise. Il faut mesurer sur Zen 5 :
-  - avec `clang++`, le code scalaire tient dans le cache d'opérations
-    (245 ns) ; le gain y est inconnu ;
-  - avec `g++`, il en tombe (504 ns) ; `cl3` exécute ici 4 081
-    instructions par échantillon, sous le seuil d'environ 4 400 mesuré sur
-    Zen 5. Ces instructions sont comptées pour x86-64-v3 : sur Zen 5, avec
-    `-march=native`, le nombre sera différent.
+Le Xeon n'a pas la falaise du cache d'opérations : sa boucle scalaire de
+5 000 instructions dépasse de toute façon son cache. La session faust-13 a
+refait l'expérience sur un Zen 5 (machine rizen), où la falaise existe.
+
+Méthode :
+- en-têtes produits par `faust-vectoriel` b77aa6d (`Source commit:
+  b77aa6dc6`), puis `classes.py` de ce dossier, sans modification ;
+- `clang++` 21.1.8 et `g++` 15.2.0 ;
+- vérification : les mêmes résultats qu'ici, avec les deux compilateurs ;
+- temps : `run bench`, cœur 2, cinq copies fraîches de chaque exécutable,
+  trois tours dans un ordre mélangé, soit 15 mesures par version ;
+- compteurs : `perf stat`. La part du décodeur est
+  x86_decoder / (op_cache + x86_decoder).
+
+Médiane en ns par échantillon [minimum–maximum], instructions par
+échantillon, part des opérations venues du décodeur :
+
+| variante | clang++ 21 | | | g++ 15 | | |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `scal` | 245,3 [244,8–246,0] | 4 620 | 1,3 % | 488,1 [483,7–882,6] | 5 250 | 94,8 % |
+| `cl1` | 251,3 [249,2–257,1] | 4 389 | 1,7 % | 250,3 [249,3–251,2] | 4 660 | 2,4 % |
+| `cl2` | 222,0 [218,5–233,3] | 3 437 | 1,8 % | 217,4 [217,0–218,0] | 4 380 | 2,3 % |
+| `cl3` | **220,7** [214,7–227,5] | 3 245 | 6,2 % | **203,2** [202,5–203,7] | 4 205 | 1,3 % |
+| `cl4` | 343,9 [342,2–356,2] | 3 603 | 1,7 % | 290,0 [289,6–414,9] | 4 164 | 42,1 % |
+
+Lecture :
+
+1. **Avec `clang++`, le code scalaire tient dans le cache et `cl3` gagne
+   10 %.** Le gain est petit mais réel : au pire, `cl3` met 227,5 ns, et
+   au mieux, `scal` en met 244,8.
+2. **Avec `g++`, le code scalaire est tombé de la falaise et `cl3` le rend
+   2,4 fois plus rapide.** Le code scalaire reçoit 95 % de ses opérations
+   du décodeur. `cl1` suffit déjà à repasser sous la falaise (250 ns, 2,4 %
+   de décodeur) : il ne fait que mettre les décalages d'état en boucle.
+   `cl3` est plus rapide que le meilleur code de `clang++`.
+3. **Le budget porte sur la taille statique de la boucle, pas sur les
+   instructions exécutées.** `cl1` exécute 4 660 instructions par
+   échantillon avec `g++`, au-dessus du seuil d'environ 4 400, et tient
+   pourtant dans le cache. Une boucle sur les voies occupe moins de place
+   qu'elle n'exécute d'instructions.
+4. **La réduction en boucle séquentielle (`cl4`) est la plus lente des
+   variantes 2 à 4**, avec les deux compilateurs.
+5. Selon les critères de lecture de la proposition, c'est le premier cas :
+   **le choix par classe bat les deux extrémités, avec les deux
+   compilateurs, sur les deux machines.**
+
+## Limites
 - **Un seul programme, un choix fait à la main.** Le choix des classes
   suit la règle de la proposition (« larges et lues directement »). Il
   n'est pas le résultat d'un modèle de coût.
