@@ -689,7 +689,14 @@ compilateur calcule déjà, plutôt qu'à partir d'un seuil de largeur.
     échantillons, ils restent à 892 et 1 637 ns. Le tableau des bancs donne
     les temps d'avant le correctif. Avec une tuile de 4, `modal-1024` prend
     532 ns : réduire la tuile ne gagne rien, ce qui écarte un débordement
-    du cache L1 de données comme cause principale. Le mode mixte range ces
+    du cache L1 de données comme cause principale. Sur le Zen 5, avec un
+    binaire à b77aa6d, le correctif est confirmé : par tuiles, `modal-1024`
+    passe de 858 à 440 ns et `osc-1024` de 2 047 à 409 ns, devant le
+    parcours par échantillons (718 et 837 ns). Les défauts du cache L1 de
+    données y restent autour de 200 par échantillon avant comme après :
+    ils ne venaient pas de la boucle de reste, et ils ne limitent pas le
+    temps. Sur cette machine, d'une série à l'autre, un même exécutable
+    varie jusqu'à 30 % ; les facteurs 2 et 5 dépassent largement ce bruit. Le mode mixte range ces
     deux bancs par échantillons ; il est donc maintenant deux fois plus lent
     que le parcours par tuiles, ce que son modèle de coût ne voit pas.
   - **`fdn-2` en mode mixte : non expliqué.** 43 instructions par
