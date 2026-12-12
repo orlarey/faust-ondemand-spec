@@ -1278,8 +1278,12 @@ Faust. Le code est juste sur tout ce qui est émis. Sur les bancs de
 récursions parallèles d'au moins 64 voies, il est de 1,2 à 4,9 fois plus
 rapide que le meilleur mode de Faust, mais il ne l'est pas en général :
 sur le corpus, il est en moyenne aussi rapide que `-vec`. L'hypothèse
-$(H_{10})$, selon laquelle le gain croît avec la largeur, est réfutée : ce
-qui compte est la présence de cycles larges et réguliers.
+$(H_{10})$, selon laquelle le gain croît avec la largeur, est réfutée. Un
+mode mixte, qui calcule les cycles selon les voies et choisit la disposition
+du reste par une coupe minimale, fait presque aussi bien que le meilleur
+parcours choisi après coup, sans changer cette réponse. L'hypothèse
+$(H_{10}')$, qui fondait le gain sur des cycles larges et réguliers, est
+réfutée à son tour.
 
 **La suite.** Les corrections ci-dessus sont à reporter dans la description
 de l'algorithme. La version 4 étendra le langage (on-demand, horloges,

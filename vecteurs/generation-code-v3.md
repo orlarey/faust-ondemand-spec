@@ -1,7 +1,7 @@
 ---
 title: Du langage des signaux au langage des vecteurs de signaux
-subtitle: Génération de code depuis la forme normale vectorielle — complément de la version 3, 10 décembre 2026
-date: 10 décembre 2026
+subtitle: Génération de code depuis la forme normale vectorielle — complément de la version 3, 10 et 12 décembre 2026
+date: 12 décembre 2026
 document-style: note-a4
 language: fr
 ---
@@ -465,6 +465,180 @@ La forme à mettre à l'épreuve dans la suite est donc la suivante :
 | :--- | :--- | :--- |
 | $(H_{10}')$ structure | le code de $V_{\mathrm{N}}$ est plus rapide que `-vec` si et seulement si les cycles calculés à chaque échantillon sont larges (au moins 8 voies) et leurs rassemblements internes parfaits ; hors des cycles, le parcours selon le temps est le meilleur | un programme à cycles larges et parfaits où `-vec` gagne, ou un programme sans tel cycle où $V_{\mathrm{N}}$ gagne de plus de 25 % |
 
+# Le mode mixte et l'épreuve de $(H_{10}')$
+
+Cette partie a été ajoutée le 12 décembre 2026. Elle réalise le mode mixte
+proposé ci-dessus et met $(H_{10}')$ à l'épreuve.
+
+## Le mode mixte
+
+L'option `-vsig-cpp-mixed` (`Source commit: 620230f22`) garde la tuile du
+parcours par tuiles et calcule toujours les cycles par échantillons. Elle
+change deux choses :
+
+- **la disposition hors des cycles.** Chaque tableau hors cycle est rangé
+  par échantillons ou par le temps. Le choix est une coupe minimale d'un
+  coût par échantillon, compté en opérations, avec VL voies par registre
+  SIMD (8 en simple précision) :
+  - un tableau de w voies, qui fait a opérations par voie (les opérandes
+    d'une réduction moins un), coûte a w / VL par le temps et
+    a ⌈w / VL⌉ par échantillons ;
+  - par le temps, sa ligne à retard coûte w de plus, et chaque opérande lu
+    à travers un retard aussi : une ligne est rangée voie après voie ;
+  - par échantillons, une entrée coûte w de plus, une sortie 1 de plus ;
+  - un opérande lu dans l'autre disposition coûte 1 par voie : c'est une
+    lecture avec un pas ;
+- **les boucles.** Les boucles par échantillons qui se suivent dans un ordre
+  topologique choisi pour garder la même disposition aussi longtemps que
+  possible partagent une seule boucle sur les échantillons de la tuile.
+  Leurs tableaux deviennent des variables locales de l'échantillon.
+
+Une **règle de latence** s'y ajoute. Quand tous les cycles ont moins de VL
+voies, leur récursion est limitée par sa latence et non par ses
+opérations : le reste du calcul ne coûte rien dans leur boucle. Le programme
+est alors calculé échantillon par échantillon, comme avec
+`-vsig-cpp-tile 1`.
+
+Le modèle de coût et la règle de latence ont été fixés **sur les bancs
+seulement** :
+
+- une première version, sans le terme a ni la règle de latence, perdait
+  17 % sur le meilleur des deux parcours ;
+- le terme a corrige les sommes de toutes les voies (`osc`), qui sont des
+  suites d'additions quand on calcule par échantillons ;
+- la règle de latence corrige les cycles étroits.
+
+Le corpus n'a servi qu'à la mesure finale. Sans l'option, le code produit
+est identique à celui du binaire `73118360f` : vérifié sur 100 compilations,
+50 programmes dans les deux parcours.
+
+## Vérification
+
+Avec `-vsig-cpp-mixed`, les 245 programmes du corpus donnent les mêmes 178
+programmes émis et les mêmes refus. Les 178 sont justes dans le mode
+mixte : l'écart relatif est d'au plus $1{,}3 · 10^{-11}$ (`violin`), et
+`statespace` donne les mêmes valeurs non finies. Les 60 bancs mesurés
+(n ≤ 256) sont justes aussi, à $2{,}7 · 10^{-13}$ près.
+
+Le banc compile maintenant une sixième classe, `VsigMDsp`. Les mesures de
+cette partie ont toutes été faites en deux flux parallèles, sur les cœurs 2
+et 3. La mesure du corpus a été interrompue par un redémarrage de la
+machine après 88 programmes ; les 90 autres ont été mesurés ensuite, avec le
+même binaire.
+
+## Ce que vaut le choix automatique
+
+Rapport du temps de chaque code au meilleur des deux anciens parcours,
+choisi après coup (moyenne géométrique) :
+
+| code | bancs (60) | corpus (178) |
+| :--- | ---: | ---: |
+| parcours par échantillons | 1,49 | 1,16 |
+| parcours par tuiles | 1,23 | 1,34 |
+| mode mixte | **1,07** | **1,03** |
+| programmes où le mode mixte perd plus de 25 % | 6 | 15 |
+
+Le mode mixte fait donc presque aussi bien que le meilleur choix fait après
+coup, sans mesure. Sur `biquad` de 16 à 128 voies, il fait mieux que les
+deux parcours, de 4 à 12 %. Il reste des écarts :
+
+- `fdn` à 2 et 4 voies : 8,9 ns contre 3,3 ns par tuiles pour `fdn-2`, d'un
+  code qui ne diffère que par la disposition d'un tableau. L'écart n'est
+  pas expliqué ;
+- `mixer` : le mode mixte reste près du parcours par tuiles, et il est 1,5
+  à 1,6 fois plus lent que le parcours par échantillons ;
+- quelques petits programmes sans cycle, de l'ordre de la nanoseconde.
+
+Contre Faust, le mode mixte donne sur le corpus un gain moyen de 1,00 sur
+`-vec`, 1,05 sur `-scal` et 0,73 sur le meilleur des trois modes. Le choix
+après coup donnait 0,72. **Le mode mixte rend le choix du parcours
+automatique, mais il ne change pas la réponse de la première partie.**
+
+## Le protocole
+
+Le protocole a été écrit avant la mesure du corpus en mode mixte
+(`v3-mesures/codegen/protocole-H10p.txt`). La règle de latence y a été
+ajoutée par un amendement daté, après les bancs et avant le corpus.
+
+- **Le code mesuré** est celui du mode mixte, un seul par programme. Le
+  gain est $G = t_{\texttt{-vec}} / t_{\text{mixte}}$.
+- **Le prédicat** $P$ : au moins une voie est dans un cycle large et
+  régulier, et ces voies sont au moins la moitié des voies des cycles. Un
+  cycle est large et régulier si chacun de ses tableaux a au moins 8 voies
+  et si chaque opérande lu dans le cycle est une lecture directe (même
+  tableau, voie j pour voie j). $P$ est calculé sur les cycles des tuiles et
+  donné par la ligne d'état.
+- **Première clause** : $P ⇒ G > 1{,}25$ et $¬P ⇒ G ≤ 1{,}25$. Elle est
+  réfutée si, sur le corpus, plus de 10 % des programmes d'un côté
+  contredisent la prédiction hors d'une bande de bruit [0,9 ; 1,4] autour
+  du seuil.
+- **Seconde clause** (« hors des cycles, le parcours selon le temps est le
+  meilleur ») : parmi les programmes où le mode mixte range au moins un
+  tableau hors cycle par échantillons, on compare le rapport
+  $t_{\text{tuiles}} / t_{\text{mixte}}$. Elle est réfutée si ce rapport dépasse 1,25 pour plus
+  de 10 % d'entre eux.
+
+## Résultats
+
+| | bancs, $P$ | bancs, $¬P$ | corpus, $P$ | corpus, $¬P$ |
+| :--- | ---: | ---: | ---: | ---: |
+| programmes | 30 | 30 | 13 | 165 |
+| $G > 1{,}25$ | 27 | 6 | 6 | 39 |
+| $G ≤ 1{,}25$ | 3 | 24 | 7 | 126 |
+| contradictions hors de la bande | 0 | 4 (13 %) | 2 (15 %) | 24 (15 %) |
+| moyenne géométrique de G | 2,99 | 0,90 | 1,39 | 0,97 |
+| moyenne géométrique du gain sur le meilleur mode | 1,78 | 0,78 | 1,12 | 0,70 |
+
+Seconde clause : le rangement par échantillons hors des cycles fait gagner
+plus de 25 % sur le parcours par tuiles pour 8 des 25 bancs concernés
+(32 %). Sur le corpus, c'est 20 des 46 programmes concernés (43 %), avec un
+gain moyen de 1,24 ; il fait perdre plus de 20 % à un seul.
+
+## Verdict sur $(H_{10}')$
+
+$(H_{10}')$ est **réfutée**, dans ses deux clauses.
+
+- **Première clause.** Sur le corpus, 15 % des programmes de chaque côté
+  contredisent la prédiction hors de la bande de bruit, pour un seuil de
+  10 %. Elle sépare pourtant bien les bancs.
+- **Seconde clause.** Hors des cycles, le parcours selon le temps n'est pas
+  toujours le meilleur. Les tableaux voisins d'un cycle gagnent à être
+  rangés comme lui, voie après voie, car la frontière entre les deux
+  dispositions coûte une lecture avec un pas par voie.
+
+## Ce que l'échec apprend
+
+Cette lecture est faite après coup. Elle propose des pistes et ne vérifie
+rien.
+
+- **Le sens de $(H_{10}')$ est le bon, pas sa frontière.** Le groupe $P$
+  est le seul où le code de $V_{\mathrm{N}}$ bat en moyenne le meilleur mode
+  de Faust (1,12 sur le corpus, 1,78 sur les bancs). Mais $P$ ne retrouve
+  que 6 des 45 programmes du corpus où $G > 1{,}25$.
+- **Les faux négatifs ont trois origines :**
+  - **les récursions étroites.** `-vec` est battu aussi par des cycles de
+    2 à 6 voies : `vumeter` (×4), `noiseGate` (×2,5), `quadEcho`, `tf_exp`,
+    `multibandfilter`, et dans les bancs `tanh1` à 2 et 4 voies (×1,9 et
+    ×3,7). `-vec` coupe une récursion de ses voisines, ce qui lui coûte cher
+    même à faible largeur. Le seuil de 8 voies vaut contre la latence, pas
+    contre `-vec` ;
+  - **les cycles larges mais irréguliers.** `vocoder` (×3,5), `bells`,
+    `filterBank`, `djembeMIDI`, `springreverb`, `spectralLevel`, `phaser`
+    gagnent de 1,5 à 3,5, alors que moins de la moitié des voies de leurs
+    cycles sont dans des cycles larges et réguliers. La régularité n'est
+    pas nécessaire ;
+  - **les très petits programmes sans cycle** (`midi_tester`, `prefix`,
+    `UITester`, `spcap`) : le surcoût fixe de `-vec` domine.
+- **Les faux positifs** sont deux petits programmes de 8 voies (`spat`, 0,87)
+  et `FFT` (0,89), à la limite de la bande.
+
+Contre `-vec`, le gain dépend donc plus de la présence de cycles que de leur
+largeur ou de leur régularité. Contre le meilleur mode de Faust, aucun
+critère de structure simple ne sépare les programmes : le mode mixte gagne
+plus de 25 % sur 15 programmes du corpus seulement. Un prochain énoncé
+devrait prédire le gain à partir du coût du modèle de la coupe, que le
+compilateur calcule déjà, plutôt qu'à partir d'un seuil de largeur.
+
 # Limites
 
 - **Temps de compilation.** Pour `fdn` à n = 128, `clang++` ne termine pas
@@ -488,9 +662,14 @@ La forme à mettre à l'épreuve dans la suite est donc la suivante :
   peu une moyenne géométrique sur 178 programmes.
 - **Une machine, un compilateur.** Les mesures sont faites sur une machine
   virtuelle à 4 cœurs AVX-512, avec `clang++` 18 seulement.
-- **Parcours choisi après coup.** Le gain retenu est celui du meilleur des
-  deux parcours. Avec la règle des bancs, il serait plus faible de 7,5 % sur
-  les bancs et de 11 % sur le corpus.
+- **Parcours choisi après coup.** Dans la première partie, le gain retenu
+  est celui du meilleur des deux parcours. Avec la règle des bancs, il
+  serait plus faible de 7,5 % sur les bancs et de 11 % sur le corpus. Le
+  mode mixte, qui choisit seul, perd 7 % et 3 %.
+- **Écarts non expliqués.** `fdn-2` en mode mixte, `modal` et `osc` à
+  n = 1024 par tuiles : des écarts d'un facteur 2 à 4 entre des codes
+  presque identiques, que l'on ne peut pas analyser sans compteurs
+  matériels sur cette machine virtuelle.
 
 # Conclusion
 
@@ -520,9 +699,22 @@ précise de programmes, non en général.**
    quand plusieurs récursions semblables s'exécutent côte à côte. Hors des
    cycles, mieux vaut laisser le compilateur C++ vectoriser selon le temps.
 
-La conséquence pratique est un mode mixte : calculer selon les voies les
-cycles larges et réguliers, selon le temps tout le reste. Il reprend ce que
-fait `-vec` et y ajoute ce que seul $V_{\mathrm{N}}$ permet. Le générateur en
-fait déjà une partie, boucle par boucle. Il lui manque le choix du parcours
-par cycle, le raccourci des lissages et la fusion des programmes étroits.
-L'hypothèse $(H_{10}')$ donne le critère à vérifier.
+5. **Le mode mixte choisit seul, mais ne change pas la réponse.** Il
+   calcule les cycles selon les voies et range le reste par une coupe
+   minimale d'un coût. Il fait presque aussi bien que le meilleur parcours
+   choisi après coup : 7 % de plus sur les bancs, 3 % sur le corpus. Sur le
+   corpus, il reste aussi rapide que `-vec` en moyenne et 27 % plus lent que
+   le meilleur mode de Faust.
+6. **L'hypothèse $(H_{10}')$ est réfutée.** « Cycles larges et réguliers »
+   désigne bien les programmes qui gagnent le plus. Mais ce critère manque
+   la plupart des gagnants : des récursions étroites, des cycles larges
+   irréguliers, de petits programmes. Hors des cycles, ranger comme le cycle
+   voisin vaut souvent mieux que le parcours selon le temps.
+
+Il reste à faire, dans l'ordre :
+
+- le raccourci des lissages, qui explique à lui seul les pertes sur un
+  tiers du corpus ;
+- un critère de gain fondé sur le coût du modèle de la coupe, plutôt que
+  sur la largeur ;
+- l'explication des écarts instables, avec des compteurs matériels.

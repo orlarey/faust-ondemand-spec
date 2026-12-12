@@ -1,0 +1,24 @@
+Protocole du test de (H10'), fixé avant les mesures du mode mixte (12 décembre 2026)
+
+Code de V_N mesuré : le mode mixte (-vsig-cpp-mixed), un seul code par programme, sans choix après coup.
+Gain : G = t(-vec) / t(mixte), rapports pris dans une même exécution.
+Prédicat P(programme) : il existe au moins une voie dans un cycle large et régulier, et les voies
+  des cycles larges et réguliers sont au moins la moitié des voies des cycles :
+  wr > 0 et wr >= 0,5 c, où wr/c/p est le triplet « lanes in wide regular cycles/in cycles/per sample »
+  de la ligne d'état. Un cycle est large et régulier si chacun de ses tableaux a au moins 8 voies et
+  si chaque opérande lu dans le cycle est une lecture directe (le même tableau, voie j pour voie j).
+Première clause : P  => G > 1,25 ; non P => G <= 1,25 (seuil du protocole de mesure).
+  Table de contingence 2 x 2 sur les bancs (60) et sur le corpus (178), séparément.
+  (H10') réfutée si, sur le corpus, plus de 10 % des programmes de chaque côté contredisent la
+  prédiction hors de la bande de bruit [0,9 ; 1,4] autour du seuil.
+Seconde clause (« hors des cycles, le parcours selon le temps est le meilleur ») : parmi les
+  programmes où le mode mixte met au moins un tableau hors cycle par échantillons, comparer
+  t(tuiles) / t(mixte) ; la clause est réfutée si ce rapport dépasse 1,25 pour plus de 10 % d'entre eux.
+Analyses secondaires : G contre le meilleur des trois modes de Faust ; perte du mode mixte par
+  rapport au meilleur des deux parcours précédents.
+
+Amendement (12 décembre 2026), avant toute mesure du corpus en mode mixte : après la mesure des
+60 bancs avec la seule coupe minimale (binaire de travail), une règle de latence est ajoutée au mode
+mixte : quand tous les cycles des tuiles ont moins de VL voies (8 en simple précision), le programme
+est calculé échantillon par échantillon (tuile de 1). Le prédicat P est calculé sur les cycles des
+tuiles, avant ce choix. Binaire du test : Source commit 620230f22. Le reste du protocole est inchangé.
