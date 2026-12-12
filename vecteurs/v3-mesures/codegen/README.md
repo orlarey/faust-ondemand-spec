@@ -21,6 +21,7 @@ Données brutes de `generation-code-v3.md`.
 | `bancs-mixte.tsv` | 60 bancs (n ≤ 256), six classes dont le mode mixte | binaire `620230f22`, `run-codegen.sh bench <liste>` |
 | `corpus-mixte.tsv` | les 178 programmes émis, six classes dont le mode mixte | binaire `620230f22`, `run-codegen.sh bench <liste des émis>` |
 | `protocole-H10p.txt` | le protocole du test de $(H_{10}')$, écrit avant la mesure du corpus, et son amendement | |
+| `correctif-reduction.tsv` | `modal-1024` et `osc-1024`, avant et après le correctif de la réduction par blocs (trois exécutions chacun) | `bench1.sh <banc> <dir> "-vsig-reg full,j,d -vsig-prim-ext"`, avec `FAUST=` le binaire `620230f22` pour « avant » ; le binaire d'après porte `Source commit: 620230f22-modified` et contient le correctif commité ensuite en b77aa6d (pour `osc-1024` et la tuile de 4, une version du correctif qui ne diffère qu'avec une tuile d'un échantillon, sans effet sur le code par tuiles) |
 
 Une ligne par programme, colonnes séparées par des tabulations :
 

@@ -340,7 +340,8 @@ la règle « par tuiles si la largeur moyenne des tableaux calculés à chaque
 plus que le meilleur des deux parcours. Elle se trompe nettement (plus de
 30 %) sur 8 bancs : au pire d'un facteur 2,7, sur `biquad` de n = 32 à 256,
 où le parcours par échantillons reste meilleur, et sur `modal` et `osc` à
-n = 1024, où le parcours par tuiles se dégrade. Le parcours par
+n = 1024, où le parcours par tuiles se dégrade. Cette dégradation venait
+d'un défaut de l'émetteur, corrigé depuis (voir les limites). Le parcours par
 échantillons seul coûterait 44 %, le parcours par tuiles seul 22 %. La règle
 est mise à l'épreuve sur le corpus, qui n'a pas servi à la trouver.
 
@@ -666,10 +667,36 @@ compilateur calcule déjà, plutôt qu'à partir d'un seuil de largeur.
   est celui du meilleur des deux parcours. Avec la règle des bancs, il
   serait plus faible de 7,5 % sur les bancs et de 11 % sur le corpus. Le
   mode mixte, qui choisit seul, perd 7 % et 3 %.
-- **Écarts non expliqués.** `fdn-2` en mode mixte, `modal` et `osc` à
-  n = 1024 par tuiles : des écarts d'un facteur 2 à 4 entre des codes
-  presque identiques, que l'on ne peut pas analyser sans compteurs
-  matériels sur cette machine virtuelle.
+- **Écarts analysés avec des compteurs matériels.** Cette machine
+  virtuelle n'a pas de compteurs. Une autre session de travail les a
+  relevés sur un Zen 5 (`perf stat`, `clang++` 21.1.8, les en-têtes émis
+  par le binaire `620230f22`), pour trois écarts d'un facteur 2 à 4 entre
+  des codes presque identiques.
+  - **`modal` et `osc` à n = 1024 par tuiles : un défaut de l'émetteur.**
+    Par tuiles, `osc-1024` exécutait 28 469 instructions par échantillon,
+    contre 1 693 à n = 512 : 17 fois plus pour 2 fois plus de voies. La
+    cause est la réduction des sommes de toutes les voies : elle travaillait
+    par blocs de 16 échantillons, mais la tuile choisie à n = 1024 n'en
+    compte que 8. Aucun bloc ne tenait dans la tuile, et chaque échantillon
+    passait par la boucle de reste, séquentielle sur les 1 024 opérandes, où
+    l'appel à `sin` reste scalaire. Le correctif (`faust-vectoriel`
+    b77aa6d) prend des blocs d'au plus une tuile. Il ne change le code
+    émis d'aucun des 60 bancs et de 5 programmes du corpus seulement
+    (`reverb_designer`, `graphicEqLab`, `parametricEqLab`, `fdnRev`,
+    `reverbDesigner`), tous vérifiés. Mesuré ici, dans une même série,
+    meilleur de trois, avant puis après : `modal-1024` par tuiles passe de
+    1 583 à 440 ns par échantillon, `osc-1024` de 4 266 à 892 ns ; par
+    échantillons, ils restent à 892 et 1 637 ns. Le tableau des bancs donne
+    les temps d'avant le correctif. Avec une tuile de 4, `modal-1024` prend
+    532 ns : réduire la tuile ne gagne rien, ce qui écarte un débordement
+    du cache L1 de données comme cause principale. Le mode mixte range ces
+    deux bancs par échantillons ; il est donc maintenant deux fois plus lent
+    que le parcours par tuiles, ce que son modèle de coût ne voit pas.
+  - **`fdn-2` en mode mixte : non expliqué.** 43 instructions par
+    échantillon contre 17 par tuiles, 4 % seulement des opérations venues
+    du décodeur, aucun défaut du cache L1 de données. Le surcoût est dans
+    le code lui-même, qui ne diffère que par la disposition d'un tableau
+    lu à travers des retards différents par voie. L'assembleur reste à lire.
 
 # Conclusion
 
@@ -717,4 +744,7 @@ Il reste à faire, dans l'ordre :
   tiers du corpus ;
 - un critère de gain fondé sur le coût du modèle de la coupe, plutôt que
   sur la largeur ;
-- l'explication des écarts instables, avec des compteurs matériels.
+- l'explication de `fdn-2` en mode mixte, le seul écart que les compteurs
+  matériels n'ont pas encore résolu ;
+- un modèle de coût du mode mixte qui voie le gain du parcours par tuiles
+  sur les sommes très larges (`modal`, `osc` à n = 1024).
