@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Classes vectorielles du graphe des signaux</title>
+<meta name="claude:search" content="Faust vectorisation V_N classes vectorielles graphe des signaux couleurs profondeur de signature régularisation">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  color-scheme: light dark;
+  --paper: light-dark(#ffffff, #10191e);
+  --ink: light-dark(#121212, #e9eef1);
+  --muted: light-dark(#5b6670, #9aa8b2);
+  --rule: light-dark(#d5dde2, #2a3a44);
+  --panel: light-dark(#e3ecf0, #18262e);
+  --red: light-dark(#e3120b, #ff5a4f);
+  --slate: light-dark(#2e6f8e, #7fb6d1);
+  --edge: light-dark(#9aa6ae, #4c5f6b);
+  --single: light-dark(#eef1f3, #22313a);
+  --singlestroke: light-dark(#b9c3c9, #3e515c);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 15px/1.5 Inter, "Helvetica Neue", system-ui, sans-serif;
+}
+main { max-width: 1180px; margin: 0 auto; padding: 28px 20px 40px; }
+.kicker { color: var(--red); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 6px; }
+h1 { font-family: "Source Serif 4", Georgia, serif; font-weight: 600; font-size: clamp(26px, 4vw, 38px); line-height: 1.12; margin: 0 0 10px; }
+.dek { font-size: 17px; color: var(--muted); max-width: 62ch; margin: 0 0 22px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; border-top: 2px solid var(--ink); padding: 12px 0 10px; }
+.group { display: flex; flex-wrap: wrap; gap: 4px; }
+.group button, .tools button {
+  font: inherit; font-size: 13px; color: var(--ink); background: transparent;
+  border: 1px solid var(--rule); border-radius: 3px; padding: 4px 10px; cursor: pointer;
+}
+.group button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.group button small { opacity: .7; font-size: 11px; margin-left: 4px; }
+.lab { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-right: 2px; }
+.tools { display: flex; gap: 4px; align-items: center; margin-left: auto; font-size: 13px; }
+.tools label { display: flex; gap: 5px; align-items: center; margin-right: 8px; cursor: pointer; }
+.code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--panel); padding: 6px 10px; border-radius: 3px; overflow-x: auto; white-space: pre; margin: 4px 0 10px; }
+.note { font-size: 14.5px; max-width: 80ch; margin: 0 0 10px; }
+.stats { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 14px; padding: 6px 0 10px; border-bottom: 1px solid var(--rule); }
+.stats b { font-family: "Source Serif 4", Georgia, serif; font-size: 22px; font-weight: 600; margin-right: 4px; }
+.stats span { color: var(--muted); }
+.stage { position: relative; border-bottom: 1px solid var(--rule); }
+svg#g { display: block; width: 100%; height: min(68vh, 640px); touch-action: none; cursor: grab; user-select: none; }
+svg#g.drag { cursor: grabbing; }
+.info { background: var(--panel); padding: 10px 14px; font-size: 14px; min-height: 64px; margin-top: 10px; border-radius: 3px; }
+.info h3 { margin: 0 0 4px; font-size: 15px; }
+.info .sw { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: -1px; margin-right: 5px; border: 1px solid var(--singlestroke); }
+.info .mix { color: var(--red); font-weight: 600; }
+.key { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px 26px; font-size: 13.5px; color: var(--muted); margin-top: 18px; }
+.key svg { vertical-align: middle; margin-right: 6px; }
+.key b { color: var(--ink); font-weight: 600; }
+footer { margin-top: 26px; font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 10px; }
+footer code { font-size: 12px; }
+/* graph */
+.e { fill: none; stroke: var(--edge); stroke-width: 1.1; }
+.e.mix { stroke: var(--red); stroke-dasharray: 4 3; stroke-width: 1.4; }
+.r { fill: none; stroke: var(--slate); stroke-dasharray: 2 4; stroke-width: 1.2; opacity: .7; }
+.n rect { stroke: var(--singlestroke); stroke-width: 1; }
+.n.wide rect { stroke: rgba(0,0,0,.35); }
+.n.lifted rect { stroke-dasharray: 3 2; stroke: var(--ink); stroke-width: 1.3; }
+.n.in rect { stroke: var(--ink); stroke-width: 1.6; }
+.n text { font: 12px Inter, system-ui, sans-serif; fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.n.wide text { fill: #121212; }
+.n.leaf text { font-size: 10.5px; }
+.n { cursor: pointer; }
+.o { font: 600 11px Inter, system-ui, sans-serif; fill: var(--red); dominant-baseline: central; }
+.ol { stroke: var(--red); stroke-width: 1.4; }
+svg.dim .n:not(.on) { opacity: .18; }
+svg.dim .e:not(.on), svg.dim .r:not(.on) { opacity: .08; }
+svg.dim .e.on { stroke-width: 2; }
+.n.on rect { stroke: var(--ink); stroke-width: 2; }
+@media (max-width: 560px) {
+  main { padding: 18px 12px 30px; }
+  .tools { margin-left: 0; }
+  svg#g { height: 60vh; }
+}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Vectorisation V_N · forme normale vectorielle</p>
+<h1>Les regroupements du vectoriseur, lus sur le graphe des signaux</h1>
+<p class="dek">Chaque nœud est un signal de la forme normale ; les nœuds de même couleur forment une classe, c’est-à-dire un seul calcul vectoriel dont ils sont les voies. Changez de réglage : le dessin reste en place, seules les couleurs bougent.</p>
+
+<div class="bar">
+  <span class="lab">Exemple</span><div class="group" id="exs"></div>
+</div>
+<div id="code"></div>
+<div class="bar" style="border-top-width:1px">
+  <span class="lab">Réglage</span><div class="group" id="sets"></div>
+  <div class="tools">
+    <label><input type="checkbox" id="consts"> constantes</label>
+    <button id="zin" aria-label="Zoom avant">+</button>
+    <button id="zout" aria-label="Zoom arrière">−</button>
+    <button id="fit">Ajuster</button>
+  </div>
+</div>
+<div class="stats" id="stats"></div>
+<div class="stage"><svg id="g" role="img" aria-label="Graphe des signaux coloré par classe vectorielle"></svg></div>
+<div class="info" id="info"></div>
+
+<div class="key">
+  <div><svg width="44" height="16"><rect x="1" y="2" width="20" height="12" rx="3" fill="hsl(200 70% 62%)" stroke="rgba(0,0,0,.35)"/><rect x="23" y="2" width="20" height="12" rx="3" fill="hsl(200 70% 62%)" stroke="rgba(0,0,0,.35)"/></svg><b>Même couleur</b> : même classe, calculée en une boucle sur les voies.</div>
+  <div><svg width="22" height="16"><rect x="1" y="2" width="20" height="12" rx="3" fill="var(--single)" stroke="var(--singlestroke)"/></svg><b>Gris</b> : classe à un seul membre, calcul scalaire.</div>
+  <div><svg width="40" height="16"><path d="M2 8 H38" class="e mix"/></svg><b>Arête rouge pointillée</b> : position d’argument mélangée ; les voies lisent des classes différentes (gather).</div>
+  <div><svg width="40" height="16"><path d="M2 12 C12 0 28 0 38 12" class="r"/></svg><b>Arc pointillé</b> : récursion, de la définition d’un groupe vers sa projection X<sub>g.i</sub>.</div>
+  <div><svg width="22" height="16"><rect x="1" y="2" width="20" height="12" rx="3" fill="var(--single)" stroke="var(--ink)" stroke-dasharray="3 2"/></svg><b>Contour pointillé</b> : nœud virtuel ajouté par la régularisation (1 × s, 0 + s).</div>
+  <div><svg width="52" height="16"><path d="M2 8 H22" class="ol"/><text x="25" y="8" class="o">out</text></svg><b>Rouge à droite</b> : sorties du programme.</div>
+</div>
+
+<footer id="foot"></footer>
+</main>
+<script>
+const D = /*DATA*/null;
+const XS = 112, YS = 34, NH = 22;
+const NS = "http://www.w3.org/2000/svg";
+const svg = document.getElementById("g");
+const st = { ex: 0, set: 1, consts: true, sel: null, vb: null };
+
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function h(tag, text, cls) { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+function hue(rep) { return (rep * 137.508) % 360; }
+function dark() {
+  const t = document.documentElement.dataset.theme;
+  return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+}
+function fill(cls, S) { return S.size[cls] > 1 ? `hsl(${hue(S.rep[cls]).toFixed(0)} ${dark() ? 55 : 70}% ${dark() ? 58 : 66}%)` : "var(--single)"; }
+
+function prepare(ex) {
+  if (ex.ready) return;
+  ex.node = {};
+  for (const [id, lab, kind, x, y] of ex.nodes) {
+    const leaf = kind === "Leaf" || kind === "Proj";
+    const w = Math.max(leaf ? 22 : 28, lab.length * (leaf ? 6.4 : 7.4) + 12);
+    ex.node[id] = { id, lab, kind, x: x * XS, y: y * YS, w, leaf };
+  }
+  for (const S of ex.settings) {
+    S.size = {}; S.rep = {}; S.members = {};
+    for (const id of S.present) {
+      const c = S.cls[id];
+      S.size[c] = (S.size[c] || 0) + 1;
+      if (!(c in S.rep) || id < S.rep[c]) S.rep[c] = id;
+      (S.members[c] = S.members[c] || []).push(id);
+    }
+    S.parents = {};
+    for (const id of S.present) for (const c of S.ch[id]) (S.parents[c] = S.parents[c] || []).push(+id);
+    S.liftedSet = new Set(S.lifted.map(Number));
+  }
+  ex.ready = true;
+}
+
+function isConst(n) { return n.kind === "Leaf" && /^-?[0-9.e+-]+$/.test(n.lab); }
+
+function render(keepView) {
+  const ex = D.examples[st.ex], S = ex.settings[st.set];
+  prepare(ex);
+  svg.textContent = "";
+  svg.classList.remove("dim");
+  const gE = el("g", {}, svg), gR = el("g", {}, svg), gN = el("g", {}, svg), gO = el("g", {}, svg);
+  const shown = id => { const n = ex.node[id]; return n && (st.consts || !isConst(n)); };
+  let minx = 1e9, maxx = -1e9, miny = 1e9, maxy = -1e9;
+  for (const id of S.present) {
+    if (!shown(id)) continue;
+    const n = ex.node[id];
+    minx = Math.min(minx, n.x - n.w / 2); maxx = Math.max(maxx, n.x + n.w / 2);
+    miny = Math.min(miny, n.y - NH); maxy = Math.max(maxy, n.y + NH);
+  }
+  // edges, child -> parent
+  for (const id of S.present) {
+    const n = ex.node[id], c = S.cls[id], mix = S.mixed[c] || [];
+    S.ch[id].forEach((k, p) => {
+      if (!shown(k) || !shown(id)) return;
+      const m = ex.node[k];
+      // through the dummies of the layout, if any : one lane per long edge
+      const pts = [[m.x + m.w / 2, m.y]];
+      for (const [lx, ly] of ex.routes[`${k}-${id}`] || []) pts.push([lx * XS - 14, ly * YS], [lx * XS + 14, ly * YS]);
+      pts.push([n.x - n.w / 2, n.y]);
+      for (const [, py] of pts) { miny = Math.min(miny, py - NH); maxy = Math.max(maxy, py + NH); }
+      let d = `M${pts[0][0]} ${pts[0][1]}`;
+      for (let i = 1; i < pts.length; i++) {
+        const [x1, y1] = pts[i - 1], [x2, y2] = pts[i], dx = Math.max(6, (x2 - x1) / 2);
+        d += y1 === y2 ? ` L${x2} ${y2}` : ` C${x1 + dx} ${y1} ${x2 - dx} ${y2} ${x2} ${y2}`;
+      }
+      el("path", { d,
+        class: "e" + (mix.includes(p) ? " mix" : ""), "data-c": c, "data-k": S.cls[k] }, gE);
+    });
+  }
+  // recursion: definition -> projection
+  for (const id of S.present) {
+    const n = ex.node[id];
+    if (n.kind !== "Proj" || !shown(id)) continue;
+    const [g, i] = n.lab.slice(1).split(".").map(Number);
+    const def = S.groups[g] && S.groups[g][i];
+    if (def == null || !shown(def)) continue;
+    const d = ex.node[def];
+    const top = Math.min(d.y, n.y) - 50 - Math.abs(d.x - n.x) * 0.08;
+    el("path", { d: `M${d.x} ${d.y - NH / 2} C${d.x} ${top} ${n.x} ${top} ${n.x} ${n.y - NH / 2}`,
+      class: "r", "data-c": S.cls[def], "data-k": S.cls[id] }, gR);
+    miny = Math.min(miny, top);
+  }
+  // nodes
+  for (const id of S.present) {
+    if (!shown(id)) continue;
+    const n = ex.node[id], c = S.cls[id];
+    const cl = ["n"];
+    if (S.size[c] > 1) cl.push("wide");
+    if (S.liftedSet.has(+id)) cl.push("lifted");
+    if (n.kind === "In") cl.push("in");
+    if (n.leaf) cl.push("leaf");
+    const g = el("g", { class: cl.join(" "), "data-c": c, "data-id": id, transform: `translate(${n.x} ${n.y})` }, gN);
+    el("rect", { x: -n.w / 2, y: -NH / 2, width: n.w, height: NH, rx: n.leaf ? 11 : 4, fill: fill(c, S) }, g);
+    el("text", {}, g).textContent = n.lab;
+    const t = el("title", {}, g); t.textContent = `n${id} · classe ${c}`;
+  }
+  S.outputs.forEach((o, k) => {
+    const n = ex.node[o];
+    if (!n) return;
+    const x = n.x + n.w / 2, y = n.y + (k > 0 && S.outputs.indexOf(o) < k ? 9 * k : 0);
+    el("line", { x1: x, y1: y, x2: x + 24, y2: y, class: "ol" }, gO);
+    el("text", { x: x + 28, y, class: "o" }, gO).textContent = "out" + k;
+    maxx = Math.max(maxx, x + 70);
+  });
+  const pad = 20;
+  ex.box = [minx - pad, miny - pad, maxx - minx + 2 * pad, maxy - miny + 2 * pad];
+  // the drawing area follows the shape of the graph, within [220 px, min(68 vh, 640 px)]
+  const wpx = svg.getBoundingClientRect().width;
+  svg.style.height = Math.round(Math.max(220, Math.min(0.68 * innerHeight, 640, wpx * ex.box[3] / ex.box[2] * 1.15))) + "px";
+  if (!keepView || !st.vb) fit(); else setVB();
+  stats(ex, S);
+  if (st.sel != null && S.cls[st.sel] != null) highlight(st.sel); else { st.sel = null; info(null); }
+}
+
+function stats(ex, S) {
+  const s = S.stats, box = document.getElementById("stats");
+  box.textContent = "";
+  const item = (v, t) => { const d = h("div"); d.appendChild(h("b", v)); d.appendChild(h("span", t)); box.appendChild(d); };
+  item(s.nodes, "nœuds");
+  item(s.classes, `classes, dont ${s.wide} de largeur ≥ 2`);
+  if (s.compress) item((+s.compress).toFixed(2), `C = L_scal / L_vec (${s.lscal} / ${s.lvec})`);
+  if (s.gathers) item(s.gathers, `gathers, dont ${s.perfect} parfaits`);
+}
+
+function highlight(id) {
+  const ex = D.examples[st.ex], S = ex.settings[st.set];
+  svg.querySelectorAll(".on").forEach(e => e.classList.remove("on"));
+  if (id == null) { svg.classList.remove("dim"); info(null); return; }
+  const c = S.cls[id];
+  svg.classList.add("dim");
+  svg.querySelectorAll(`[data-c="${c}"]`).forEach(e => e.classList.add("on"));
+  svg.querySelectorAll(`.n[data-c]`).forEach(e => {
+    const k = +e.dataset.id;
+    if ((S.parents[k] || []).some(p => S.cls[p] === c)) e.classList.add("on");
+  });
+  info(id);
+}
+
+function info(id) {
+  const box = document.getElementById("info");
+  box.textContent = "";
+  const ex = D.examples[st.ex], S = ex.settings[st.set];
+  if (id == null) {
+    const wide = Object.keys(S.size).filter(c => S.size[c] > 1).length;
+    box.appendChild(h("h3", `${ex.title} · ${S.label}`));
+    box.appendChild(h("div", `${wide} classes colorées sur ${Object.keys(S.size).length}. Survolez ou touchez un nœud pour isoler sa classe, ses opérandes et leurs classes ; touchez le fond pour revenir.`));
+    return;
+  }
+  const n = ex.node[id], c = S.cls[id], ms = S.members[c].slice().sort((a, b) => a - b);
+  const t = h("h3");
+  const sw = h("span", null, "sw"); sw.style.background = fill(c, S); t.appendChild(sw);
+  t.appendChild(document.createTextNode(`${n.lab} · classe ${c} · largeur ${ms.length}`));
+  box.appendChild(t);
+  box.appendChild(h("div", "Membres : " + ms.map(m => `${ex.node[m].lab} (n${m})`).join(", ")));
+  const ar = S.ch[id].length;
+  if (ar) {
+    const d = h("div");
+    const ac = ex.node[id].lab === "+" || ex.node[id].lab === "×";
+    d.appendChild(document.createTextNode(ac ? "Opérandes (collection) : " : "Arguments : "));
+    if (ac) {
+      const cs = new Set(); ms.forEach(m => S.ch[m].forEach(k => cs.add(S.cls[k])));
+      d.appendChild(document.createTextNode([...cs].map(k => "classe " + k).join(", ")));
+    } else {
+      for (let p = 0; p < ar; p++) {
+        const cs = [...new Set(ms.map(m => S.cls[S.ch[m][p]]))];
+        const reads = ms.map(m => ex.node[S.ch[m][p]].lab).join(", ");
+        const s = h("span", `p${p} lit ${reads} → ` + (cs.length > 1 ? `classes ${cs.join(", ")} (mélangée)` : `classe ${cs[0]}`), cs.length > 1 ? "mix" : null);
+        d.appendChild(s);
+        if (p < ar - 1) d.appendChild(document.createTextNode(" · "));
+      }
+    }
+    box.appendChild(d);
+  }
+  if (S.liftedSet.has(+id)) box.appendChild(h("div", "Nœud virtuel ajouté par la régularisation."));
+}
+
+// view
+function setVB() { svg.setAttribute("viewBox", st.vb.map(v => v.toFixed(1)).join(" ")); }
+function fit() {
+  const ex = D.examples[st.ex], b = ex.box, r = svg.getBoundingClientRect();
+  const ar = r.width / Math.max(1, r.height);
+  let [x, y, w, hh] = b;
+  if (w / hh > ar) { const nh = w / ar; y -= (nh - hh) / 2; hh = nh; } else { const nw = hh * ar; x -= (nw - w) / 2; w = nw; }
+  // never magnify small graphs beyond 1.6 screen pixels per unit
+  const k = r.width / w;
+  if (k > 1.6) { const nw = r.width / 1.6, nh = r.height / 1.6; x -= (nw - w) / 2; y -= (nh - hh) / 2; w = nw; hh = nh; }
+  st.vb = [x, y, w, hh]; setVB();
+}
+function zoom(f, cx, cy) {
+  const [x, y, w, hh] = st.vb;
+  if (cx == null) { cx = x + w / 2; cy = y + hh / 2; }
+  st.vb = [cx - (cx - x) * f, cy - (cy - y) * f, w * f, hh * f]; setVB();
+}
+function toUser(ev) {
+  const r = svg.getBoundingClientRect(), [x, y, w, hh] = st.vb;
+  return [x + (ev.clientX - r.left) / r.width * w, y + (ev.clientY - r.top) / r.height * hh];
+}
+svg.addEventListener("wheel", ev => { ev.preventDefault(); const [cx, cy] = toUser(ev); zoom(Math.exp(ev.deltaY * 0.0015), cx, cy); }, { passive: false });
+const ptrs = new Map(); let moved = false, pinch = null;
+svg.addEventListener("pointerdown", ev => {
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]); moved = false;
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch = Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  svg.setPointerCapture(ev.pointerId);
+});
+svg.addEventListener("pointermove", ev => {
+  if (!ptrs.has(ev.pointerId)) return;
+  const [px, py] = ptrs.get(ev.pointerId), r = svg.getBoundingClientRect();
+  if (ptrs.size === 2) {
+    ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+    const [a, b] = [...ptrs.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (pinch) { const [cx, cy] = toUser({ clientX: (a[0] + b[0]) / 2, clientY: (a[1] + b[1]) / 2 }); zoom(pinch / d, cx, cy); }
+    pinch = d; moved = true; return;
+  }
+  const dx = ev.clientX - px, dy = ev.clientY - py;
+  if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+  if (!moved) return;
+  svg.classList.add("drag");
+  st.vb[0] -= dx / r.width * st.vb[2]; st.vb[1] -= dy / r.height * st.vb[3]; setVB();
+  ptrs.set(ev.pointerId, [ev.clientX, ev.clientY]);
+});
+function up(ev) {
+  const wasTap = ptrs.size === 1 && !moved;
+  ptrs.delete(ev.pointerId); svg.classList.remove("drag"); if (ptrs.size < 2) pinch = null;
+  if (!wasTap) return;
+  const g = document.elementFromPoint(ev.clientX, ev.clientY);
+  const n = g && g.closest && g.closest(".n");
+  if (n) { const id = +n.dataset.id; st.sel = st.sel === id ? null : id; highlight(st.sel); }
+  else { st.sel = null; highlight(null); }
+}
+svg.addEventListener("pointerup", up);
+svg.addEventListener("pointercancel", ev => { ptrs.delete(ev.pointerId); pinch = null; });
+svg.addEventListener("pointerover", ev => {
+  if (ptrs.size || ev.pointerType !== "mouse") return;
+  const n = ev.target.closest && ev.target.closest(".n");
+  if (n) highlight(+n.dataset.id);
+});
+svg.addEventListener("pointerout", ev => {
+  if (ptrs.size || ev.pointerType !== "mouse") return;
+  const n = ev.target.closest && ev.target.closest(".n");
+  if (n && !(ev.relatedTarget && n.contains(ev.relatedTarget))) highlight(st.sel);
+});
+document.getElementById("zin").onclick = () => zoom(1 / 1.4);
+document.getElementById("zout").onclick = () => zoom(1.4);
+document.getElementById("fit").onclick = () => fit();
+const cb = document.getElementById("consts");
+cb.onchange = () => { st.consts = cb.checked; render(true); };
+
+function buttons() {
+  const exs = document.getElementById("exs"), sets = document.getElementById("sets");
+  exs.textContent = ""; sets.textContent = "";
+  D.examples.forEach((ex, i) => {
+    const b = h("button", ex.name); b.setAttribute("aria-pressed", i === st.ex);
+    b.onclick = () => { st.ex = i; st.sel = null; st.consts = ex.nodes.length < 150; cb.checked = st.consts; buttons(); render(false); };
+    exs.appendChild(b);
+  });
+  const ex = D.examples[st.ex];
+  ex.settings.forEach((S, i) => {
+    const b = h("button", S.label); b.setAttribute("aria-pressed", i === st.set);
+    b.appendChild(h("small", `${S.stats.classes} cl.`));
+    b.onclick = () => { st.set = i; buttons(); render(true); };
+    sets.appendChild(b);
+  });
+  const code = document.getElementById("code");
+  code.textContent = "";
+  if (ex.code) code.appendChild(h("div", ex.code, "code"));
+  if (ex.note) code.appendChild(h("p", ex.note, "note"));
+}
+
+const foot = document.getElementById("foot");
+foot.appendChild(h("div", `Exports : faust -vsig -vsig-d <d> -vsig-reg <none | full,j,d> -vsig-prim-ext -vsig-export, compilateur ${D.compiler}. Disposition en couches de gauche à droite : un opérateur est placé à sa hauteur, une entrée en colonne 0, une constante ou une projection juste avant son premier consommateur ; l’ordre vertical vient de balayages barycentriques. La couleur d’une classe dépend de son plus petit nœud : une classe inchangée garde sa couleur d’un réglage à l’autre.`));
+window.addEventListener("resize", () => render(true));
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => render(true));
+cb.checked = st.consts;
+buttons();
+render(false);
+</script>
+</body>
+</html>

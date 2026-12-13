@@ -1,0 +1,144 @@
+n 0 Prim SigAttach/2#0 -1 0 0 - : 1 2
+n 1 Leaf Const#0 -1 1 0 0 :
+n 2 Prim SigAttach/2#1 -1 2 0 - : 3 4
+n 3 In In#1 -1 3 0 0 :
+n 4 Prim SigVBargraph/1#1 -1 4 0 - : 5
+n 5 Prim SigDelay/2#1 -1 5 0 - : 6 1
+n 6 Proj Proj#1 -1 6 0 7/0 :
+n 7 Prim SigAttach/2#0 -1 0 0 - : 1 8
+n 8 Prim SigAttach/2#1 -1 2 0 - : 9 10
+n 9 In In#1 -1 3 0 1 :
+n 10 Prim SigVBargraph/1#1 -1 4 0 - : 11
+n 11 Prim SigDelay/2#1 -1 5 0 - : 12 1
+n 12 Proj Proj#1 -1 6 0 6/0 :
+n 13 Prim SigAttach/2#0 -1 0 0 - : 1 14
+n 14 Prim SigAttach/2#1 -1 2 0 - : 15 16
+n 15 In In#1 -1 3 0 2 :
+n 16 Prim SigVBargraph/1#1 -1 4 0 - : 17
+n 17 Prim SigDelay/2#1 -1 5 0 - : 18 1
+n 18 Proj Proj#1 -1 6 0 5/0 :
+n 19 Prim SigAttach/2#0 -1 0 0 - : 1 20
+n 20 Prim SigAttach/2#1 -1 2 0 - : 21 22
+n 21 In In#1 -1 3 0 3 :
+n 22 Prim SigVBargraph/1#1 -1 4 0 - : 23
+n 23 Prim SigDelay/2#1 -1 5 0 - : 24 1
+n 24 Proj Proj#1 -1 6 0 4/0 :
+n 25 Prim SigAttach/2#0 -1 0 0 - : 1 26
+n 26 Prim SigAttach/2#1 -1 2 0 - : 27 28
+n 27 In In#1 -1 3 0 4 :
+n 28 Prim SigVBargraph/1#1 -1 4 0 - : 29
+n 29 Prim SigDelay/2#1 -1 5 0 - : 30 1
+n 30 Proj Proj#1 -1 6 0 3/0 :
+n 31 Prim SigAttach/2#0 -1 0 0 - : 1 32
+n 32 Prim SigAttach/2#1 -1 2 0 - : 33 34
+n 33 In In#1 -1 3 0 5 :
+n 34 Prim SigVBargraph/1#1 -1 4 0 - : 35
+n 35 Prim SigDelay/2#1 -1 5 0 - : 36 1
+n 36 Proj Proj#1 -1 6 0 2/0 :
+n 37 Prim SigAttach/2#0 -1 0 0 - : 1 38
+n 38 Prim SigAttach/2#1 -1 2 0 - : 39 40
+n 39 In In#1 -1 3 0 6 :
+n 40 Prim SigVBargraph/1#1 -1 4 0 - : 41
+n 41 Prim SigDelay/2#1 -1 5 0 - : 42 1
+n 42 Proj Proj#1 -1 6 0 1/0 :
+n 43 Prim SigAttach/2#0 -1 0 0 - : 1 44
+n 44 Prim SigAttach/2#1 -1 2 0 - : 45 46
+n 45 In In#1 -1 3 0 7 :
+n 46 Prim SigVBargraph/1#1 -1 4 0 - : 47
+n 47 Prim SigDelay/2#1 -1 5 0 - : 48 1
+n 48 Proj Proj#1 -1 6 0 0/0 :
+n 49 Prim X/max/2#1 -1 7 0 - : 50 62
+n 50 AC AC+#1 0 8 0 - : 51 60
+n 51 Prim SigNeg/1#1 -1 9 0 - : 52
+n 52 Prim BinOp/3#1 3 10 0 - : 53 54
+n 53 Leaf Const#1 -1 11 0 80 :
+n 54 Prim X/min/2#1 -1 12 0 - : 55 56
+n 55 Leaf Const#1 -1 13 0 192000 :
+n 56 Prim X/max/2#1 -1 14 0 - : 57 58
+n 57 Leaf Const#1 -1 15 0 50 :
+n 58 Prim SigFloatCast/1#1 -1 16 0 - : 59
+n 59 Leaf Leaf/SigFConst#0 -1 17 0 - :
+n 60 Prim SigDelay/2#1 -1 18 0 - : 48 61
+n 61 Leaf Const#0 -1 19 0 1 :
+n 62 Prim X/min/2#1 -1 20 0 - : 63 64
+n 63 Leaf Const#1 -1 21 0 10 :
+n 64 AC ACx#1 2 22 0 - : 65 66
+n 65 Leaf Const#1 -1 23 0 20 :
+n 66 Prim X/log10/1#1 -1 24 0 - : 67
+n 67 Prim X/max/2#1 -1 25 0 - : 68 69
+n 68 Leaf Const#1 -1 26 0 1.175494351e-38 :
+n 69 Prim X/max/2#1 -1 27 0 - : 70 71
+n 70 Leaf Const#1 -1 28 0 0.00031622776601683794 :
+n 71 Prim X/abs/1#1 -1 29 0 - : 45
+n 72 Prim X/max/2#1 -1 7 0 - : 73 75
+n 73 AC AC+#1 0 8 0 - : 51 74
+n 74 Prim SigDelay/2#1 -1 18 0 - : 42 61
+n 75 Prim X/min/2#1 -1 20 0 - : 63 76
+n 76 AC ACx#1 2 22 0 - : 65 77
+n 77 Prim X/log10/1#1 -1 24 0 - : 78
+n 78 Prim X/max/2#1 -1 25 0 - : 68 79
+n 79 Prim X/max/2#1 -1 27 0 - : 70 80
+n 80 Prim X/abs/1#1 -1 29 0 - : 39
+n 81 Prim X/max/2#1 -1 7 0 - : 82 84
+n 82 AC AC+#1 0 8 0 - : 51 83
+n 83 Prim SigDelay/2#1 -1 18 0 - : 36 61
+n 84 Prim X/min/2#1 -1 20 0 - : 63 85
+n 85 AC ACx#1 2 22 0 - : 65 86
+n 86 Prim X/log10/1#1 -1 24 0 - : 87
+n 87 Prim X/max/2#1 -1 25 0 - : 68 88
+n 88 Prim X/max/2#1 -1 27 0 - : 70 89
+n 89 Prim X/abs/1#1 -1 29 0 - : 33
+n 90 Prim X/max/2#1 -1 7 0 - : 91 93
+n 91 AC AC+#1 0 8 0 - : 51 92
+n 92 Prim SigDelay/2#1 -1 18 0 - : 30 61
+n 93 Prim X/min/2#1 -1 20 0 - : 63 94
+n 94 AC ACx#1 2 22 0 - : 65 95
+n 95 Prim X/log10/1#1 -1 24 0 - : 96
+n 96 Prim X/max/2#1 -1 25 0 - : 68 97
+n 97 Prim X/max/2#1 -1 27 0 - : 70 98
+n 98 Prim X/abs/1#1 -1 29 0 - : 27
+n 99 Prim X/max/2#1 -1 7 0 - : 100 102
+n 100 AC AC+#1 0 8 0 - : 51 101
+n 101 Prim SigDelay/2#1 -1 18 0 - : 24 61
+n 102 Prim X/min/2#1 -1 20 0 - : 63 103
+n 103 AC ACx#1 2 22 0 - : 65 104
+n 104 Prim X/log10/1#1 -1 24 0 - : 105
+n 105 Prim X/max/2#1 -1 25 0 - : 68 106
+n 106 Prim X/max/2#1 -1 27 0 - : 70 107
+n 107 Prim X/abs/1#1 -1 29 0 - : 21
+n 108 Prim X/max/2#1 -1 7 0 - : 109 111
+n 109 AC AC+#1 0 8 0 - : 51 110
+n 110 Prim SigDelay/2#1 -1 18 0 - : 18 61
+n 111 Prim X/min/2#1 -1 20 0 - : 63 112
+n 112 AC ACx#1 2 22 0 - : 65 113
+n 113 Prim X/log10/1#1 -1 24 0 - : 114
+n 114 Prim X/max/2#1 -1 25 0 - : 68 115
+n 115 Prim X/max/2#1 -1 27 0 - : 70 116
+n 116 Prim X/abs/1#1 -1 29 0 - : 15
+n 117 Prim X/max/2#1 -1 7 0 - : 118 120
+n 118 AC AC+#1 0 8 0 - : 51 119
+n 119 Prim SigDelay/2#1 -1 18 0 - : 12 61
+n 120 Prim X/min/2#1 -1 20 0 - : 63 121
+n 121 AC ACx#1 2 22 0 - : 65 122
+n 122 Prim X/log10/1#1 -1 24 0 - : 123
+n 123 Prim X/max/2#1 -1 25 0 - : 68 124
+n 124 Prim X/max/2#1 -1 27 0 - : 70 125
+n 125 Prim X/abs/1#1 -1 29 0 - : 9
+n 126 Prim X/max/2#1 -1 7 0 - : 127 129
+n 127 AC AC+#1 0 8 0 - : 51 128
+n 128 Prim SigDelay/2#1 -1 18 0 - : 6 61
+n 129 Prim X/min/2#1 -1 20 0 - : 63 130
+n 130 AC ACx#1 2 22 0 - : 65 131
+n 131 Prim X/log10/1#1 -1 24 0 - : 132
+n 132 Prim X/max/2#1 -1 25 0 - : 68 133
+n 133 Prim X/max/2#1 -1 27 0 - : 70 134
+n 134 Prim X/abs/1#1 -1 29 0 - : 3
+g 0 : 49
+g 1 : 72
+g 2 : 81
+g 3 : 90
+g 4 : 99
+g 5 : 108
+g 6 : 117
+g 7 : 126
+o : 0 7 13 19 25 31 37 43

@@ -1,0 +1,11 @@
+n 0 Prim SigIIR/2#1 -1 0 0 - : 1 2
+n 1 In In#1 -1 1 0 0 :
+n 2 Leaf Const#1 -1 2 0 0.5 :
+n 3 Prim SigIIR/2#1 -1 3 0 - : 4 5
+n 4 Prim SigIIR/2#1 -1 4 0 - : 1 5
+n 5 Leaf Const#1 -1 5 0 0.59999999999999998 :
+n 6 Prim SigIIR/2#1 -1 3 0 - : 7 9
+n 7 Prim SigIIR/2#1 -1 4 0 - : 8 9
+n 8 Prim SigIIR/2#1 -1 6 0 - : 1 9
+n 9 Leaf Const#1 -1 5 0 0.69999999999999996 :
+o : 0 3 6
