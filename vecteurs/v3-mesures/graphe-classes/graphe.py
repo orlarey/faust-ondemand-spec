@@ -8,7 +8,10 @@ Input, for each example E and setting S : <exports>/E-S.txt, written by faust -v
     n <id> <kind> <key> <acop> <class> <lifted> <value|input|group/index|-> : <children>
     g <group> : <defs>
     o : <outputs>
-and <exports>/measures.tsv (one -vsig-tsv line per run) and <exports>/compiler.txt.
+and <exports>/measures.tsv (one -vsig-tsv line per run) and <exports>/compiler.txt ; and, for
+the fusion budgets B of the tile emitter, <exports>/E-S-bB.loops, written by -vsig-cpp-loops :
+    a <array> <class> <rate> <where> <why> <loops> : <member nodes>
+    r <array> : <reader arrays, -1 for an output>
 
 Regularization only appends nodes (lifted = 1) and rewires their consumers, so the node ids of
 an example are the same in every setting.  The layout is computed once per example, on the
@@ -220,6 +223,37 @@ def mixed_positions(nodes):
     return mixed
 
 
+BUDGETS = ["0", "8"]
+
+
+def parse_loops(path, groups, nodes):
+    """The arrays of the emitted code : for each node, its array ; for each array, where it is
+    computed, why it is stored, the loops that compute it and its readers.  A projection X_g.i
+    belongs to the array of the definition i of the group g."""
+    arr, info = {}, {}
+    with open(path) as f:
+        for line in f:
+            head, _, tail = line.partition(":")
+            w = head.split()
+            if not w or w[0] == "#":
+                continue
+            if w[0] == "a":
+                a = int(w[1])
+                info[a] = dict(cls=int(w[2]), rate=int(w[3]), where=w[4], why=w[5],
+                               loops=[] if w[6] == "-" else w[6].split(","), readers=[])
+                for m in tail.split():
+                    arr[int(m)] = a
+            elif w[0] == "r":
+                info[int(w[1])]["readers"] = [int(x) for x in tail.split()]
+    for n, v in nodes.items():
+        if v["kind"] == "Proj" and n not in arr:
+            g, i = (int(x) for x in v["value"].split("/"))
+            d = groups.get(g, [])
+            if i < len(d) and d[i] in arr:
+                arr[n] = arr[d[i]]
+    return dict(arr=arr, info=info)
+
+
 def measures(path):
     rows = {}
     with open(path) as f:
@@ -265,6 +299,8 @@ def main():
                 groups={g: ds for g, ds in groups.items()},
                 outputs=outputs,
                 mixed=mixed,
+                loops={b: parse_loops(os.path.join(src, "%s-%s-b%s.loops" % (name, tag, b)), groups, nodes)
+                       for b in BUDGETS},
                 stats=dict(nodes=len(nodes), classes=len(size),
                            wide=sum(1 for s in size.values() if s > 1),
                            lscal=m.get("lscal"), lvec=m.get("lvec"), compress=m.get("compress"),

@@ -35,9 +35,9 @@ Réglages : `-vsig-d 0, 1, 2, inf` avec `-vsig-reg none`, et `-vsig-d 1`
 avec `-vsig-reg full,j,d`.
 
 Exports du 13 décembre 2026, `exports/compiler.txt` :
-`Source commit: d12eeed37-modified`. Le binaire a été compilé depuis
-l'arbre de travail au contenu de 6bce67a ; `-vsig-export` et `-vsig-tsv`
-n'ont pas changé depuis d12eeed. Les 25 compilations ont réussi
+`Source commit: 9dc9bd841`. Les 25 graphes sont identiques, octet pour
+octet, à ceux de la première version de la page (binaire au contenu de
+6bce67a). Les 25 compilations et les 50 émissions C++ ont réussi
 (`exports/status.tsv`).
 
 | exemple | nœuds | classes d=0 | d=1 | d=1 rég. | d=2 | d=∞ |
@@ -96,6 +96,92 @@ réglage : chaque position d'opérateur y lit une seule classe. Leurs
 rassemblements portent sur l'ordre des voies, ou sur des opérandes de `+`
 et de `×`, qui forment des collections et ne sont pas marqués.
 
+## Boucles de l'émetteur par tuiles
+
+Le bouton « Boucles » superpose au graphe les boucles du code émis par
+`-vsig-cpp`, pour le budget de fusion 0 (émetteur par défaut) ou 8 (coût
+pondéré, 6bce67a). Les données viennent de `-vsig-cpp-loops`
+(`orlarey/faust-vectoriel` 9dc9bd8).
+
+Dans cet émetteur, un tableau par classe et par cadence est calculé à un
+de ces endroits :
+
+| endroit | `where` | boucle |
+| :--- | :--- | :--- |
+| hors des boucles d'échantillons (constantes, contrôles) | `slow` | aucune |
+| sa propre boucle de tuile : voies à l'extérieur, échantillons en SIMD | `tile` | `T<a>` |
+| une boucle sur les échantillons partagée par les tableaux d'un cycle | `sample` | `S<k>` |
+| substitué là où il est lu (un seul lecteur, sans ligne, expression simple) | `subst` | celle du lecteur |
+| substitué et recalculé à chaque lecture (budget > 0) | `recomp` | celles des lecteurs |
+
+La raison d'un tableau stocké est la première qui s'applique :
+`input` (entrée), `bysample`, `nofuse`, `line` (lu par un retard), `output`
+(sortie), `unread`, puis `shared` (plusieurs lecteurs, ou une voie lue
+deux fois), ou `notsimple` et `budget` quand le budget est positif.
+Un tableau d'un cycle est toujours stocké, avec la raison `cycle`.
+
+Sur la page :
+- un halo teinté entoure chaque nœud de la couleur de sa boucle ;
+- « couleur par boucle » échange les rôles : le remplissage prend la
+  couleur de la boucle, et le contour celle de la classe ;
+- une arête épaisse sort de sa boucle et passe par un tableau ; une
+  arête fine reste dans la boucle ; un pointillé fin lit une valeur lente ;
+- l'étiquette rouge, sous le premier membre d'un tableau stocké, donne la
+  raison.
+
+À d = 1, sans régularisation :
+
+| exemple | b | tableaux | boucles T + S | substitués | stockés (raisons) | arêtes : tableau / boucle / lente |
+| :--- | ---: | ---: | :--- | :--- | :--- | :--- |
+| banc | 0 et 8 | 8 | 2 + 2 | 1 | 2 cycle, 1 sortie, 1 entrée | 8 / 3 / 7 |
+| cascades | 0 et 8 | 7 | 1 + 4 | 0 | 4 cycle, 1 entrée | 6 / 0 / 6 |
+| dbmeter | 0 et 8 | 29 | 2 + 1 | 9 | 3 cycle, 1 sortie, 1 entrée | 24 / 96 / 72 |
+| DNN | 0 | 14 | 5 + 0 | 6 | 3 partage, 1 sortie, 1 entrée | 105 / 104 / 91 |
+| DNN | 8 | 14 | 5 + 0 | 6 | 2 non simple, 1 budget, 1 sortie, 1 entrée | 105 / 104 / 91 |
+| phaser | 0 | 226 | 16 + 3 | 27 | 69 cycle, 12 partage, 2 non simple, 1 sortie, 1 entrée | 148 / 344 / 374 |
+| phaser | 8 | 226 | 8 + 3 | 27 + 8 recalculés | 69 cycle, 4 budget, 2 non simple, 1 sortie, 1 entrée | 82 / 410 / 374 |
+
+Lecture :
+- **cascades.** Chaque classe d'IIR est un cycle et a sa propre boucle
+  sur les échantillons. Les quatre boucles se passent leurs valeurs par
+  des tableaux : aucune arête ne reste dans une boucle. Un code scalaire
+  calcule toute la cascade dans une seule boucle.
+- **banc.** Les produits × sont substitués dans la boucle de la somme
+  (`T0`). Les deux classes d'IIR (la bande 1 seule, les bandes 2 à 4) ont
+  chacune leur boucle sur les échantillons.
+- **phaser.** À b = 8, les huit tableaux partagés recalculés ramènent
+  les boucles de 19 à 11, et les arêtes par tableau de 148 à 82. Les 69
+  tableaux des deux groupes récursifs tiennent dans 3 boucles sur les
+  échantillons.
+- **DNN.** Le budget 8 ne recalcule rien : deux tableaux partagés sont
+  des expressions non simples, et le troisième dépasse le budget.
+
+### Corpus
+
+Mêmes réglages, 178 programmes de `orlarey/faust-vectoriel` (96 de
+`examples/`, 82 de `tests/`), ceux de la campagne de fusion ; la liste
+est `corpus.txt` :
+
+| budget | tableaux | lents | cycle | substitués | recalculés | partage | budget | entrée | sortie | non simple | ligne |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 0 | 29 939 | 15 404 | 6 473 | 5 640 | — | 1 634 | — | 219 | 206 | 187 | 176 |
+| 8 | 29 939 | 15 404 | 6 473 | 5 640 | 1 154 | — | 411 | 219 | 206 | 256 | 176 |
+
+Chaque tableau a au moins une boucle, et aucun substitué n'est lu dans
+deux boucles à b = 0. Les comptes à b = 8 sont ceux du diagnostic de la
+campagne de fusion (256 non simples, 206 sorties, 176 lignes, 219
+entrées).
+
+### Vérification de l'option
+
+`-vsig-cpp-loops` ne fait qu'écrire un fichier. Sur les 178 programmes,
+aux budgets 0 et 8, le C++ émis et les messages de `faust` sont
+identiques, octet pour octet, à ceux d'un binaire compilé depuis 6bce67a
+(712 fichiers comparés). La comparaison détecte un `+` remplacé par un
+`-` dans un des fichiers. Aucun test de sémantique ni Gate 1 (réponses
+impulsionnelles) n'a été lancé, puisque le code émis ne change pas.
+Machine : VM Xeon 2,30 GHz AVX-512, 4 cœurs ; clang++ 18.1.3.
+
 ## Reproduire
 
 ```sh
@@ -109,6 +195,8 @@ python3 graphe.py exports classes.html     # page autonome : page.html + donnée
 faust -I $ROOT/libraries -I <dossier du .dsp> -vsig -vsig-d <d> -vsig-reg <reg> \
       -vsig-prim-ext -vsig-export exports/<ex>-<réglage>.txt \
       -vsig-tsv exports/measures.tsv <dsp> -o /dev/null
+faust ... -vsig-prim-ext -vsig-cpp tmp.cpp -vsig-cpp-fuse-budget <0 | 8> \
+      -vsig-cpp-loops exports/<ex>-<réglage>-b<budget>.loops <dsp> -o /dev/null
 ```
 
 Le format de `-vsig-export` est décrit dans l'en-tête de `graphe.py`.

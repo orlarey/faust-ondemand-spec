@@ -1,0 +1,59 @@
+# tile 64 fuse 1 budget 0 mixed 0
+a 0 0 2 tile output T0 : 0 7 13 19 25 31 37 43
+a 1 1 0 slow slow - : 1
+a 2 2 2 subst - T0 : 2 8 14 20 26 32 38 44
+a 3 3 2 tile input T3 : 3 9 15 21 27 33 39 45
+a 4 4 2 subst - T0 : 4 10 16 22 28 34 40 46
+a 5 5 2 subst - T0 : 5 11 17 23 29 35 41 47
+a 6 7 2 sample cycle S7 : 49 72 81 90 99 108 117 126
+a 7 8 2 sample cycle S7 : 50 73 82 91 100 109 118 127
+a 8 9 0 slow slow - : 51
+a 9 10 0 slow slow - : 52
+a 10 11 0 slow slow - : 53
+a 11 12 0 slow slow - : 54
+a 12 13 0 slow slow - : 55
+a 13 14 0 slow slow - : 56
+a 14 15 0 slow slow - : 57
+a 15 16 0 slow slow - : 58
+a 16 17 0 slow slow - : 59
+a 17 18 2 sample cycle S7 : 60 74 83 92 101 110 119 128
+a 18 19 0 slow slow - : 61
+a 19 20 2 subst - S7 : 62 75 84 93 102 111 120 129
+a 20 21 0 slow slow - : 63
+a 21 22 2 subst - S7 : 64 76 85 94 103 112 121 130
+a 22 23 0 slow slow - : 65
+a 23 24 2 subst - S7 : 66 77 86 95 104 113 122 131
+a 24 25 2 subst - S7 : 67 78 87 96 105 114 123 132
+a 25 26 0 slow slow - : 68
+a 26 27 2 subst - S7 : 69 79 88 97 106 115 124 133
+a 27 28 0 slow slow - : 70
+a 28 29 2 subst - S7 : 71 80 89 98 107 116 125 134
+r 0 : -1
+r 1 : 0 5
+r 2 : 0
+r 3 : 2 28
+r 4 : 2
+r 5 : 4
+r 6 : 5 17
+r 7 : 6
+r 8 : 7
+r 9 : 8
+r 10 : 9
+r 11 : 9
+r 12 : 11
+r 13 : 11
+r 14 : 13
+r 15 : 13
+r 16 : 15
+r 17 : 7
+r 18 : 17
+r 19 : 6
+r 20 : 19
+r 21 : 19
+r 22 : 21
+r 23 : 21
+r 24 : 23
+r 25 : 24
+r 26 : 24
+r 27 : 26
+r 28 : 26

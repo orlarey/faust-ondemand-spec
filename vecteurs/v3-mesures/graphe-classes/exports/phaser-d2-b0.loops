@@ -1,0 +1,465 @@
+# tile 64 fuse 1 budget 0 mixed 0
+a 0 0 2 tile output T0 : 0 42
+a 1 1 1 slow slow - : 1
+a 2 2 1 slow slow - : 2
+a 3 3 1 slow slow - : 3
+a 4 4 1 slow slow - : 4
+a 5 5 0 slow slow - : 5
+a 6 6 2 subst - T0 : 6 43
+a 7 7 2 subst - T0 : 7 44
+a 8 8 1 slow slow - : 8
+a 9 9 1 slow slow - : 9
+a 10 10 0 slow slow - : 10
+a 11 11 1 slow slow - : 11
+a 12 12 0 slow slow - : 12
+a 13 13 1 slow slow - : 13
+a 14 14 0 slow slow - : 14
+a 15 15 1 slow slow - : 15
+a 16 16 1 slow slow - : 16
+a 17 17 1 slow slow - : 17
+a 18 18 0 slow slow - : 18
+a 19 19 1 slow slow - : 19
+a 20 20 1 slow slow - : 20
+a 21 21 0 slow slow - : 21
+a 22 22 1 slow slow - : 22
+a 23 23 1 slow slow - : 23
+a 24 24 1 slow slow - : 24
+a 25 25 1 slow slow - : 25
+a 26 26 1 slow slow - : 26
+a 27 27 1 slow slow - : 27
+a 28 28 1 slow slow - : 28
+a 29 29 1 slow slow - : 29
+a 30 30 0 slow slow - : 30 264
+a 31 31 2 tile shared T31 : 31 45
+a 32 32 2 tile input T32 : 32 46
+a 33 33 2 subst - T0 : 33 47
+a 34 34 1 slow slow - : 34
+a 35 35 1 slow slow - : 35
+a 36 36 1 slow slow - : 36
+a 37 37 1 slow slow - : 37
+a 38 38 1 slow slow - : 38
+a 39 39 2 subst - T0 : 39 48
+a 40 41 0 slow slow - : 41
+a 41 42 2 sample cycle S46 : 50 299
+a 42 42 2 sample cycle S46 : 156 341
+a 43 42 2 sample cycle S46 : 162 347
+a 44 42 2 sample cycle S46 : 202 383
+a 45 42 2 sample cycle S46 : 208 389
+a 46 42 2 sample cycle S46 : 245 425
+a 47 42 2 sample cycle S46 : 251 431
+a 48 42 2 sample cycle S46 : 289 467
+a 49 43 2 sample cycle S46 : 51 300
+a 50 43 2 sample cycle S46 : 163 348
+a 51 43 2 sample cycle S46 : 209 390
+a 52 43 2 sample cycle S46 : 252 432
+a 53 44 2 sample cycle S46 : 52 301
+a 54 44 2 sample cycle S46 : 164 349
+a 55 44 2 sample cycle S46 : 210 391
+a 56 44 2 sample cycle S46 : 253 433
+a 57 45 2 tile shared T57 : 53 165 211 254 302 350 392 434
+a 58 46 2 subst - T57 : 54 166 212 255 303 351 393 435
+a 59 47 2 subst - T57 : 55 167 213 256 304 352 394 436
+a 60 48 1 slow slow - : 56
+a 61 49 0 slow slow - : 57
+a 62 50 1 slow slow - : 58
+a 63 51 1 slow slow - : 59
+a 64 52 1 slow slow - : 60
+a 65 53 1 slow slow - : 61
+a 66 54 1 slow slow - : 62
+a 67 55 1 slow slow - : 63
+a 68 56 1 slow slow - : 64
+a 69 57 0 slow slow - : 65
+a 70 58 0 slow slow - : 66
+a 71 59 0 slow slow - : 67
+a 72 60 0 slow slow - : 68
+a 73 61 0 slow slow - : 69
+a 74 62 0 slow slow - : 70
+a 75 63 0 slow slow - : 71
+a 76 64 0 slow slow - : 72
+a 77 65 1 slow slow - : 73
+a 78 66 1 slow slow - : 74
+a 79 67 0 slow slow - : 75
+a 80 68 1 slow slow - : 76
+a 81 69 0 slow slow - : 77
+a 82 70 1 slow slow - : 78
+a 83 71 1 slow slow - : 79
+a 84 72 2 tile shared T84 : 80 168 214 257 305 353 395 437
+a 85 73 1 slow slow - : 81
+a 86 74 1 slow slow - : 82
+a 87 75 0 slow slow - : 83
+a 88 76 1 slow slow - : 84
+a 89 77 2 subst - T84 : 85 169 215 258 306 354 396 438
+a 90 78 2 subst - T84 : 86 170 216 259 307 355 397 439
+a 91 79 2 tile shared T91 : 87 171 217 260 308 356 398 440
+a 92 80 2 subst - T91 : 88 309
+a 93 81 0 slow slow - : 89
+a 94 82 2 subst - T91 : 90 310
+a 95 83 0 slow slow - : 91
+a 96 84 2 tile shared T96 : 92 311
+a 97 85 1 slow slow - : 93
+a 98 86 0 slow slow - : 94
+a 99 87 1 slow slow - : 95
+a 100 88 0 slow slow - : 96
+a 101 89 1 slow slow - : 97
+a 102 90 1 slow slow - : 98
+a 103 91 2 subst - T96 : 99 312
+a 104 92 1 slow slow - : 100
+a 105 93 1 slow slow - : 101
+a 106 94 1 slow slow - : 102
+a 107 95 1 slow slow - : 103
+a 108 96 1 slow slow - : 104
+a 109 97 0 slow slow - : 105
+a 110 98 1 slow slow - : 106
+a 111 99 1 slow slow - : 107
+a 112 100 2 tile notsimple T112 : 108 313
+a 113 101 2 subst - T112 : 109
+a 114 102 2 subst - T112 : 110
+a 115 103 2 subst - T112 : 111
+a 116 104 2 tile shared T116 : 112
+a 117 105 0 slow slow - : 113
+a 118 106 2 subst - T116 : 114
+a 119 107 2 subst - T116 : 115
+a 120 108 2 subst - T116 : 116
+a 121 110 0 slow slow - : 118
+a 122 111 2 tile shared T122 : 119 178 221 265 317 359 401 443
+a 123 112 0 slow slow - : 120
+a 124 113 2 subst - T122 : 121 179 222 266 318 360 402 444
+a 125 114 2 subst - T122 : 122 180 223 267 319 361 403 445
+a 126 115 2 subst - T122 : 123 181 224 268 320 362 404 446
+a 127 116 2 tile shared T127 : 124 182 225 269 321 363 405 447
+a 128 117 2 subst - T127 : 125 183 226 270 322 364 406 448
+a 129 118 2 sample cycle S46 : 126 323
+a 130 118 2 sample cycle S46 : 184 365
+a 131 118 2 sample cycle S46 : 227 407
+a 132 118 2 sample cycle S46 : 271 449
+a 133 119 2 sample cycle S46 : 127 324
+a 134 119 2 sample cycle S46 : 185 366
+a 135 119 2 sample cycle S46 : 228 408
+a 136 119 2 sample cycle S46 : 272 450
+a 137 120 2 tile shared T137 : 128 186 229 273 325 367 409 451
+a 138 121 2 subst - T137 : 129 187 230 274 326 368 410 452
+a 139 122 2 sample cycle S46 : 130 327
+a 140 122 2 sample cycle S46 : 188 369
+a 141 122 2 sample cycle S46 : 231 411
+a 142 122 2 sample cycle S46 : 275 453
+a 143 123 2 sample cycle S46 : 131 328
+a 144 124 1 slow slow - : 132
+a 145 125 1 slow slow - : 133
+a 146 126 1 slow slow - : 134
+a 147 127 2 sample cycle S46 : 135 329
+a 148 128 2 tile shared T148 : 136 330
+a 149 129 2 sample cycle S46 : 137 331
+a 150 130 1 slow slow - : 138
+a 151 131 0 slow slow - : 139
+a 152 132 1 slow slow - : 140
+a 153 133 0 slow slow - : 141
+a 154 134 1 slow slow - : 142
+a 155 135 2 sample cycle S46 : 143 332
+a 156 136 0 slow slow - : 144
+a 157 137 2 sample cycle S46 : 145 194 237 281 333 375 417 459
+a 158 138 2 subst - S46 : 146 195 238 282 334 376 418 460
+a 159 139 1 slow slow - : 147
+a 160 140 1 slow slow - : 148
+a 161 141 2 sample cycle S46 : 149 196 239 283 335 377 419 461
+a 162 143 2 sample cycle S46 : 151 198 241 285 337 379 421 463
+a 163 145 2 tile shared T163 : 153 200 243 287 339 381 423 465
+a 164 146 2 subst - T163 : 154 201 244 288 340 382 424 466
+a 165 147 0 slow slow - : 155
+a 166 148 2 sample cycle S46 : 157 342
+a 167 148 2 sample cycle S46 : 203 384
+a 168 148 2 sample cycle S46 : 246 426
+a 169 148 2 sample cycle S46 : 290 468
+a 170 149 2 sample cycle S46 : 158 343
+a 171 149 2 sample cycle S46 : 204 385
+a 172 149 2 sample cycle S46 : 247 427
+a 173 149 2 sample cycle S46 : 291 469
+a 174 150 2 sample cycle S46 : 159 205 248 292 344 386 428 470
+a 175 151 2 sample cycle S46 : 160 206 249 293 345 387 429 471
+a 176 152 2 sample cycle S46 : 161 207 250 294 346 388 430 472
+a 177 153 2 subst - T91 : 172 357
+a 178 154 2 subst - T91 : 173 358
+a 179 155 1 slow slow - : 174
+a 180 156 0 slow slow - : 175
+a 181 157 1 slow slow - : 176
+a 182 158 1 slow slow - : 177
+a 183 159 2 sample cycle S46 : 189 370
+a 184 159 2 sample cycle S46 : 232 412
+a 185 159 2 sample cycle S46 : 276 454
+a 186 160 2 sample cycle S46 : 190 371
+a 187 160 2 sample cycle S46 : 233 413
+a 188 160 2 sample cycle S46 : 277 455
+a 189 161 2 sample cycle S46 : 191 372
+a 190 161 2 sample cycle S46 : 234 414
+a 191 161 2 sample cycle S46 : 278 456
+a 192 161 2 sample cycle S46 : 296 474
+a 193 162 2 sample cycle S46 : 192 373
+a 194 162 2 sample cycle S46 : 235 415
+a 195 162 2 sample cycle S46 : 279 457
+a 196 162 2 sample cycle S46 : 297 475
+a 197 164 2 subst - T91 : 218 261 399 441
+a 198 165 2 subst - T91 : 219 262 400 442
+a 199 166 1 slow slow - : 220 263
+a 200 167 2 sample cycle S46 : 295 473
+a 201 168 2 subst - T112 : 314
+a 202 169 2 subst - T112 : 315
+a 203 170 2 subst - T112 : 316
+a 204 171 2 sample cycle S5 : 477
+a 205 172 2 tile shared T205 : 478
+a 206 173 2 subst - T205 : 479
+a 207 174 2 subst - T205 : 480
+a 208 175 2 sample cycle S5 : 481
+a 209 176 2 sample cycle S5 : 482
+a 210 177 1 slow slow - : 483
+a 211 178 1 slow slow - : 484
+a 212 179 1 slow slow - : 485
+a 213 180 0 slow slow - : 486
+a 214 181 1 slow slow - : 487
+a 215 182 1 slow slow - : 488
+a 216 183 1 slow slow - : 489
+a 217 184 1 slow slow - : 490
+a 218 185 1 slow slow - : 491
+a 219 186 2 sample cycle S5 : 492
+a 220 187 2 subst - S5 : 493
+a 221 188 2 sample cycle S3 : 494
+a 222 189 1 slow slow - : 495
+a 223 190 1 slow slow - : 496
+a 224 191 0 slow slow - : 497
+a 225 192 1 slow slow - : 498
+a 226 193 2 sample cycle S3 : 499
+a 227 195 0 slow slow - : 501
+a 228 196 0 slow slow - : 502
+a 229 197 2 sample cycle S3 : 503
+a 230 198 2 sample cycle S3 : 504
+a 231 199 0 slow slow - : 505
+r 0 : -1
+r 1 : 0 31
+r 2 : 1
+r 3 : 2
+r 4 : 3
+r 5 : 3 25 27 31 37 216
+r 6 : 0
+r 7 : 6
+r 8 : 7
+r 9 : 8 148
+r 10 : 9 15 77 217
+r 11 : 9
+r 12 : 11
+r 13 : 11
+r 14 : 13
+r 15 : 13
+r 16 : 15
+r 17 : 8
+r 18 : 17 28 95 124 138
+r 19 : 17 34
+r 20 : 19 34
+r 21 : 20 65 91 112 114 202
+r 22 : 20
+r 23 : 22
+r 24 : 23
+r 25 : 24
+r 26 : 25
+r 27 : 22
+r 28 : 27
+r 29 : 28
+r 30 : 22 63 82 89 127 145 146 170 171 172 173 175 199
+r 31 : 7 148
+r 32 : 0 31
+r 33 : 6
+r 34 : 33
+r 35 : 34
+r 36 : 35
+r 37 : 36
+r 38 : 37
+r 39 : 33
+r 40 : 39 120 193 194 195 196 204 229
+r 41 : 176 193
+r 42 : 161
+r 43 : 176 194
+r 44 : 161
+r 45 : 176 195
+r 46 : 161
+r 47 : 176 196
+r 48 : 161
+r 49 : 41
+r 50 : 43
+r 51 : 45
+r 52 : 47
+r 53 : 49 170
+r 54 : 50 171
+r 55 : 51 172
+r 56 : 52 173
+r 57 : 53 54 55 56 138 176
+r 58 : 57
+r 59 : 58
+r 60 : 59 125 158
+r 61 : 60 85 160 181
+r 62 : 60 163
+r 63 : 62
+r 64 : 63 88 144
+r 65 : 64 83
+r 66 : 65
+r 67 : 66
+r 68 : 67
+r 69 : 68
+r 70 : 69
+r 71 : 69 95
+r 72 : 71
+r 73 : 71
+r 74 : 73
+r 75 : 73
+r 76 : 75
+r 77 : 68
+r 78 : 77
+r 79 : 78 101
+r 80 : 78
+r 81 : 66
+r 82 : 62
+r 83 : 82 88 144
+r 84 : 59 158
+r 85 : 84 126 164
+r 86 : 85
+r 87 : 86 143 183 184 185
+r 88 : 86 146
+r 89 : 84
+r 90 : 89
+r 91 : 90 128
+r 92 : 91
+r 93 : 92 177 197
+r 94 : 92
+r 95 : 94 178 198 215
+r 96 : 94 178 198
+r 97 : 96 111
+r 98 : 97 105
+r 99 : 97 106
+r 100 : 99 107
+r 101 : 99
+r 102 : 101
+r 103 : 96
+r 104 : 103
+r 105 : 104
+r 106 : 105
+r 107 : 106
+r 108 : 107
+r 109 : 108
+r 110 : 108
+r 111 : 104
+r 112 : 103
+r 113 : 112
+r 114 : 113
+r 115 : 114
+r 116 : 115 203
+r 117 : 116
+r 118 : 116
+r 119 : 118
+r 120 : 119
+r 121 : 119
+r 122 : 58 133 134 135 136
+r 123 : 122 137
+r 124 : 122
+r 125 : 124
+r 126 : 125
+r 127 : 126 164
+r 128 : 127
+r 129 : 53
+r 130 : 54
+r 131 : 55
+r 132 : 56
+r 133 : 129
+r 134 : 130
+r 135 : 131
+r 136 : 132
+r 137 : 133 134 135 136
+r 138 : 137
+r 139 : 133
+r 140 : 134
+r 141 : 135
+r 142 : 136
+r 143 : 139
+r 144 : 143 160 183 184 185
+r 145 : 144
+r 146 : 145
+r 147 : 143
+r 148 : 147 186 187 188 200
+r 149 : 147 186 187 188 200
+r 150 : 149
+r 151 : 150
+r 152 : 150
+r 153 : 152
+r 154 : 152
+r 155 : 149
+r 156 : 155 161 162 205 207 219 226
+r 157 : 139 140 141 142
+r 158 : 157
+r 159 : 158
+r 160 : 159
+r 161 : 41 42 43 44 45 46 47 48 157
+r 162 : 129 130 131 132 174
+r 163 : 53 54 55 56
+r 164 : 163
+r 165 : 164
+r 166 : 42
+r 167 : 44
+r 168 : 46
+r 169 : 48
+r 170 : 166
+r 171 : 167
+r 172 : 168
+r 173 : 169
+r 174 : 162
+r 175 : 174
+r 176 : 175
+r 177 : 91
+r 178 : 177
+r 179 : 178 199
+r 180 : 179
+r 181 : 179
+r 182 : 181
+r 183 : 140
+r 184 : 141
+r 185 : 142
+r 186 : 183
+r 187 : 184
+r 188 : 185
+r 189 : 186 187 188 200
+r 190 : 187 188 200
+r 191 : 188 200
+r 192 : 200
+r 193 : 189
+r 194 : 190
+r 195 : 191
+r 196 : 192
+r 197 : 91
+r 198 : 197
+r 199 : 198
+r 200 : 39 155
+r 201 : 112
+r 202 : 201
+r 203 : 202
+r 204 : 120 219
+r 205 : 204 229
+r 206 : 205
+r 207 : 206
+r 208 : 204
+r 209 : 208
+r 210 : 209
+r 211 : 210
+r 212 : 211 225
+r 213 : 212
+r 214 : 212
+r 215 : 214
+r 216 : 215
+r 217 : 216
+r 218 : 217
+r 219 : 209
+r 220 : 209
+r 221 : 220 230
+r 222 : 221
+r 223 : 222
+r 224 : 223
+r 225 : 223
+r 226 : 221
+r 227 : 220
+r 228 : 208
+r 229 : 226
+r 230 : 229
+r 231 : 230

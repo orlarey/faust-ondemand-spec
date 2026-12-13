@@ -1,0 +1,17 @@
+# tile 64 fuse 1 budget 0 mixed 0
+a 0 0 2 tile output T0 : 0
+a 1 1 2 sample cycle S3 : 1
+a 2 2 2 tile input T2 : 2
+a 3 3 0 slow slow - : 3
+a 4 4 2 subst - T0 : 4 8 12
+a 5 5 0 slow slow - : 5 9 13
+a 6 6 2 sample cycle S1 : 6 10 14
+a 7 7 0 slow slow - : 7 11 15
+r 0 : -1
+r 1 : 0
+r 2 : 1 6
+r 3 : 1
+r 4 : 0
+r 5 : 4
+r 6 : 4
+r 7 : 6
