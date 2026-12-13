@@ -1,0 +1,6 @@
+programmes communs 244
+reglage	ok	classes	virtuels	wmean (moy. geo.)	voies isolees	w>=5	w>=9	w>=17	programmes identiques a A
+A (d=1, reg full,j,d)	244	40440	428	2.78	0.199	0.667	0.545	0.365	244
+B (d=inf, reg none)	244	94146	0	1.98	0.612	0.272	0.211	0.169	131
+C (d=inf, reg full,j,d)	244	94005	176	2.00	0.610	0.273	0.211	0.171	132
+D (d=1, reg none)	244	40591	0	2.76	0.201	0.665	0.542	0.363	183
