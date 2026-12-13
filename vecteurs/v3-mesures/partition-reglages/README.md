@@ -33,12 +33,16 @@ les classes de chaque tranche de largeur.
 
 Parts des 139 409 nœuds du corpus, pondérées par les membres :
 
-| réglage | classes | nœuds ajoutés | voies isolées | largeur ≥ 5 | ≥ 9 | ≥ 17 | programmes identiques à A |
+| réglage | classes | nœuds ajoutés | voies isolées | largeur ≥ 5 | ≥ 9 | ≥ 17 | programmes de mêmes nombre de classes et largeur moyenne que A |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | A : d = 1, `full,j,d` (défaut des mesures) | 40 440 | 428 | 19,9 % | 66,7 % | 54,5 % | 36,5 % | 244 |
 | B : d = ∞, `none` | 94 146 | 0 | 61,2 % | 27,2 % | 21,1 % | 16,9 % | 131 |
 | C : d = ∞, `full,j,d` | 94 005 | 176 | 61,0 % | 27,3 % | 21,1 % | 17,1 % | 132 |
 | D : d = 1, `none` | 40 591 | 0 | 20,1 % | 66,5 % | 54,2 % | 36,3 % | 183 |
+
+La dernière colonne ne compare pas les partitions elles-mêmes. Elle compte
+les programmes dont le nombre de classes et la largeur moyenne `wmean` sont
+ceux du réglage A (`synthese.py`, ligne 14).
 
 Lecture :
 
