@@ -1,0 +1,108 @@
+programs measured at every depth : 178 ; without a size at some depth : 66
+  no size : /home/user/faust-vectoriel/examples/generator/brightOrgan.dsp
+  no size : /home/user/faust-vectoriel/examples/generator/churchOrgan.dsp
+  no size : /home/user/faust-vectoriel/examples/generator/osc.dsp
+  no size : /home/user/faust-vectoriel/examples/generator/osci.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/autopan.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/drumkit.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/guitarix.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/inlooper.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/paradigma.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/sflooper.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/tester.dsp
+  no size : /home/user/faust-vectoriel/examples/misc/tester2.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/brass.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/flute.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp
+  no size : /home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp
+  no size : /home/user/faust-vectoriel/examples/reverb/greyhole.dsp
+  no size : /home/user/faust-vectoriel/examples/reverb/jprev.dsp
+  no size : /home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp
+  no size : /home/user/faust-vectoriel/examples/reverb/reverbTank.dsp
+  no size : /home/user/faust-vectoriel/examples/reverb/vital_rev.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp
+  no size : /home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp
+
+depth	sum_S_scal	sum_S_vec	S_scal/S_vec	sum_L_scal/sum_L_vec	programs_S_vec<S_scal	sum_loops
+d1	1312938	3347285	0.392	2.656	9	9387
+d2	1312938	3149999	0.417	2.713	10	9729
+d3	1312938	3193247	0.411	2.657	10	10198
+d4	1312938	3402458	0.386	2.552	10	10892
+dinf	1312938	3863193	0.340	1.452	9	17951
+
+rank correlations over the programs (Spearman), and fits without constant (R²)
+d1 : rho(C, S_scal/S_vec) = 0.273 ; rho(L_vec, S_vec) = 0.840 ; rho(loops, S_vec) = 0.813 ; rho(K, S_vec) = 0.793 ; rho(L_scal, S_scal) = 0.902
+     S_vec ~ 24.4 L_vec (R² 0.804) ; S_vec ~ 14.8 L_vec + 146.6 loops (R² 0.913) ; S_scal ~ 3.8 L_scal (R² 0.893)
+d2 : rho(C, S_scal/S_vec) = 0.301 ; rho(L_vec, S_vec) = 0.849 ; rho(loops, S_vec) = 0.817 ; rho(K, S_vec) = 0.811 ; rho(L_scal, S_scal) = 0.902
+     S_vec ~ 23.7 L_vec (R² 0.843) ; S_vec ~ 15.0 L_vec + 119.2 loops (R² 0.924) ; S_scal ~ 3.8 L_scal (R² 0.893)
+d3 : rho(C, S_scal/S_vec) = 0.308 ; rho(L_vec, S_vec) = 0.844 ; rho(loops, S_vec) = 0.818 ; rho(K, S_vec) = 0.815 ; rho(L_scal, S_scal) = 0.902
+     S_vec ~ 23.8 L_vec (R² 0.846) ; S_vec ~ 15.5 L_vec + 113.0 loops (R² 0.920) ; S_scal ~ 3.8 L_scal (R² 0.893)
+d4 : rho(C, S_scal/S_vec) = 0.279 ; rho(L_vec, S_vec) = 0.843 ; rho(loops, S_vec) = 0.819 ; rho(K, S_vec) = 0.816 ; rho(L_scal, S_scal) = 0.902
+     S_vec ~ 25.4 L_vec (R² 0.855) ; S_vec ~ 16.1 L_vec + 121.8 loops (R² 0.933) ; S_scal ~ 3.8 L_scal (R² 0.893)
+dinf : rho(C, S_scal/S_vec) = 0.242 ; rho(L_vec, S_vec) = 0.844 ; rho(loops, S_vec) = 0.825 ; rho(K, S_vec) = 0.820 ; rho(L_scal, S_scal) = 0.902
+     S_vec ~ 15.3 L_vec (R² 0.890) ; S_vec ~ 9.0 L_vec + 79.8 loops (R² 0.939) ; S_scal ~ 3.8 L_scal (R² 0.893)
+
+pairs of depths of one program where L_vec and S_vec both differ : 569 ; same order : 369 ; opposite order : 200
+
+d1 : S_scal/S_vec by bands of C
+band	programs	median_S_scal/S_vec	max	S_vec<S_scal
+C = 1	55	0.26	0.84	0
+1.0001 <= C < 1.5	47	0.27	0.80	0
+1.5 <= C < 2.5	27	0.30	1.22	2
+2.5 <= C < 4	19	0.41	1.39	1
+4 <= C < 8	25	0.46	2.19	3
+C >= 8	5	1.44	1.97	3
+
+d1 : programs whose compute() is smaller with the classes
+  quadEcho.dsp	C 1.74	S_scal 4010	S_vec 3300	loops 3
+  matrix.dsp	C 34.88	S_scal 8618	S_vec 4383	loops 3
+  midiTester.dsp	C 4.76	S_scal 916	S_vec 439	loops 2
+  spat.dsp	C 5.00	S_scal 4634	S_vec 4562	loops 3
+  spcap.dsp	C 4.55	S_scal 18781	S_vec 8571	loops 2
+  bells.dsp	C 8.20	S_scal 57389	S_vec 39915	loops 12
+  matrix.dsp	C 34.88	S_scal 8618	S_vec 4383	loops 3
+  midi_tester.dsp	C 3.25	S_scal 394	S_vec 283	loops 0
+  quadecho.dsp	C 1.77	S_scal 4020	S_vec 3284	loops 3

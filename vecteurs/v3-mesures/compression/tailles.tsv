@@ -1,0 +1,1220 @@
+/home/user/faust-vectoriel/examples/ambisonics/fourSourcesToOcto.dsp	d1	16579	47167	90
+/home/user/faust-vectoriel/examples/ambisonics/fourSourcesToOcto.dsp	d2	16579	40566	105
+/home/user/faust-vectoriel/examples/ambisonics/fourSourcesToOcto.dsp	d3	16579	42855	116
+/home/user/faust-vectoriel/examples/ambisonics/fourSourcesToOcto.dsp	d4	16579	54677	121
+/home/user/faust-vectoriel/examples/ambisonics/fourSourcesToOcto.dsp	dinf	16579	38294	135
+/home/user/faust-vectoriel/examples/ambisonics/oneSourceToStereo.dsp	d1	5379	35749	52
+/home/user/faust-vectoriel/examples/ambisonics/oneSourceToStereo.dsp	d2	5379	41404	68
+/home/user/faust-vectoriel/examples/ambisonics/oneSourceToStereo.dsp	d3	5379	43597	105
+/home/user/faust-vectoriel/examples/ambisonics/oneSourceToStereo.dsp	d4	5379	29500	159
+/home/user/faust-vectoriel/examples/ambisonics/oneSourceToStereo.dsp	dinf	5379	34373	170
+/home/user/faust-vectoriel/examples/analysis/FFT.dsp	d1	5511	70551	33
+/home/user/faust-vectoriel/examples/analysis/FFT.dsp	d2	5511	29982	37
+/home/user/faust-vectoriel/examples/analysis/FFT.dsp	d3	5511	23021	43
+/home/user/faust-vectoriel/examples/analysis/FFT.dsp	d4	5511	23021	44
+/home/user/faust-vectoriel/examples/analysis/FFT.dsp	dinf	5511	7869	53
+/home/user/faust-vectoriel/examples/analysis/dbmeter.dsp	d1	1480	4418	12
+/home/user/faust-vectoriel/examples/analysis/dbmeter.dsp	d2	1480	4418	12
+/home/user/faust-vectoriel/examples/analysis/dbmeter.dsp	d3	1480	4418	12
+/home/user/faust-vectoriel/examples/analysis/dbmeter.dsp	d4	1480	4418	12
+/home/user/faust-vectoriel/examples/analysis/dbmeter.dsp	dinf	1480	4418	12
+/home/user/faust-vectoriel/examples/analysis/spectralLevel.dsp	d1	11886	56099	73
+/home/user/faust-vectoriel/examples/analysis/spectralLevel.dsp	d2	11886	52643	74
+/home/user/faust-vectoriel/examples/analysis/spectralLevel.dsp	d3	11886	57987	79
+/home/user/faust-vectoriel/examples/analysis/spectralLevel.dsp	d4	11886	55161	85
+/home/user/faust-vectoriel/examples/analysis/spectralLevel.dsp	dinf	11886	80220	409
+/home/user/faust-vectoriel/examples/analysis/spectralTiltLab.dsp	d1	45078	132489	348
+/home/user/faust-vectoriel/examples/analysis/spectralTiltLab.dsp	d2	45078	112114	360
+/home/user/faust-vectoriel/examples/analysis/spectralTiltLab.dsp	d3	45078	118030	375
+/home/user/faust-vectoriel/examples/analysis/spectralTiltLab.dsp	d4	45078	131327	398
+/home/user/faust-vectoriel/examples/analysis/spectralTiltLab.dsp	dinf	45078	146648	907
+/home/user/faust-vectoriel/examples/analysis/vumeter.dsp	d1	311	808	10
+/home/user/faust-vectoriel/examples/analysis/vumeter.dsp	d2	311	808	10
+/home/user/faust-vectoriel/examples/analysis/vumeter.dsp	d3	311	808	10
+/home/user/faust-vectoriel/examples/analysis/vumeter.dsp	d4	311	808	10
+/home/user/faust-vectoriel/examples/analysis/vumeter.dsp	dinf	311	808	10
+/home/user/faust-vectoriel/examples/delayEcho/echo.dsp	d1	828	1243	3
+/home/user/faust-vectoriel/examples/delayEcho/echo.dsp	d2	828	1243	3
+/home/user/faust-vectoriel/examples/delayEcho/echo.dsp	d3	828	1243	3
+/home/user/faust-vectoriel/examples/delayEcho/echo.dsp	d4	828	1243	3
+/home/user/faust-vectoriel/examples/delayEcho/echo.dsp	dinf	828	1243	3
+/home/user/faust-vectoriel/examples/delayEcho/quadEcho.dsp	d1	4010	3300	3
+/home/user/faust-vectoriel/examples/delayEcho/quadEcho.dsp	d2	4010	3300	3
+/home/user/faust-vectoriel/examples/delayEcho/quadEcho.dsp	d3	4010	3300	3
+/home/user/faust-vectoriel/examples/delayEcho/quadEcho.dsp	d4	4010	3300	3
+/home/user/faust-vectoriel/examples/delayEcho/quadEcho.dsp	dinf	4010	3300	3
+/home/user/faust-vectoriel/examples/delayEcho/smoothDelay.dsp	d1	707	3906	13
+/home/user/faust-vectoriel/examples/delayEcho/smoothDelay.dsp	d2	707	4203	13
+/home/user/faust-vectoriel/examples/delayEcho/smoothDelay.dsp	d3	707	4203	13
+/home/user/faust-vectoriel/examples/delayEcho/smoothDelay.dsp	d4	707	4203	13
+/home/user/faust-vectoriel/examples/delayEcho/smoothDelay.dsp	dinf	707	4203	13
+/home/user/faust-vectoriel/examples/delayEcho/stereoEcho.dsp	d1	1670	2233	3
+/home/user/faust-vectoriel/examples/delayEcho/stereoEcho.dsp	d2	1670	2233	3
+/home/user/faust-vectoriel/examples/delayEcho/stereoEcho.dsp	d3	1670	2233	3
+/home/user/faust-vectoriel/examples/delayEcho/stereoEcho.dsp	d4	1670	2233	3
+/home/user/faust-vectoriel/examples/delayEcho/stereoEcho.dsp	dinf	1670	2233	3
+/home/user/faust-vectoriel/examples/delayEcho/tapiir.dsp	d1	3438	8411	8
+/home/user/faust-vectoriel/examples/delayEcho/tapiir.dsp	d2	3438	8411	8
+/home/user/faust-vectoriel/examples/delayEcho/tapiir.dsp	d3	3438	8411	8
+/home/user/faust-vectoriel/examples/delayEcho/tapiir.dsp	d4	3438	8411	8
+/home/user/faust-vectoriel/examples/delayEcho/tapiir.dsp	dinf	3438	8411	8
+/home/user/faust-vectoriel/examples/dynamic/compressor.dsp	d1	883	4683	32
+/home/user/faust-vectoriel/examples/dynamic/compressor.dsp	d2	883	4898	34
+/home/user/faust-vectoriel/examples/dynamic/compressor.dsp	d3	883	4898	34
+/home/user/faust-vectoriel/examples/dynamic/compressor.dsp	d4	883	4898	34
+/home/user/faust-vectoriel/examples/dynamic/compressor.dsp	dinf	883	4898	34
+/home/user/faust-vectoriel/examples/dynamic/distortion.dsp	d1	1394	3318	19
+/home/user/faust-vectoriel/examples/dynamic/distortion.dsp	d2	1394	3318	19
+/home/user/faust-vectoriel/examples/dynamic/distortion.dsp	d3	1394	3318	19
+/home/user/faust-vectoriel/examples/dynamic/distortion.dsp	d4	1394	3318	19
+/home/user/faust-vectoriel/examples/dynamic/distortion.dsp	dinf	1394	3318	19
+/home/user/faust-vectoriel/examples/dynamic/gateCompressor.dsp	d1	41023	129569	350
+/home/user/faust-vectoriel/examples/dynamic/gateCompressor.dsp	d2	41023	114929	364
+/home/user/faust-vectoriel/examples/dynamic/gateCompressor.dsp	d3	41023	113778	379
+/home/user/faust-vectoriel/examples/dynamic/gateCompressor.dsp	d4	41023	132132	406
+/home/user/faust-vectoriel/examples/dynamic/gateCompressor.dsp	dinf	41023	142504	915
+/home/user/faust-vectoriel/examples/dynamic/noiseGate.dsp	d1	919	7914	43
+/home/user/faust-vectoriel/examples/dynamic/noiseGate.dsp	d2	919	8062	45
+/home/user/faust-vectoriel/examples/dynamic/noiseGate.dsp	d3	919	8062	45
+/home/user/faust-vectoriel/examples/dynamic/noiseGate.dsp	d4	919	8062	45
+/home/user/faust-vectoriel/examples/dynamic/noiseGate.dsp	dinf	919	8062	45
+/home/user/faust-vectoriel/examples/dynamic/volume.dsp	d1	747	1152	3
+/home/user/faust-vectoriel/examples/dynamic/volume.dsp	d2	747	1152	3
+/home/user/faust-vectoriel/examples/dynamic/volume.dsp	d3	747	1152	3
+/home/user/faust-vectoriel/examples/dynamic/volume.dsp	d4	747	1152	3
+/home/user/faust-vectoriel/examples/dynamic/volume.dsp	dinf	747	1152	3
+/home/user/faust-vectoriel/examples/filtering/APF.dsp	d1	422	1917	3
+/home/user/faust-vectoriel/examples/filtering/APF.dsp	d2	422	1917	3
+/home/user/faust-vectoriel/examples/filtering/APF.dsp	d3	422	1917	3
+/home/user/faust-vectoriel/examples/filtering/APF.dsp	d4	422	1917	3
+/home/user/faust-vectoriel/examples/filtering/APF.dsp	dinf	422	1917	3
+/home/user/faust-vectoriel/examples/filtering/BPF.dsp	d1	432	1933	3
+/home/user/faust-vectoriel/examples/filtering/BPF.dsp	d2	432	1933	3
+/home/user/faust-vectoriel/examples/filtering/BPF.dsp	d3	432	1933	3
+/home/user/faust-vectoriel/examples/filtering/BPF.dsp	d4	432	1933	3
+/home/user/faust-vectoriel/examples/filtering/BPF.dsp	dinf	432	1933	3
+/home/user/faust-vectoriel/examples/filtering/DNN.dsp	d1	5093	7139	11
+/home/user/faust-vectoriel/examples/filtering/DNN.dsp	d2	5093	7992	16
+/home/user/faust-vectoriel/examples/filtering/DNN.dsp	d3	5093	7412	17
+/home/user/faust-vectoriel/examples/filtering/DNN.dsp	d4	5093	7412	17
+/home/user/faust-vectoriel/examples/filtering/DNN.dsp	dinf	5093	7412	17
+/home/user/faust-vectoriel/examples/filtering/HPF.dsp	d1	466	1938	3
+/home/user/faust-vectoriel/examples/filtering/HPF.dsp	d2	466	1938	3
+/home/user/faust-vectoriel/examples/filtering/HPF.dsp	d3	466	1938	3
+/home/user/faust-vectoriel/examples/filtering/HPF.dsp	d4	466	1938	3
+/home/user/faust-vectoriel/examples/filtering/HPF.dsp	dinf	466	1938	3
+/home/user/faust-vectoriel/examples/filtering/LPF.dsp	d1	450	1922	3
+/home/user/faust-vectoriel/examples/filtering/LPF.dsp	d2	450	1922	3
+/home/user/faust-vectoriel/examples/filtering/LPF.dsp	d3	450	1922	3
+/home/user/faust-vectoriel/examples/filtering/LPF.dsp	d4	450	1922	3
+/home/user/faust-vectoriel/examples/filtering/LPF.dsp	dinf	450	1922	3
+/home/user/faust-vectoriel/examples/filtering/bandFilter.dsp	d1	462	1746	3
+/home/user/faust-vectoriel/examples/filtering/bandFilter.dsp	d2	462	1746	3
+/home/user/faust-vectoriel/examples/filtering/bandFilter.dsp	d3	462	1746	3
+/home/user/faust-vectoriel/examples/filtering/bandFilter.dsp	d4	462	1746	3
+/home/user/faust-vectoriel/examples/filtering/bandFilter.dsp	dinf	462	1746	3
+/home/user/faust-vectoriel/examples/filtering/cryBaby.dsp	d1	1433	5886	34
+/home/user/faust-vectoriel/examples/filtering/cryBaby.dsp	d2	1433	6135	32
+/home/user/faust-vectoriel/examples/filtering/cryBaby.dsp	d3	1433	5763	35
+/home/user/faust-vectoriel/examples/filtering/cryBaby.dsp	d4	1433	5850	35
+/home/user/faust-vectoriel/examples/filtering/cryBaby.dsp	dinf	1433	5850	35
+/home/user/faust-vectoriel/examples/filtering/diodeLadder.dsp	d1	3005	10888	69
+/home/user/faust-vectoriel/examples/filtering/diodeLadder.dsp	d2	3005	8993	71
+/home/user/faust-vectoriel/examples/filtering/diodeLadder.dsp	d3	3005	7598	71
+/home/user/faust-vectoriel/examples/filtering/diodeLadder.dsp	d4	3005	7598	71
+/home/user/faust-vectoriel/examples/filtering/diodeLadder.dsp	dinf	3005	7598	71
+/home/user/faust-vectoriel/examples/filtering/filterBank.dsp	d1	26086	62735	199
+/home/user/faust-vectoriel/examples/filtering/filterBank.dsp	d2	26086	80594	222
+/home/user/faust-vectoriel/examples/filtering/filterBank.dsp	d3	26086	89831	236
+/home/user/faust-vectoriel/examples/filtering/filterBank.dsp	d4	26086	120799	252
+/home/user/faust-vectoriel/examples/filtering/filterBank.dsp	dinf	26086	122002	326
+/home/user/faust-vectoriel/examples/filtering/graphicEqLab.dsp	d1	65291	156493	474
+/home/user/faust-vectoriel/examples/filtering/graphicEqLab.dsp	d2	65291	148741	509
+/home/user/faust-vectoriel/examples/filtering/graphicEqLab.dsp	d3	65291	161455	538
+/home/user/faust-vectoriel/examples/filtering/graphicEqLab.dsp	d4	65291	201521	577
+/home/user/faust-vectoriel/examples/filtering/graphicEqLab.dsp	dinf	65291	215744	1160
+/home/user/faust-vectoriel/examples/filtering/highShelf.dsp	d1	610	2274	3
+/home/user/faust-vectoriel/examples/filtering/highShelf.dsp	d2	610	2274	3
+/home/user/faust-vectoriel/examples/filtering/highShelf.dsp	d3	610	2274	3
+/home/user/faust-vectoriel/examples/filtering/highShelf.dsp	d4	610	2274	3
+/home/user/faust-vectoriel/examples/filtering/highShelf.dsp	dinf	610	2274	3
+/home/user/faust-vectoriel/examples/filtering/korg35HPF.dsp	d1	1577	5235	37
+/home/user/faust-vectoriel/examples/filtering/korg35HPF.dsp	d2	1577	5235	37
+/home/user/faust-vectoriel/examples/filtering/korg35HPF.dsp	d3	1577	5235	37
+/home/user/faust-vectoriel/examples/filtering/korg35HPF.dsp	d4	1577	5235	37
+/home/user/faust-vectoriel/examples/filtering/korg35HPF.dsp	dinf	1577	5235	37
+/home/user/faust-vectoriel/examples/filtering/korg35LPF.dsp	d1	1577	5112	40
+/home/user/faust-vectoriel/examples/filtering/korg35LPF.dsp	d2	1577	5112	40
+/home/user/faust-vectoriel/examples/filtering/korg35LPF.dsp	d3	1577	5112	40
+/home/user/faust-vectoriel/examples/filtering/korg35LPF.dsp	d4	1577	5112	40
+/home/user/faust-vectoriel/examples/filtering/korg35LPF.dsp	dinf	1577	5112	40
+/home/user/faust-vectoriel/examples/filtering/lfBoost.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lfBoost.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lfBoost.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lfBoost.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lfBoost.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowBoost.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowBoost.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowBoost.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowBoost.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowBoost.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowCut.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowCut.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowCut.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowCut.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowCut.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/examples/filtering/lowShelf.dsp	d1	594	2258	3
+/home/user/faust-vectoriel/examples/filtering/lowShelf.dsp	d2	594	2258	3
+/home/user/faust-vectoriel/examples/filtering/lowShelf.dsp	d3	594	2258	3
+/home/user/faust-vectoriel/examples/filtering/lowShelf.dsp	d4	594	2258	3
+/home/user/faust-vectoriel/examples/filtering/lowShelf.dsp	dinf	594	2258	3
+/home/user/faust-vectoriel/examples/filtering/moogHalfLadder.dsp	d1	1637	5957	39
+/home/user/faust-vectoriel/examples/filtering/moogHalfLadder.dsp	d2	1637	5002	39
+/home/user/faust-vectoriel/examples/filtering/moogHalfLadder.dsp	d3	1637	5002	39
+/home/user/faust-vectoriel/examples/filtering/moogHalfLadder.dsp	d4	1637	5002	39
+/home/user/faust-vectoriel/examples/filtering/moogHalfLadder.dsp	dinf	1637	5002	39
+/home/user/faust-vectoriel/examples/filtering/moogLadder.dsp	d1	1877	7044	33
+/home/user/faust-vectoriel/examples/filtering/moogLadder.dsp	d2	1877	7044	33
+/home/user/faust-vectoriel/examples/filtering/moogLadder.dsp	d3	1877	4653	33
+/home/user/faust-vectoriel/examples/filtering/moogLadder.dsp	d4	1877	4653	33
+/home/user/faust-vectoriel/examples/filtering/moogLadder.dsp	dinf	1877	4653	33
+/home/user/faust-vectoriel/examples/filtering/moogVCF.dsp	d1	6097	11404	146
+/home/user/faust-vectoriel/examples/filtering/moogVCF.dsp	d2	6097	11404	146
+/home/user/faust-vectoriel/examples/filtering/moogVCF.dsp	d3	6097	13623	146
+/home/user/faust-vectoriel/examples/filtering/moogVCF.dsp	d4	6097	13623	146
+/home/user/faust-vectoriel/examples/filtering/moogVCF.dsp	dinf	6097	13623	146
+/home/user/faust-vectoriel/examples/filtering/multibandFilter.dsp	d1	3529	12467	21
+/home/user/faust-vectoriel/examples/filtering/multibandFilter.dsp	d2	3529	12467	21
+/home/user/faust-vectoriel/examples/filtering/multibandFilter.dsp	d3	3529	12467	21
+/home/user/faust-vectoriel/examples/filtering/multibandFilter.dsp	d4	3529	12467	21
+/home/user/faust-vectoriel/examples/filtering/multibandFilter.dsp	dinf	3529	12467	21
+/home/user/faust-vectoriel/examples/filtering/notch.dsp	d1	430	1906	3
+/home/user/faust-vectoriel/examples/filtering/notch.dsp	d2	430	1906	3
+/home/user/faust-vectoriel/examples/filtering/notch.dsp	d3	430	1906	3
+/home/user/faust-vectoriel/examples/filtering/notch.dsp	d4	430	1906	3
+/home/user/faust-vectoriel/examples/filtering/notch.dsp	dinf	430	1906	3
+/home/user/faust-vectoriel/examples/filtering/oberheim.dsp	d1	1466	5086	32
+/home/user/faust-vectoriel/examples/filtering/oberheim.dsp	d2	1466	5086	32
+/home/user/faust-vectoriel/examples/filtering/oberheim.dsp	d3	1466	5086	32
+/home/user/faust-vectoriel/examples/filtering/oberheim.dsp	d4	1466	5086	32
+/home/user/faust-vectoriel/examples/filtering/oberheim.dsp	dinf	1466	5086	32
+/home/user/faust-vectoriel/examples/filtering/oberheimBPF.dsp	d1	1331	3679	26
+/home/user/faust-vectoriel/examples/filtering/oberheimBPF.dsp	d2	1331	3679	26
+/home/user/faust-vectoriel/examples/filtering/oberheimBPF.dsp	d3	1331	3679	26
+/home/user/faust-vectoriel/examples/filtering/oberheimBPF.dsp	d4	1331	3679	26
+/home/user/faust-vectoriel/examples/filtering/oberheimBPF.dsp	dinf	1331	3679	26
+/home/user/faust-vectoriel/examples/filtering/oberheimBSF.dsp	d1	1402	4612	30
+/home/user/faust-vectoriel/examples/filtering/oberheimBSF.dsp	d2	1402	4612	30
+/home/user/faust-vectoriel/examples/filtering/oberheimBSF.dsp	d3	1402	4612	30
+/home/user/faust-vectoriel/examples/filtering/oberheimBSF.dsp	d4	1402	4612	30
+/home/user/faust-vectoriel/examples/filtering/oberheimBSF.dsp	dinf	1402	4612	30
+/home/user/faust-vectoriel/examples/filtering/oberheimHPF.dsp	d1	1331	4155	27
+/home/user/faust-vectoriel/examples/filtering/oberheimHPF.dsp	d2	1331	4155	27
+/home/user/faust-vectoriel/examples/filtering/oberheimHPF.dsp	d3	1331	4155	27
+/home/user/faust-vectoriel/examples/filtering/oberheimHPF.dsp	d4	1331	4155	27
+/home/user/faust-vectoriel/examples/filtering/oberheimHPF.dsp	dinf	1331	4155	27
+/home/user/faust-vectoriel/examples/filtering/oberheimLPF.dsp	d1	1331	3877	27
+/home/user/faust-vectoriel/examples/filtering/oberheimLPF.dsp	d2	1331	3877	27
+/home/user/faust-vectoriel/examples/filtering/oberheimLPF.dsp	d3	1331	3877	27
+/home/user/faust-vectoriel/examples/filtering/oberheimLPF.dsp	d4	1331	3877	27
+/home/user/faust-vectoriel/examples/filtering/oberheimLPF.dsp	dinf	1331	3877	27
+/home/user/faust-vectoriel/examples/filtering/parametricEqLab.dsp	d1	51788	113730	342
+/home/user/faust-vectoriel/examples/filtering/parametricEqLab.dsp	d2	51788	124405	358
+/home/user/faust-vectoriel/examples/filtering/parametricEqLab.dsp	d3	51788	133165	373
+/home/user/faust-vectoriel/examples/filtering/parametricEqLab.dsp	d4	51788	141940	396
+/home/user/faust-vectoriel/examples/filtering/parametricEqLab.dsp	dinf	51788	179189	1051
+/home/user/faust-vectoriel/examples/filtering/parametricEqualizer.dsp	d1	4230	10076	61
+/home/user/faust-vectoriel/examples/filtering/parametricEqualizer.dsp	d2	4230	10328	65
+/home/user/faust-vectoriel/examples/filtering/parametricEqualizer.dsp	d3	4230	11058	65
+/home/user/faust-vectoriel/examples/filtering/parametricEqualizer.dsp	d4	4230	11058	65
+/home/user/faust-vectoriel/examples/filtering/parametricEqualizer.dsp	dinf	4230	11058	65
+/home/user/faust-vectoriel/examples/filtering/peakNotch.dsp	d1	510	2214	3
+/home/user/faust-vectoriel/examples/filtering/peakNotch.dsp	d2	510	2214	3
+/home/user/faust-vectoriel/examples/filtering/peakNotch.dsp	d3	510	2214	3
+/home/user/faust-vectoriel/examples/filtering/peakNotch.dsp	d4	510	2214	3
+/home/user/faust-vectoriel/examples/filtering/peakNotch.dsp	dinf	510	2214	3
+/home/user/faust-vectoriel/examples/filtering/peakingEQ.dsp	d1	510	2145	3
+/home/user/faust-vectoriel/examples/filtering/peakingEQ.dsp	d2	510	2145	3
+/home/user/faust-vectoriel/examples/filtering/peakingEQ.dsp	d3	510	2145	3
+/home/user/faust-vectoriel/examples/filtering/peakingEQ.dsp	d4	510	2145	3
+/home/user/faust-vectoriel/examples/filtering/peakingEQ.dsp	dinf	510	2145	3
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrder.dsp	d1	1315	3941	29
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrder.dsp	d2	1315	4308	29
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrder.dsp	d3	1315	4308	29
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrder.dsp	d4	1315	4308	29
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrder.dsp	dinf	1315	4308	29
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderBPF.dsp	d1	1267	2888	26
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderBPF.dsp	d2	1267	3518	26
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderBPF.dsp	d3	1267	3518	26
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderBPF.dsp	d4	1267	3518	26
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderBPF.dsp	dinf	1267	3518	26
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderHPF.dsp	d1	1267	3356	27
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderHPF.dsp	d2	1267	4059	27
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderHPF.dsp	d3	1267	4059	27
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderHPF.dsp	d4	1267	4059	27
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderHPF.dsp	dinf	1267	4059	27
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderLPF.dsp	d1	1267	3337	28
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderLPF.dsp	d2	1267	3863	28
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderLPF.dsp	d3	1267	3863	28
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderLPF.dsp	d4	1267	3863	28
+/home/user/faust-vectoriel/examples/filtering/sallenKey2ndOrderLPF.dsp	dinf	1267	3863	28
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePole.dsp	d1	1104	4873	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePole.dsp	d2	1104	4873	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePole.dsp	d3	1104	4873	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePole.dsp	d4	1104	4873	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePole.dsp	dinf	1104	4873	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleHPF.dsp	d1	1104	4651	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleHPF.dsp	d2	1104	4651	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleHPF.dsp	d3	1104	4651	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleHPF.dsp	d4	1104	4651	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleHPF.dsp	dinf	1104	4651	31
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleLPF.dsp	d1	1088	4250	29
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleLPF.dsp	d2	1088	4250	29
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleLPF.dsp	d3	1088	4250	29
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleLPF.dsp	d4	1088	4250	29
+/home/user/faust-vectoriel/examples/filtering/sallenKeyOnePoleLPF.dsp	dinf	1088	4250	29
+/home/user/faust-vectoriel/examples/filtering/spectralTilt.dsp	d1	1043	3069	15
+/home/user/faust-vectoriel/examples/filtering/spectralTilt.dsp	d2	1043	3069	15
+/home/user/faust-vectoriel/examples/filtering/spectralTilt.dsp	d3	1043	3069	15
+/home/user/faust-vectoriel/examples/filtering/spectralTilt.dsp	d4	1043	3069	15
+/home/user/faust-vectoriel/examples/filtering/spectralTilt.dsp	dinf	1043	3069	15
+/home/user/faust-vectoriel/examples/filtering/vcfWahLab.dsp	d1	48224	140783	465
+/home/user/faust-vectoriel/examples/filtering/vcfWahLab.dsp	d2	48224	116106	475
+/home/user/faust-vectoriel/examples/filtering/vcfWahLab.dsp	d3	48224	123682	493
+/home/user/faust-vectoriel/examples/filtering/vcfWahLab.dsp	d4	48224	137645	516
+/home/user/faust-vectoriel/examples/filtering/vcfWahLab.dsp	dinf	48224	177335	1025
+/home/user/faust-vectoriel/examples/filtering/vocoder.dsp	d1	25851	46552	81
+/home/user/faust-vectoriel/examples/filtering/vocoder.dsp	d2	25851	39256	98
+/home/user/faust-vectoriel/examples/filtering/vocoder.dsp	d3	25851	36339	107
+/home/user/faust-vectoriel/examples/filtering/vocoder.dsp	d4	25851	34278	108
+/home/user/faust-vectoriel/examples/filtering/vocoder.dsp	dinf	25851	34278	108
+/home/user/faust-vectoriel/examples/filtering/wahPedal.dsp	d1	972	1662	12
+/home/user/faust-vectoriel/examples/filtering/wahPedal.dsp	d2	972	1662	12
+/home/user/faust-vectoriel/examples/filtering/wahPedal.dsp	d3	972	1662	12
+/home/user/faust-vectoriel/examples/filtering/wahPedal.dsp	d4	972	1662	12
+/home/user/faust-vectoriel/examples/filtering/wahPedal.dsp	dinf	972	1662	12
+/home/user/faust-vectoriel/examples/generator/brightOrgan.dsp	d1	9911	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@308 	-
+/home/user/faust-vectoriel/examples/generator/brightOrgan.dsp	d2	9911	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@308 	-
+/home/user/faust-vectoriel/examples/generator/brightOrgan.dsp	d3	9911	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@308 	-
+/home/user/faust-vectoriel/examples/generator/brightOrgan.dsp	d4	9911	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@308 	-
+/home/user/faust-vectoriel/examples/generator/brightOrgan.dsp	dinf	9911	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@308 	-
+/home/user/faust-vectoriel/examples/generator/churchOrgan.dsp	d1	14097	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@14 	-
+/home/user/faust-vectoriel/examples/generator/churchOrgan.dsp	d2	14097	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@14 	-
+/home/user/faust-vectoriel/examples/generator/churchOrgan.dsp	d3	14097	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@14 	-
+/home/user/faust-vectoriel/examples/generator/churchOrgan.dsp	d4	14097	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@14 	-
+/home/user/faust-vectoriel/examples/generator/churchOrgan.dsp	dinf	14097	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@14 	-
+/home/user/faust-vectoriel/examples/generator/filterOsc.dsp	d1	1352	4542	14
+/home/user/faust-vectoriel/examples/generator/filterOsc.dsp	d2	1352	4542	14
+/home/user/faust-vectoriel/examples/generator/filterOsc.dsp	d3	1352	4542	14
+/home/user/faust-vectoriel/examples/generator/filterOsc.dsp	d4	1352	4542	14
+/home/user/faust-vectoriel/examples/generator/filterOsc.dsp	dinf	1352	4542	14
+/home/user/faust-vectoriel/examples/generator/noise.dsp	d1	257	972	3
+/home/user/faust-vectoriel/examples/generator/noise.dsp	d2	257	972	3
+/home/user/faust-vectoriel/examples/generator/noise.dsp	d3	257	972	3
+/home/user/faust-vectoriel/examples/generator/noise.dsp	d4	257	972	3
+/home/user/faust-vectoriel/examples/generator/noise.dsp	dinf	257	972	3
+/home/user/faust-vectoriel/examples/generator/noiseMetadata.dsp	d1	257	972	3
+/home/user/faust-vectoriel/examples/generator/noiseMetadata.dsp	d2	257	972	3
+/home/user/faust-vectoriel/examples/generator/noiseMetadata.dsp	d3	257	972	3
+/home/user/faust-vectoriel/examples/generator/noiseMetadata.dsp	d4	257	972	3
+/home/user/faust-vectoriel/examples/generator/noiseMetadata.dsp	dinf	257	972	3
+/home/user/faust-vectoriel/examples/generator/osc.dsp	d1	1040	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/generator/osc.dsp	d2	1040	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/generator/osc.dsp	d3	1040	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/generator/osc.dsp	d4	1040	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/generator/osc.dsp	dinf	1040	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/generator/osci.dsp	d1	1006	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@11 	-
+/home/user/faust-vectoriel/examples/generator/osci.dsp	d2	1006	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@11 	-
+/home/user/faust-vectoriel/examples/generator/osci.dsp	d3	1006	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@11 	-
+/home/user/faust-vectoriel/examples/generator/osci.dsp	d4	1006	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@11 	-
+/home/user/faust-vectoriel/examples/generator/osci.dsp	dinf	1006	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@11 	-
+/home/user/faust-vectoriel/examples/generator/oteyPianoV1.dsp	d1	6513	21766	46
+/home/user/faust-vectoriel/examples/generator/oteyPianoV1.dsp	d2	6513	21238	59
+/home/user/faust-vectoriel/examples/generator/oteyPianoV1.dsp	d3	6513	21090	59
+/home/user/faust-vectoriel/examples/generator/oteyPianoV1.dsp	d4	6513	21376	59
+/home/user/faust-vectoriel/examples/generator/oteyPianoV1.dsp	dinf	6513	23833	66
+/home/user/faust-vectoriel/examples/generator/oteyPianoV2.dsp	d1	11798	29940	56
+/home/user/faust-vectoriel/examples/generator/oteyPianoV2.dsp	d2	11798	31534	63
+/home/user/faust-vectoriel/examples/generator/oteyPianoV2.dsp	d3	11798	31719	63
+/home/user/faust-vectoriel/examples/generator/oteyPianoV2.dsp	d4	11798	31899	63
+/home/user/faust-vectoriel/examples/generator/oteyPianoV2.dsp	dinf	11798	31287	63
+/home/user/faust-vectoriel/examples/generator/sawtoothLab.dsp	d1	14756	60664	204
+/home/user/faust-vectoriel/examples/generator/sawtoothLab.dsp	d2	14756	50333	215
+/home/user/faust-vectoriel/examples/generator/sawtoothLab.dsp	d3	14756	51690	225
+/home/user/faust-vectoriel/examples/generator/sawtoothLab.dsp	d4	14756	66419	242
+/home/user/faust-vectoriel/examples/generator/sawtoothLab.dsp	dinf	14756	48274	427
+/home/user/faust-vectoriel/examples/generator/virtualAnalog.dsp	d1	25299	104411	412
+/home/user/faust-vectoriel/examples/generator/virtualAnalog.dsp	d2	25299	85222	430
+/home/user/faust-vectoriel/examples/generator/virtualAnalog.dsp	d3	25299	83164	444
+/home/user/faust-vectoriel/examples/generator/virtualAnalog.dsp	d4	25299	104156	461
+/home/user/faust-vectoriel/examples/generator/virtualAnalog.dsp	dinf	25299	90101	786
+/home/user/faust-vectoriel/examples/generator/virtualAnalogLab.dsp	d1	55513	172885	629
+/home/user/faust-vectoriel/examples/generator/virtualAnalogLab.dsp	d2	55513	147434	648
+/home/user/faust-vectoriel/examples/generator/virtualAnalogLab.dsp	d3	55513	149538	667
+/home/user/faust-vectoriel/examples/generator/virtualAnalogLab.dsp	d4	55513	166744	690
+/home/user/faust-vectoriel/examples/generator/virtualAnalogLab.dsp	dinf	55513	196647	1339
+/home/user/faust-vectoriel/examples/misc/UITester.dsp	d1	1550	7143	4
+/home/user/faust-vectoriel/examples/misc/UITester.dsp	d2	1550	7012	4
+/home/user/faust-vectoriel/examples/misc/UITester.dsp	d3	1550	7012	4
+/home/user/faust-vectoriel/examples/misc/UITester.dsp	d4	1550	7012	4
+/home/user/faust-vectoriel/examples/misc/UITester.dsp	dinf	1550	7012	4
+/home/user/faust-vectoriel/examples/misc/autopan.dsp	d1	3482	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@28 	-
+/home/user/faust-vectoriel/examples/misc/autopan.dsp	d2	3482	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@28 	-
+/home/user/faust-vectoriel/examples/misc/autopan.dsp	d3	3482	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@28 	-
+/home/user/faust-vectoriel/examples/misc/autopan.dsp	d4	3482	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@28 	-
+/home/user/faust-vectoriel/examples/misc/autopan.dsp	dinf	3482	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@28 	-
+/home/user/faust-vectoriel/examples/misc/capture.dsp	d1	1816	2255	14
+/home/user/faust-vectoriel/examples/misc/capture.dsp	d2	1816	2255	14
+/home/user/faust-vectoriel/examples/misc/capture.dsp	d3	1816	2255	14
+/home/user/faust-vectoriel/examples/misc/capture.dsp	d4	1816	2255	14
+/home/user/faust-vectoriel/examples/misc/capture.dsp	dinf	1816	2255	14
+/home/user/faust-vectoriel/examples/misc/drumkit.dsp	d1	4075	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@31 	-
+/home/user/faust-vectoriel/examples/misc/drumkit.dsp	d2	4075	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@31 	-
+/home/user/faust-vectoriel/examples/misc/drumkit.dsp	d3	4075	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@31 	-
+/home/user/faust-vectoriel/examples/misc/drumkit.dsp	d4	4075	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@31 	-
+/home/user/faust-vectoriel/examples/misc/drumkit.dsp	dinf	4075	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@31 	-
+/home/user/faust-vectoriel/examples/misc/guitarix.dsp	d1	12643	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@361 	-
+/home/user/faust-vectoriel/examples/misc/guitarix.dsp	d2	12643	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@361 	-
+/home/user/faust-vectoriel/examples/misc/guitarix.dsp	d3	12643	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@361 	-
+/home/user/faust-vectoriel/examples/misc/guitarix.dsp	d4	12643	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@361 	-
+/home/user/faust-vectoriel/examples/misc/guitarix.dsp	dinf	12643	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@361 	-
+/home/user/faust-vectoriel/examples/misc/inlooper.dsp	d1	1810	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/misc/inlooper.dsp	d2	1810	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/misc/inlooper.dsp	d3	1810	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/misc/inlooper.dsp	d4	1810	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/misc/inlooper.dsp	dinf	1810	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/examples/misc/matrix.dsp	d1	8618	4383	3
+/home/user/faust-vectoriel/examples/misc/matrix.dsp	d2	8618	4383	3
+/home/user/faust-vectoriel/examples/misc/matrix.dsp	d3	8618	4383	3
+/home/user/faust-vectoriel/examples/misc/matrix.dsp	d4	8618	4383	3
+/home/user/faust-vectoriel/examples/misc/matrix.dsp	dinf	8618	4383	3
+/home/user/faust-vectoriel/examples/misc/midiTester.dsp	d1	916	439	2
+/home/user/faust-vectoriel/examples/misc/midiTester.dsp	d2	916	439	2
+/home/user/faust-vectoriel/examples/misc/midiTester.dsp	d3	916	439	2
+/home/user/faust-vectoriel/examples/misc/midiTester.dsp	d4	916	439	2
+/home/user/faust-vectoriel/examples/misc/midiTester.dsp	dinf	916	439	2
+/home/user/faust-vectoriel/examples/misc/mixer.dsp	d1	7831	10565	26
+/home/user/faust-vectoriel/examples/misc/mixer.dsp	d2	7831	13625	26
+/home/user/faust-vectoriel/examples/misc/mixer.dsp	d3	7831	11945	27
+/home/user/faust-vectoriel/examples/misc/mixer.dsp	d4	7831	10878	28
+/home/user/faust-vectoriel/examples/misc/mixer.dsp	dinf	7831	11491	38
+/home/user/faust-vectoriel/examples/misc/paradigma.dsp	d1	9529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@73 	-
+/home/user/faust-vectoriel/examples/misc/paradigma.dsp	d2	9529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@73 	-
+/home/user/faust-vectoriel/examples/misc/paradigma.dsp	d3	9529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@73 	-
+/home/user/faust-vectoriel/examples/misc/paradigma.dsp	d4	9529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@73 	-
+/home/user/faust-vectoriel/examples/misc/paradigma.dsp	dinf	9529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@73 	-
+/home/user/faust-vectoriel/examples/misc/sflooper.dsp	d1	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@1 	-
+/home/user/faust-vectoriel/examples/misc/sflooper.dsp	d2	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@1 	-
+/home/user/faust-vectoriel/examples/misc/sflooper.dsp	d3	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@1 	-
+/home/user/faust-vectoriel/examples/misc/sflooper.dsp	d4	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@1 	-
+/home/user/faust-vectoriel/examples/misc/sflooper.dsp	dinf	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@1 	-
+/home/user/faust-vectoriel/examples/misc/statespace.dsp	d1	4460	15175	16
+/home/user/faust-vectoriel/examples/misc/statespace.dsp	d2	4460	14732	17
+/home/user/faust-vectoriel/examples/misc/statespace.dsp	d3	4460	13046	19
+/home/user/faust-vectoriel/examples/misc/statespace.dsp	d4	4460	15265	21
+/home/user/faust-vectoriel/examples/misc/statespace.dsp	dinf	4460	13341	22
+/home/user/faust-vectoriel/examples/misc/switcher.dsp	d1	668	864	3
+/home/user/faust-vectoriel/examples/misc/switcher.dsp	d2	668	864	3
+/home/user/faust-vectoriel/examples/misc/switcher.dsp	d3	668	864	3
+/home/user/faust-vectoriel/examples/misc/switcher.dsp	d4	668	864	3
+/home/user/faust-vectoriel/examples/misc/switcher.dsp	dinf	668	864	3
+/home/user/faust-vectoriel/examples/misc/tester.dsp	d1	2240	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@24 	-
+/home/user/faust-vectoriel/examples/misc/tester.dsp	d2	2240	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@24 	-
+/home/user/faust-vectoriel/examples/misc/tester.dsp	d3	2240	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@24 	-
+/home/user/faust-vectoriel/examples/misc/tester.dsp	d4	2240	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@24 	-
+/home/user/faust-vectoriel/examples/misc/tester.dsp	dinf	2240	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@24 	-
+/home/user/faust-vectoriel/examples/misc/tester2.dsp	d1	2725	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@22 	-
+/home/user/faust-vectoriel/examples/misc/tester2.dsp	d2	2725	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@22 	-
+/home/user/faust-vectoriel/examples/misc/tester2.dsp	d3	2725	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@22 	-
+/home/user/faust-vectoriel/examples/misc/tester2.dsp	d4	2725	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@22 	-
+/home/user/faust-vectoriel/examples/misc/tester2.dsp	dinf	2725	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@22 	-
+/home/user/faust-vectoriel/examples/phasing/flanger.dsp	d1	1595	6561	35
+/home/user/faust-vectoriel/examples/phasing/flanger.dsp	d2	1595	6561	35
+/home/user/faust-vectoriel/examples/phasing/flanger.dsp	d3	1595	6735	55
+/home/user/faust-vectoriel/examples/phasing/flanger.dsp	d4	1595	6735	55
+/home/user/faust-vectoriel/examples/phasing/flanger.dsp	dinf	1595	6735	55
+/home/user/faust-vectoriel/examples/phasing/phaser.dsp	d1	4137	21558	46
+/home/user/faust-vectoriel/examples/phasing/phaser.dsp	d2	4137	23047	52
+/home/user/faust-vectoriel/examples/phasing/phaser.dsp	d3	4137	23217	54
+/home/user/faust-vectoriel/examples/phasing/phaser.dsp	d4	4137	21449	57
+/home/user/faust-vectoriel/examples/phasing/phaser.dsp	dinf	4137	27618	151
+/home/user/faust-vectoriel/examples/phasing/phaserFlangerLab.dsp	d1	48547	141360	350
+/home/user/faust-vectoriel/examples/phasing/phaserFlangerLab.dsp	d2	48547	126786	368
+/home/user/faust-vectoriel/examples/phasing/phaserFlangerLab.dsp	d3	48547	127143	385
+/home/user/faust-vectoriel/examples/phasing/phaserFlangerLab.dsp	d4	48547	149816	466
+/home/user/faust-vectoriel/examples/phasing/phaserFlangerLab.dsp	dinf	48547	159669	1041
+/home/user/faust-vectoriel/examples/physicalModeling/brass.dsp	d1	9018	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@304 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brass.dsp	d2	9018	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@304 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brass.dsp	d3	9018	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@304 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brass.dsp	d4	9018	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@304 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brass.dsp	dinf	9018	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@304 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp	d1	7572	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@353 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp	d2	7572	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@353 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp	d3	7572	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@353 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp	d4	7572	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@353 	-
+/home/user/faust-vectoriel/examples/physicalModeling/brassMIDI.dsp	dinf	7572	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@353 	-
+/home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/churchBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp	d1	4287	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@172 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp	d2	4287	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@172 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp	d3	4287	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@172 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp	d4	4287	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@172 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinet.dsp	dinf	4287	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@172 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp	d1	3662	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@83 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp	d2	3662	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@83 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp	d3	3662	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@83 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp	d4	3662	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@83 	-
+/home/user/faust-vectoriel/examples/physicalModeling/clarinetMIDI.dsp	dinf	3662	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@83 	-
+/home/user/faust-vectoriel/examples/physicalModeling/djembeMIDI.dsp	d1	8965	12399	26
+/home/user/faust-vectoriel/examples/physicalModeling/djembeMIDI.dsp	d2	8965	11852	26
+/home/user/faust-vectoriel/examples/physicalModeling/djembeMIDI.dsp	d3	8965	12536	26
+/home/user/faust-vectoriel/examples/physicalModeling/djembeMIDI.dsp	d4	8965	11924	26
+/home/user/faust-vectoriel/examples/physicalModeling/djembeMIDI.dsp	dinf	8965	12824	27
+/home/user/faust-vectoriel/examples/physicalModeling/elecGuitarMIDI.dsp	d1	5996	26798	90
+/home/user/faust-vectoriel/examples/physicalModeling/elecGuitarMIDI.dsp	d2	5996	23046	92
+/home/user/faust-vectoriel/examples/physicalModeling/elecGuitarMIDI.dsp	d3	5996	21731	108
+/home/user/faust-vectoriel/examples/physicalModeling/elecGuitarMIDI.dsp	d4	5996	21731	108
+/home/user/faust-vectoriel/examples/physicalModeling/elecGuitarMIDI.dsp	dinf	5996	24124	157
+/home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/englishBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/flute.dsp	d1	6356	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@309 	-
+/home/user/faust-vectoriel/examples/physicalModeling/flute.dsp	d2	6356	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@309 	-
+/home/user/faust-vectoriel/examples/physicalModeling/flute.dsp	d3	6356	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@309 	-
+/home/user/faust-vectoriel/examples/physicalModeling/flute.dsp	d4	6356	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@309 	-
+/home/user/faust-vectoriel/examples/physicalModeling/flute.dsp	dinf	6356	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@309 	-
+/home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp	d1	6091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@319 	-
+/home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp	d2	6091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@319 	-
+/home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp	d3	6091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@319 	-
+/home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp	d4	6091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@319 	-
+/home/user/faust-vectoriel/examples/physicalModeling/fluteMIDI.dsp	dinf	6091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@319 	-
+/home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/frenchBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/germanBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/guitarMIDI.dsp	d1	5836	25756	89
+/home/user/faust-vectoriel/examples/physicalModeling/guitarMIDI.dsp	d2	5836	23611	91
+/home/user/faust-vectoriel/examples/physicalModeling/guitarMIDI.dsp	d3	5836	22785	107
+/home/user/faust-vectoriel/examples/physicalModeling/guitarMIDI.dsp	d4	5836	22956	107
+/home/user/faust-vectoriel/examples/physicalModeling/guitarMIDI.dsp	dinf	5836	22844	156
+/home/user/faust-vectoriel/examples/physicalModeling/karplus.dsp	d1	2438	12182	59
+/home/user/faust-vectoriel/examples/physicalModeling/karplus.dsp	d2	2438	11537	60
+/home/user/faust-vectoriel/examples/physicalModeling/karplus.dsp	d3	2438	11172	74
+/home/user/faust-vectoriel/examples/physicalModeling/karplus.dsp	d4	2438	11172	74
+/home/user/faust-vectoriel/examples/physicalModeling/karplus.dsp	dinf	2438	11172	74
+/home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp	d1	35519	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@497 	-
+/home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp	d2	35519	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@497 	-
+/home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp	d3	35519	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@497 	-
+/home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp	d4	35519	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@497 	-
+/home/user/faust-vectoriel/examples/physicalModeling/marimbaMIDI.dsp	dinf	35519	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@497 	-
+/home/user/faust-vectoriel/examples/physicalModeling/modularInterpInstrMIDI.dsp	d1	66732	68584	102
+/home/user/faust-vectoriel/examples/physicalModeling/modularInterpInstrMIDI.dsp	d2	66732	59203	104
+/home/user/faust-vectoriel/examples/physicalModeling/modularInterpInstrMIDI.dsp	d3	66732	60198	120
+/home/user/faust-vectoriel/examples/physicalModeling/modularInterpInstrMIDI.dsp	d4	66732	66451	120
+/home/user/faust-vectoriel/examples/physicalModeling/modularInterpInstrMIDI.dsp	dinf	66732	74631	207
+/home/user/faust-vectoriel/examples/physicalModeling/nylonGuitarMIDI.dsp	d1	5836	25756	89
+/home/user/faust-vectoriel/examples/physicalModeling/nylonGuitarMIDI.dsp	d2	5836	23611	91
+/home/user/faust-vectoriel/examples/physicalModeling/nylonGuitarMIDI.dsp	d3	5836	22785	107
+/home/user/faust-vectoriel/examples/physicalModeling/nylonGuitarMIDI.dsp	d4	5836	22956	107
+/home/user/faust-vectoriel/examples/physicalModeling/nylonGuitarMIDI.dsp	dinf	5836	22844	156
+/home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/russianBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp	d1	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp	d2	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp	d3	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp	d4	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/standardBell.dsp	dinf	10210	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@289 	-
+/home/user/faust-vectoriel/examples/physicalModeling/violin.dsp	d1	5125	22202	54
+/home/user/faust-vectoriel/examples/physicalModeling/violin.dsp	d2	5125	20947	56
+/home/user/faust-vectoriel/examples/physicalModeling/violin.dsp	d3	5125	19293	72
+/home/user/faust-vectoriel/examples/physicalModeling/violin.dsp	d4	5125	19293	72
+/home/user/faust-vectoriel/examples/physicalModeling/violin.dsp	dinf	5125	21754	121
+/home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp	d1	5804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@84 	-
+/home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp	d2	5804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@84 	-
+/home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp	d3	5804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@84 	-
+/home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp	d4	5804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@84 	-
+/home/user/faust-vectoriel/examples/physicalModeling/violinMIDI.dsp	dinf	5804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@84 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp	d1	25380	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@25 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp	d2	25380	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@25 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp	d3	25380	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@25 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp	d4	25380	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@25 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBP.dsp	dinf	25380	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@25 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp	d1	26929	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@29 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp	d2	26929	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@29 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp	d3	26929	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@29 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp	d4	26929	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@29 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalBPMIDI.dsp	dinf	26929	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigBpf@29 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp	d1	31460	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@12 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp	d2	31460	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@12 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp	d3	31460	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@12 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp	d4	31460	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@12 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOF.dsp	dinf	31460	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@12 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp	d1	32478	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@48 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp	d2	32478	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@48 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp	d3	32478	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@48 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp	d4	32478	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@48 	-
+/home/user/faust-vectoriel/examples/physicalModeling/vocalFOFMIDI.dsp	dinf	32478	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@48 	-
+/home/user/faust-vectoriel/examples/reverb/dattorro.dsp	d1	4077	34615	68
+/home/user/faust-vectoriel/examples/reverb/dattorro.dsp	d2	4077	35055	70
+/home/user/faust-vectoriel/examples/reverb/dattorro.dsp	d3	4077	35055	70
+/home/user/faust-vectoriel/examples/reverb/dattorro.dsp	d4	4077	35055	70
+/home/user/faust-vectoriel/examples/reverb/dattorro.dsp	dinf	4077	35055	70
+/home/user/faust-vectoriel/examples/reverb/fdnRev.dsp	d1	56194	81794	20
+/home/user/faust-vectoriel/examples/reverb/fdnRev.dsp	d2	56194	73893	20
+/home/user/faust-vectoriel/examples/reverb/fdnRev.dsp	d3	56194	74936	22
+/home/user/faust-vectoriel/examples/reverb/fdnRev.dsp	d4	56194	76717	22
+/home/user/faust-vectoriel/examples/reverb/fdnRev.dsp	dinf	56194	77502	22
+/home/user/faust-vectoriel/examples/reverb/freeverb.dsp	d1	3368	9288	10
+/home/user/faust-vectoriel/examples/reverb/freeverb.dsp	d2	3368	9288	10
+/home/user/faust-vectoriel/examples/reverb/freeverb.dsp	d3	3368	9288	10
+/home/user/faust-vectoriel/examples/reverb/freeverb.dsp	d4	3368	9288	10
+/home/user/faust-vectoriel/examples/reverb/freeverb.dsp	dinf	3368	9288	10
+/home/user/faust-vectoriel/examples/reverb/greyhole.dsp	d1	11307	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@199 	-
+/home/user/faust-vectoriel/examples/reverb/greyhole.dsp	d2	11307	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@199 	-
+/home/user/faust-vectoriel/examples/reverb/greyhole.dsp	d3	11307	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@199 	-
+/home/user/faust-vectoriel/examples/reverb/greyhole.dsp	d4	11307	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@199 	-
+/home/user/faust-vectoriel/examples/reverb/greyhole.dsp	dinf	11307	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@199 	-
+/home/user/faust-vectoriel/examples/reverb/jprev.dsp	d1	19918	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@45 	-
+/home/user/faust-vectoriel/examples/reverb/jprev.dsp	d2	19918	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@45 	-
+/home/user/faust-vectoriel/examples/reverb/jprev.dsp	d3	19918	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@45 	-
+/home/user/faust-vectoriel/examples/reverb/jprev.dsp	d4	19918	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@45 	-
+/home/user/faust-vectoriel/examples/reverb/jprev.dsp	dinf	19918	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@45 	-
+/home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp	d1	6583	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@123 	-
+/home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp	d2	6583	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@123 	-
+/home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp	d3	6583	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@123 	-
+/home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp	d4	6583	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@123 	-
+/home/user/faust-vectoriel/examples/reverb/kb_rom_rev1.dsp	dinf	6583	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@123 	-
+/home/user/faust-vectoriel/examples/reverb/reverbDesigner.dsp	d1	56194	81794	20
+/home/user/faust-vectoriel/examples/reverb/reverbDesigner.dsp	d2	56194	73893	20
+/home/user/faust-vectoriel/examples/reverb/reverbDesigner.dsp	d3	56194	74936	22
+/home/user/faust-vectoriel/examples/reverb/reverbDesigner.dsp	d4	56194	76717	22
+/home/user/faust-vectoriel/examples/reverb/reverbDesigner.dsp	dinf	56194	77502	22
+/home/user/faust-vectoriel/examples/reverb/reverbTank.dsp	d1	24383	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@680 	-
+/home/user/faust-vectoriel/examples/reverb/reverbTank.dsp	d2	24383	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@680 	-
+/home/user/faust-vectoriel/examples/reverb/reverbTank.dsp	d3	24383	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@680 	-
+/home/user/faust-vectoriel/examples/reverb/reverbTank.dsp	d4	24383	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@680 	-
+/home/user/faust-vectoriel/examples/reverb/reverbTank.dsp	dinf	24383	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@680 	-
+/home/user/faust-vectoriel/examples/reverb/reverbTester.dsp	d1	430	6083	14
+/home/user/faust-vectoriel/examples/reverb/reverbTester.dsp	d2	430	6083	14
+/home/user/faust-vectoriel/examples/reverb/reverbTester.dsp	d3	430	6083	14
+/home/user/faust-vectoriel/examples/reverb/reverbTester.dsp	d4	430	6083	14
+/home/user/faust-vectoriel/examples/reverb/reverbTester.dsp	dinf	430	6083	14
+/home/user/faust-vectoriel/examples/reverb/springreverb.dsp	d1	6653	37595	19
+/home/user/faust-vectoriel/examples/reverb/springreverb.dsp	d2	6653	36963	19
+/home/user/faust-vectoriel/examples/reverb/springreverb.dsp	d3	6653	39106	25
+/home/user/faust-vectoriel/examples/reverb/springreverb.dsp	d4	6653	39318	27
+/home/user/faust-vectoriel/examples/reverb/springreverb.dsp	dinf	6653	39132	36
+/home/user/faust-vectoriel/examples/reverb/vital_rev.dsp	d1	38016	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@751 	-
+/home/user/faust-vectoriel/examples/reverb/vital_rev.dsp	d2	38016	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@751 	-
+/home/user/faust-vectoriel/examples/reverb/vital_rev.dsp	d3	38016	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@751 	-
+/home/user/faust-vectoriel/examples/reverb/vital_rev.dsp	d4	38016	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@751 	-
+/home/user/faust-vectoriel/examples/reverb/vital_rev.dsp	dinf	38016	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@751 	-
+/home/user/faust-vectoriel/examples/reverb/zitaRev.dsp	d1	12814	19941	27
+/home/user/faust-vectoriel/examples/reverb/zitaRev.dsp	d2	12814	20419	29
+/home/user/faust-vectoriel/examples/reverb/zitaRev.dsp	d3	12814	19814	36
+/home/user/faust-vectoriel/examples/reverb/zitaRev.dsp	d4	12814	19961	37
+/home/user/faust-vectoriel/examples/reverb/zitaRev.dsp	dinf	12814	22772	51
+/home/user/faust-vectoriel/examples/reverb/zitaRevFDN.dsp	d1	6167	11283	5
+/home/user/faust-vectoriel/examples/reverb/zitaRevFDN.dsp	d2	6167	11052	5
+/home/user/faust-vectoriel/examples/reverb/zitaRevFDN.dsp	d3	6167	11052	5
+/home/user/faust-vectoriel/examples/reverb/zitaRevFDN.dsp	d4	6167	11052	5
+/home/user/faust-vectoriel/examples/reverb/zitaRevFDN.dsp	dinf	6167	11052	5
+/home/user/faust-vectoriel/examples/spat/panpot.dsp	d1	635	798	2
+/home/user/faust-vectoriel/examples/spat/panpot.dsp	d2	635	1257	2
+/home/user/faust-vectoriel/examples/spat/panpot.dsp	d3	635	978	3
+/home/user/faust-vectoriel/examples/spat/panpot.dsp	d4	635	978	3
+/home/user/faust-vectoriel/examples/spat/panpot.dsp	dinf	635	978	3
+/home/user/faust-vectoriel/examples/spat/spat.dsp	d1	4634	4562	3
+/home/user/faust-vectoriel/examples/spat/spat.dsp	d2	4634	4562	3
+/home/user/faust-vectoriel/examples/spat/spat.dsp	d3	4634	4562	3
+/home/user/faust-vectoriel/examples/spat/spat.dsp	d4	4634	4562	3
+/home/user/faust-vectoriel/examples/spat/spat.dsp	dinf	4634	4562	3
+/home/user/faust-vectoriel/examples/spat/spcap.dsp	d1	18781	8571	2
+/home/user/faust-vectoriel/examples/spat/spcap.dsp	d2	18781	7627	2
+/home/user/faust-vectoriel/examples/spat/spcap.dsp	d3	18781	7627	2
+/home/user/faust-vectoriel/examples/spat/spcap.dsp	d4	18781	7627	2
+/home/user/faust-vectoriel/examples/spat/spcap.dsp	dinf	18781	7627	2
+/home/user/faust-vectoriel/examples/spat/wfs.dsp	d1	5182	17208	9
+/home/user/faust-vectoriel/examples/spat/wfs.dsp	d2	5182	17208	9
+/home/user/faust-vectoriel/examples/spat/wfs.dsp	d3	5182	17208	9
+/home/user/faust-vectoriel/examples/spat/wfs.dsp	d4	5182	17208	9
+/home/user/faust-vectoriel/examples/spat/wfs.dsp	dinf	5182	17208	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/APF.dsp	d1	422	1917	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/APF.dsp	d2	422	1917	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/APF.dsp	d3	422	1917	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/APF.dsp	d4	422	1917	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/APF.dsp	dinf	422	1917	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/BPF.dsp	d1	432	1933	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/BPF.dsp	d2	432	1933	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/BPF.dsp	d3	432	1933	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/BPF.dsp	d4	432	1933	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/BPF.dsp	dinf	432	1933	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/HPF.dsp	d1	466	1938	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/HPF.dsp	d2	466	1938	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/HPF.dsp	d3	466	1938	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/HPF.dsp	d4	466	1938	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/HPF.dsp	dinf	466	1938	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/LPF.dsp	d1	450	1922	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/LPF.dsp	d2	450	1922	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/LPF.dsp	d3	450	1922	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/LPF.dsp	d4	450	1922	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/LPF.dsp	dinf	450	1922	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/UITester.dsp	d1	1550	7143	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/UITester.dsp	d2	1550	7012	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/UITester.dsp	d3	1550	7012	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/UITester.dsp	d4	1550	7012	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/UITester.dsp	dinf	1550	7012	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bandfilter.dsp	d1	462	1746	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bandfilter.dsp	d2	462	1746	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bandfilter.dsp	d3	462	1746	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bandfilter.dsp	d4	462	1746	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bandfilter.dsp	dinf	462	1746	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bargraph.dsp	d1	988	1376	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bargraph.dsp	d2	988	1376	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bargraph.dsp	d3	988	1376	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bargraph.dsp	d4	988	1376	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bargraph.dsp	dinf	988	1376	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bells.dsp	d1	57389	39915	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bells.dsp	d2	57389	39915	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bells.dsp	d3	57389	39915	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bells.dsp	d4	57389	39915	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bells.dsp	dinf	57389	39915	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp	d1	333	vsig: ok vsig-cpp: not emitted : unsupported Leaf/SigFVar 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp	d2	333	vsig: ok vsig-cpp: not emitted : unsupported Leaf/SigFVar 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp	d3	333	vsig: ok vsig-cpp: not emitted : unsupported Leaf/SigFVar 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp	d4	333	vsig: ok vsig-cpp: not emitted : unsupported Leaf/SigFVar 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/bs.dsp	dinf	333	vsig: ok vsig-cpp: not emitted : unsupported Leaf/SigFVar 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/capture.dsp	d1	1242	2581	14
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/capture.dsp	d2	1242	2581	14
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/capture.dsp	d3	1242	2581	14
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/capture.dsp	d4	1242	2581	14
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/capture.dsp	dinf	1242	2581	14
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/carre_volterra.dsp	d1	2029	12774	65
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/carre_volterra.dsp	d2	2029	12774	65
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/carre_volterra.dsp	d3	2029	12774	65
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/carre_volterra.dsp	d4	2029	13935	65
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/carre_volterra.dsp	dinf	2029	12713	80
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_bug_exp.dsp	d1	1834	6778	51
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_bug_exp.dsp	d2	1834	6778	51
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_bug_exp.dsp	d3	1834	6778	51
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_bug_exp.dsp	d4	1834	6778	51
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_bug_exp.dsp	dinf	1834	6778	51
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp	d1	362	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@2 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp	d2	362	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@2 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp	d3	362	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@2 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp	d4	362	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@2 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay1.dsp	dinf	362	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@2 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp	d1	311	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp	d2	311	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp	d3	311	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp	d4	311	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/comb_delay2.dsp	dinf	311	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/constant.dsp	d1	1376	3185	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/constant.dsp	d2	1376	2889	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/constant.dsp	d3	1376	2889	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/constant.dsp	d4	1376	2889	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/constant.dsp	dinf	1376	2889	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/cubic_distortion.dsp	d1	19313	41833	126
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/cubic_distortion.dsp	d2	19313	41833	126
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/cubic_distortion.dsp	d3	19313	41833	126
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/cubic_distortion.dsp	d4	19313	41833	126
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/cubic_distortion.dsp	dinf	19313	85163	282
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/dbmeter.dsp	d1	1416	4354	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/dbmeter.dsp	d2	1416	4354	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/dbmeter.dsp	d3	1416	4354	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/dbmeter.dsp	d4	1416	4354	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/dbmeter.dsp	dinf	1416	4354	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delay-single-value-amount.dsp	d1	304	5784	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delay-single-value-amount.dsp	d2	304	5784	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delay-single-value-amount.dsp	d3	304	5784	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delay-single-value-amount.dsp	d4	304	5784	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delay-single-value-amount.dsp	dinf	304	5784	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delays.dsp	d1	462	2207	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delays.dsp	d2	462	2207	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delays.dsp	d3	462	2207	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delays.dsp	d4	462	2207	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/delays.dsp	dinf	462	2207	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo.dsp	d1	812	1227	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo.dsp	d2	812	1227	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo.dsp	d3	812	1227	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo.dsp	d4	812	1227	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo.dsp	dinf	812	1227	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo_bug.dsp	d1	271	3363	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo_bug.dsp	d2	271	3363	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo_bug.dsp	d3	271	3363	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo_bug.dsp	d4	271	3363	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/echo_bug.dsp	dinf	271	3363	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/fmod-precedence.dsp	d1	279	397	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/fmod-precedence.dsp	d2	279	397	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/fmod-precedence.dsp	d3	279	397	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/fmod-precedence.dsp	d4	279	397	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/fmod-precedence.dsp	dinf	279	397	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/freeverb.dsp	d1	2688	43779	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/freeverb.dsp	d2	2688	46077	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/freeverb.dsp	d3	2688	46077	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/freeverb.dsp	d4	2688	46077	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/freeverb.dsp	dinf	2688	46077	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/ftz_bounded_rec.dsp	d1	289	3075	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/ftz_bounded_rec.dsp	d2	289	3075	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/ftz_bounded_rec.dsp	d3	289	3075	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/ftz_bounded_rec.dsp	d4	289	3075	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/ftz_bounded_rec.dsp	dinf	289	3075	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/gate_compressor.dsp	d1	24736	64609	244
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/gate_compressor.dsp	d2	24736	64719	246
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/gate_compressor.dsp	d3	24736	64719	246
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/gate_compressor.dsp	d4	24736	68750	292
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/gate_compressor.dsp	dinf	24736	96420	460
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp	d1	772	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp	d2	772	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp	d3	772	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp	d4	772	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/grain3.dsp	dinf	772	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/harpe.dsp	d1	2823	21085	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/harpe.dsp	d2	2823	21085	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/harpe.dsp	d3	2823	21085	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/harpe.dsp	d4	2823	21085	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/harpe.dsp	dinf	2823	21085	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/highShelf.dsp	d1	610	2274	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/highShelf.dsp	d2	610	2274	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/highShelf.dsp	d3	610	2274	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/highShelf.dsp	d4	610	2274	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/highShelf.dsp	dinf	610	2274	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp	d1	428	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp	d2	428	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp	d3	428	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp	d4	428	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_add_wrap.dsp	dinf	428	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_bool_left.dsp	d1	404	480	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_bool_left.dsp	d2	404	480	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_bool_left.dsp	d3	404	480	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_bool_left.dsp	d4	404	480	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_bool_left.dsp	dinf	404	480	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp	d1	1091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp	d2	1091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp	d3	1091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp	d4	1091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_power.dsp	dinf	1091	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@5 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_rem_sign.dsp	d1	315	4386	13
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_rem_sign.dsp	d2	315	3594	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_rem_sign.dsp	d3	315	3181	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_rem_sign.dsp	d4	315	3181	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/int_rem_sign.dsp	dinf	315	3181	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus.dsp	d1	450	3016	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus.dsp	d2	450	3016	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus.dsp	d3	450	3016	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus.dsp	d4	450	3016	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus.dsp	dinf	450	3016	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus32.dsp	d1	5405	10421	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus32.dsp	d2	5405	10421	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus32.dsp	d3	5405	10421	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus32.dsp	d4	5405	10421	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/karplus32.dsp	dinf	5405	10421	19
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lazyselect_sharesums.dsp	d1	1811	3981	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lazyselect_sharesums.dsp	d2	1811	3981	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lazyselect_sharesums.dsp	d3	1811	3981	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lazyselect_sharesums.dsp	d4	1811	3981	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lazyselect_sharesums.dsp	dinf	1811	3981	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lfboost.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lfboost.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lfboost.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lfboost.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lfboost.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/logical.dsp	d1	2595	3248	69
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/logical.dsp	d2	2595	3248	69
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/logical.dsp	d3	2595	3248	69
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/logical.dsp	d4	2595	3248	69
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/logical.dsp	dinf	2595	3248	69
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp	d1	1443	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp	d2	1443	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp	d3	1443	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp	d4	1443	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/long_convolution.dsp	dinf	1443	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowShelf.dsp	d1	594	2258	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowShelf.dsp	d2	594	2258	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowShelf.dsp	d3	594	2258	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowShelf.dsp	d4	594	2258	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowShelf.dsp	dinf	594	2258	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowboost.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowboost.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowboost.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowboost.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowboost.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowcut.dsp	d1	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowcut.dsp	d2	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowcut.dsp	d3	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowcut.dsp	d4	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/lowcut.dsp	dinf	498	1810	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp	d1	9514	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@11 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp	d2	9514	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@11 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp	d3	9514	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@11 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp	d4	9514	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@11 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math.dsp	dinf	9514	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigFFun@11 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math_simp.dsp	d1	892	10698	18
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math_simp.dsp	d2	892	9828	20
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math_simp.dsp	d3	892	9828	20
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math_simp.dsp	d4	892	9828	20
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/math_simp.dsp	dinf	892	9828	20
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/matrix.dsp	d1	8618	4383	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/matrix.dsp	d2	8618	4383	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/matrix.dsp	d3	8618	4383	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/matrix.dsp	d4	8618	4383	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/matrix.dsp	dinf	8618	4383	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/midi_tester.dsp	d1	394	283	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/midi_tester.dsp	d2	394	283	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/midi_tester.dsp	d3	394	283	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/midi_tester.dsp	d4	394	283	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/midi_tester.dsp	dinf	394	283	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mixer.dsp	d1	4435	10796	26
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mixer.dsp	d2	4435	13507	26
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mixer.dsp	d3	4435	12287	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mixer.dsp	d4	4435	10968	28
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mixer.dsp	dinf	4435	11882	37
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp	d1	8759	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@42 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp	d2	8759	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@42 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp	d3	8759	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@42 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp	d4	8759	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@42 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/modulations.dsp	dinf	8759	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@42 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mono_behind_delay.dsp	d1	282	1052	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mono_behind_delay.dsp	d2	282	1052	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mono_behind_delay.dsp	d3	282	1052	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mono_behind_delay.dsp	d4	282	1052	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/mono_behind_delay.dsp	dinf	282	1052	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/multibandfilter.dsp	d1	3529	12467	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/multibandfilter.dsp	d2	3529	12467	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/multibandfilter.dsp	d3	3529	12467	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/multibandfilter.dsp	d4	3529	12467	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/multibandfilter.dsp	dinf	3529	12467	21
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/neg_int_min.dsp	d1	554	833	5
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/neg_int_min.dsp	d2	554	833	5
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/neg_int_min.dsp	d3	554	833	5
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/neg_int_min.dsp	d4	554	833	5
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/neg_int_min.dsp	dinf	554	833	5
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/nfc_decoder.dsp	d1	31813	52146	22
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/nfc_decoder.dsp	d2	31813	50201	30
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/nfc_decoder.dsp	d3	31813	54230	41
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/nfc_decoder.dsp	d4	31813	36817	54
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/nfc_decoder.dsp	dinf	31813	36817	54
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noise.dsp	d1	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noise.dsp	d2	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noise.dsp	d3	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noise.dsp	d4	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noise.dsp	dinf	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noiseabs.dsp	d1	261	1006	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noiseabs.dsp	d2	261	1006	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noiseabs.dsp	d3	261	1006	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noiseabs.dsp	d4	261	1006	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noiseabs.dsp	dinf	261	1006	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noisemetadata.dsp	d1	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noisemetadata.dsp	d2	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noisemetadata.dsp	d3	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noisemetadata.dsp	d4	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/noisemetadata.dsp	dinf	257	972	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm1.dsp	d1	2778	9153	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm1.dsp	d2	2778	9374	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm1.dsp	d3	2778	9374	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm1.dsp	d4	2778	9374	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm1.dsp	dinf	2778	9374	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm2.dsp	d1	585	2526	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm2.dsp	d2	585	2526	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm2.dsp	d3	585	2526	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm2.dsp	d4	585	2526	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm2.dsp	dinf	585	2526	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm3.dsp	d1	867	10470	16
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm3.dsp	d2	867	5621	22
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm3.dsp	d3	867	5621	22
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm3.dsp	d4	867	5621	22
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/norm3.dsp	dinf	867	5621	22
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/notch.dsp	d1	430	1906	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/notch.dsp	d2	430	1906	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/notch.dsp	d3	430	1906	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/notch.dsp	d4	430	1906	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/notch.dsp	dinf	430	1906	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp	d1	506	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp	d2	506	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp	d3	506	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp	d4	506	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc.dsp	dinf	506	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp	d1	472	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp	d2	472	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp	d3	472	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp	d4	472	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osc_enable.dsp	dinf	472	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp	d1	327	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp	d2	327	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp	d3	327	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp	d4	327	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/osci.dsp	dinf	327	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@8 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/panpot.dsp	d1	635	798	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/panpot.dsp	d2	635	1257	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/panpot.dsp	d3	635	978	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/panpot.dsp	d4	635	978	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/panpot.dsp	dinf	635	978	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/par_fir_32.dsp	d1	894	3829	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/par_fir_32.dsp	d2	894	3829	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/par_fir_32.dsp	d3	894	3829	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/par_fir_32.dsp	d4	894	3829	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/par_fir_32.dsp	dinf	894	3829	2
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parametric_eq.dsp	d1	31393	79008	259
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parametric_eq.dsp	d2	31393	77217	259
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parametric_eq.dsp	d3	31393	77217	259
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parametric_eq.dsp	d4	31393	80418	301
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parametric_eq.dsp	dinf	31393	120723	527
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parseint.dsp	d1	2231	2412	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parseint.dsp	d2	2231	2412	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parseint.dsp	d3	2231	2412	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parseint.dsp	d4	2231	2412	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/parseint.dsp	dinf	2231	2412	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakNotch.dsp	d1	510	2214	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakNotch.dsp	d2	510	2214	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakNotch.dsp	d3	510	2214	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakNotch.dsp	d4	510	2214	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakNotch.dsp	dinf	510	2214	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakingEQ.dsp	d1	510	2145	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakingEQ.dsp	d2	510	2145	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakingEQ.dsp	d3	510	2145	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakingEQ.dsp	d4	510	2145	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/peakingEQ.dsp	dinf	510	2145	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phaser_flanger.dsp	d1	27042	66493	218
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phaser_flanger.dsp	d2	27042	64578	222
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phaser_flanger.dsp	d3	27042	64590	222
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phaser_flanger.dsp	d4	27042	68929	300
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phaser_flanger.dsp	dinf	27042	96752	466
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp	d1	301	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp	d2	301	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp	d3	301	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp	d4	301	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/phasor.dsp	dinf	301	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pitch_shifter.dsp	d1	533	3318	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pitch_shifter.dsp	d2	533	3318	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pitch_shifter.dsp	d3	533	3318	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pitch_shifter.dsp	d4	533	3318	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pitch_shifter.dsp	dinf	533	3318	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp	d1	948	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp	d2	948	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp	d3	948	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp	d4	948	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow.dsp	dinf	948	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@3 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_float_int.dsp	d1	388	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_float_int.dsp	d2	388	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_float_int.dsp	d3	388	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_float_int.dsp	d4	388	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_float_int.dsp	dinf	388	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_int_float.dsp	d1	404	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_int_float.dsp	d2	404	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_int_float.dsp	d3	404	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_int_float.dsp	d4	404	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/pow_int_float.dsp	dinf	404	512	0
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp	d1	324	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp	d2	324	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp	d3	324	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp	d4	324	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/precision.dsp	dinf	324	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/prefix.dsp	d1	226	5289	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/prefix.dsp	d2	226	5289	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/prefix.dsp	d3	226	5289	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/prefix.dsp	d4	226	5289	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/prefix.dsp	dinf	226	5289	6
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp	d1	620	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp	d2	620	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp	d3	620	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp	d4	620	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority.dsp	dinf	620	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority1.dsp	d1	7461	23983	385
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority1.dsp	d2	7461	29686	407
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority1.dsp	d3	7461	22488	473
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority1.dsp	d4	7461	21335	492
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/priority1.dsp	dinf	7461	21164	493
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/quadecho.dsp	d1	4020	3284	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/quadecho.dsp	d2	4020	3284	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/quadecho.dsp	d3	4020	3284	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/quadecho.dsp	d4	4020	3284	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/quadecho.dsp	dinf	4020	3284	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/remainder_mapp.dsp	d1	262	1383	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/remainder_mapp.dsp	d2	262	1383	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/remainder_mapp.dsp	d3	262	1383	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/remainder_mapp.dsp	d4	262	1383	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/remainder_mapp.dsp	dinf	262	1383	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_designer.dsp	d1	36017	39941	17
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_designer.dsp	d2	36017	39989	17
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_designer.dsp	d3	36017	44133	17
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_designer.dsp	d4	36017	44133	17
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_designer.dsp	dinf	36017	45141	17
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_tester.dsp	d1	400	5363	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_tester.dsp	d2	400	5363	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_tester.dsp	d3	400	5363	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_tester.dsp	d4	400	5363	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/reverb_tester.dsp	dinf	400	5363	12
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/round_rint_remainder.dsp	d1	474	2610	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/round_rint_remainder.dsp	d2	474	2610	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/round_rint_remainder.dsp	d3	474	2610	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/round_rint_remainder.dsp	d4	474	2610	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/round_rint_remainder.dsp	dinf	474	2610	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp	d1	255	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp	d2	255	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp	d3	255	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp	d4	255	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select2.dsp	dinf	255	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select3_fractional_selector.dsp	d1	392	2280	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select3_fractional_selector.dsp	d2	392	2280	10
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select3_fractional_selector.dsp	d3	392	2292	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select3_fractional_selector.dsp	d4	392	2292	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/select3_fractional_selector.dsp	dinf	392	2292	15
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/smoothdelay.dsp	d1	675	3941	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/smoothdelay.dsp	d2	675	4195	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/smoothdelay.dsp	d3	675	4195	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/smoothdelay.dsp	d4	675	4195	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/smoothdelay.dsp	dinf	675	4195	11
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp	d1	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp	d2	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp	d3	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp	d4	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/sound.dsp	dinf	cxx-error	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigSoundfileBuffer@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spat.dsp	d1	2275	4489	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spat.dsp	d2	2275	4489	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spat.dsp	d3	2275	4489	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spat.dsp	d4	2275	4489	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spat.dsp	dinf	2275	4489	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_level.dsp	d1	18056	73553	183
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_level.dsp	d2	18056	73553	183
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_level.dsp	d3	18056	73553	183
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_level.dsp	d4	18056	73553	183
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_level.dsp	dinf	18056	138171	519
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_tilt.dsp	d1	27224	64764	228
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_tilt.dsp	d2	27224	64764	228
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_tilt.dsp	d3	27224	64764	228
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_tilt.dsp	d4	27224	71960	270
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/spectral_tilt.dsp	dinf	27224	99475	436
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/stereoecho.dsp	d1	1673	2217	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/stereoecho.dsp	d2	1673	2217	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/stereoecho.dsp	d3	1673	2217	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/stereoecho.dsp	d4	1673	2217	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/stereoecho.dsp	dinf	1673	2217	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp	d1	529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp	d2	529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp	d3	529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp	d4	529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/subcontainer1.dsp	dinf	529	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/switcher.dsp	d1	668	864	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/switcher.dsp	d2	668	864	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/switcher.dsp	d3	668	864	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/switcher.dsp	d4	668	864	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/switcher.dsp	dinf	668	864	3
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp	d1	385	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp	d2	385	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp	d3	385	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp	d4	385	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table.dsp	dinf	385	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp	d1	194	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp	d2	194	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp	d3	194	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp	d4	194	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table1.dsp	dinf	194	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp	d1	1087	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp	d2	1087	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp	d3	1087	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp	d4	1087	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/table2.dsp	dinf	1087	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tapiir.dsp	d1	3319	7996	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tapiir.dsp	d2	3319	7996	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tapiir.dsp	d3	3319	7996	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tapiir.dsp	d4	3319	7996	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tapiir.dsp	dinf	3319	7996	8
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp	d1	804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@17 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp	d2	804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@17 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp	d3	804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@17 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp	d4	804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@17 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester.dsp	dinf	804	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@17 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp	d1	842	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp	d2	842	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp	d3	842	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp	d4	842	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tester2.dsp	dinf	842	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@19 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tf_exp.dsp	d1	1394	8640	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tf_exp.dsp	d2	1394	7606	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tf_exp.dsp	d3	1394	7606	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tf_exp.dsp	d4	1394	7606	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/tf_exp.dsp	dinf	1394	7606	29
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp	d1	2398	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@41 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp	d2	2398	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@41 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp	d3	2398	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@41 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp	d4	2398	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@41 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/thru_zero_flanger.dsp	dinf	2398	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@41 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vcf_wah_pedals.dsp	d1	28103	73153	337
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vcf_wah_pedals.dsp	d2	28103	70975	337
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vcf_wah_pedals.dsp	d3	28103	70975	337
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vcf_wah_pedals.dsp	d4	28103	76481	379
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vcf_wah_pedals.dsp	dinf	28103	117218	545
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vec_compound_operands.dsp	d1	201	2073	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vec_compound_operands.dsp	d2	201	2073	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vec_compound_operands.dsp	d3	201	2073	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vec_compound_operands.dsp	d4	201	2073	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vec_compound_operands.dsp	dinf	201	2073	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/virtual_analog_oscillators.dsp	d1	31856	92146	505
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/virtual_analog_oscillators.dsp	d2	31856	89619	505
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/virtual_analog_oscillators.dsp	d3	31856	93173	506
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/virtual_analog_oscillators.dsp	d4	31856	94435	548
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/virtual_analog_oscillators.dsp	dinf	31856	134245	847
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vocal_impulse_train.dsp	d1	224	2282	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vocal_impulse_train.dsp	d2	224	2282	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vocal_impulse_train.dsp	d3	224	2282	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vocal_impulse_train.dsp	d4	224	2282	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vocal_impulse_train.dsp	dinf	224	2282	7
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/volume.dsp	d1	362	1120	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/volume.dsp	d2	362	1120	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/volume.dsp	d3	362	1120	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/volume.dsp	d4	362	1120	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/volume.dsp	dinf	362	1120	4
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vumeter.dsp	d1	291	808	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vumeter.dsp	d2	291	808	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vumeter.dsp	d3	291	808	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vumeter.dsp	d4	291	808	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/vumeter.dsp	dinf	291	808	9
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp	d1	289	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp	d2	289	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp	d3	289	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp	d4	289	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform1.dsp	dinf	289	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigWaveform@1 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp	d1	350	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp	d2	350	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp	d3	350	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp	d4	350	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform2.dsp	dinf	350	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp	d1	542	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp	d2	542	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp	d3	542	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp	d4	542	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform3.dsp	dinf	542	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp	d1	413	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp	d2	413	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp	d3	413	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp	d4	413	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform4.dsp	dinf	413	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@0 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp	d1	656	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp	d2	656	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp	d3	656	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp	d4	656	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform5.dsp	dinf	656	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp	d1	939	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp	d2	939	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp	d3	939	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp	d4	939	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/waveform6.dsp	dinf	939	vsig: ok vsig-cpp: not emitted : unsupported Opaque/SigRDTbl@4 	-
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/zita_rev1.dsp	d1	6416	26493	27
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/zita_rev1.dsp	d2	6416	26124	33
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/zita_rev1.dsp	d3	6416	26707	39
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/zita_rev1.dsp	d4	6416	25405	43
+/home/user/faust-vectoriel/tests/impulse-tests/dsp/zita_rev1.dsp	dinf	6416	25184	44
