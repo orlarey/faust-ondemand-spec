@@ -1,0 +1,50 @@
+== 90433ba (cost unweighted)
+check (fusion-verification-90433ba-b1e6.tsv) : 178 programs, 0 failures, largest relative error 1.29e-11 (violin)
+budget	programs	S_vec_budget/S_vec_0	S_scal_unchanged	smaller	larger	S_vec<S_scal
+2	178	0.957	True	71	12	10
+8	178	0.928	True	84	10	10
+1000000	178	1.180	True	72	25	11
+times, budget 8 against 0, the 94 programs whose code the budget 8 changes :
+  VsigTDsp : geometric mean 1.060, median 1.013, min 0.753, max 1.945 ; faster by 5 % or more 13, slower by 5 % or more 29
+  VsigMDsp (mixed) : geometric mean 1.006
+  ScalDsp (unchanged code, the noise) : geometric mean 0.996, min 0.925, max 1.063
+  largest relative error of VsigTDsp in the bench runs : 1.29e-11
+  budget 0 : VsigTDsp faster than ScalDsp for 11 programs, geometric mean VsigTDsp/ScalDsp 1.949
+  budget 8 : VsigTDsp faster than ScalDsp for 10 programs, geometric mean VsigTDsp/ScalDsp 2.074
+  largest gains and losses (ratio, VsigTDsp ns budget 0 -> 8, ScalDsp ns) :
+    0.753	flanger.dsp	17.899 -> 13.47	8.564
+    0.833	ftz_bounded_rec.dsp	8.888 -> 7.4	4.065
+    0.842	select3_fractional_selector.dsp	1.332 -> 1.121	0.179
+    0.865	harpe.dsp	64.244 -> 55.561	25.29
+    0.877	oneSourceToStereo.dsp	55.627 -> 48.783	0.315
+    1.633	sallenKeyOnePole.dsp	43.267 -> 70.666	3.702
+    1.664	fourSourcesToOcto.dsp	59.85 -> 99.58	2.158
+    1.706	sallenKeyOnePoleHPF.dsp	42.21 -> 72.024	3.597
+    1.723	sallenKeyOnePoleLPF.dsp	42.966 -> 74.027	3.697
+    1.945	phaser.dsp	65.439 -> 127.276	107.98
+
+== 6bce67a (cost weighted)
+check (fusion-verification-6bce67a-b8.tsv) : 178 programs, 0 failures, largest relative error 1.29e-11 (violin)
+budget	programs	S_vec_budget/S_vec_0	S_scal_unchanged	smaller	larger	S_vec<S_scal
+2	178	0.963	True	66	14	10
+8	178	0.957	True	78	13	10
+32	178	0.954	True	80	15	11
+times, budget 8 against 0, the 91 programs whose code the budget 8 changes :
+  VsigTDsp : geometric mean 1.004, median 0.999, min 0.802, max 1.496 ; faster by 5 % or more 13, slower by 5 % or more 15
+  VsigMDsp (mixed) : geometric mean 1.006
+  ScalDsp (unchanged code, the noise) : geometric mean 1.003, min 0.914, max 1.126
+  largest relative error of VsigTDsp in the bench runs : 1.29e-11
+  budget 0 : VsigTDsp faster than ScalDsp for 10 programs, geometric mean VsigTDsp/ScalDsp 1.958
+  budget 8 : VsigTDsp faster than ScalDsp for 10 programs, geometric mean VsigTDsp/ScalDsp 1.961
+  largest gains and losses (ratio, VsigTDsp ns budget 0 -> 8, ScalDsp ns) :
+    0.802	flanger.dsp	18.077 -> 14.506	8.606
+    0.841	oneSourceToStereo.dsp	53.404 -> 44.888	0.284
+    0.873	select3_fractional_selector.dsp	1.3 -> 1.135	0.18
+    0.894	harpe.dsp	62.315 -> 55.723	24.684
+    0.895	spectral_tilt.dsp	320.507 -> 286.967	271.241
+    1.112	reverb_tester.dsp	9.104 -> 10.122	10.568
+    1.134	spectralLevel.dsp	327.767 -> 371.529	304.764
+    1.154	sawtoothLab.dsp	72.912 -> 84.156	22.036
+    1.397	wfs.dsp	31.751 -> 44.357	18.081
+    1.496	springreverb.dsp	73.975 -> 110.685	64.337
+
