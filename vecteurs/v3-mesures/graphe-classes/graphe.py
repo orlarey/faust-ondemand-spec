@@ -12,6 +12,7 @@ and <exports>/measures.tsv (one -vsig-tsv line per run) and <exports>/compiler.t
 the fusion budgets B of the tile emitter, <exports>/E-S-bB.loops, written by -vsig-cpp-loops :
     a <array> <class> <rate> <where> <why> <loops> : <member nodes>
     r <array> : <reader arrays, -1 for an output>
+The bipartitions of the per-sample graph come from ../coupures/coupe.py, on the budget-0 loops.
 
 Regularization only appends nodes (lifted = 1) and rewires their consumers, so the node ids of
 an example are the same in every setting.  The layout is computed once per example, on the
@@ -23,7 +24,30 @@ import sys
 from collections import defaultdict
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "coupures"))
+import coupe  # noqa: E402
 import rum  # noqa: E402
+
+# the bipartitions shown : (key, classes kept whole, least balance)
+CUTS = [("n25", False, 0.25), ("n40", False, 0.40), ("c25", True, 0.25)]
+
+
+def cuts_of(graph, loops, ids):
+    out = {}
+    for key, by_class, least in CUTS:
+        G = coupe.Graph(graph, loops, 128, by_class)
+        if sum(G.cw) == 0:
+            continue
+        s = coupe.summary(G, 128)
+        r = coupe.best(s["recs"], least)
+        if r is None:
+            out[key] = dict(none=True, comps=G.m, W=s["W"], bigcomp=round(s["bigcomp"], 3))
+            continue
+        loop, buf = coupe.loops_of(G, r, ids)
+        out[key] = dict(loop=loop, buf=buf, balance=round(r["balance"], 3), w1=r["w1"], W=s["W"],
+                        buffers=r["buffers"], values=s["values"], comps=G.m, cands=s["cands"],
+                        front=[[round(f["balance"], 3), f["buffers"]] for f in s["front"]])
+    return out
 
 EXAMPLES = [
     ("banc", "Banc de quatre résonateurs",
@@ -307,6 +331,8 @@ def main():
                 rum={b: rum.Program(os.path.join(src, "%s-%s.txt" % (name, tag)),
                                     os.path.join(src, "%s-%s-b%s.loops" % (name, tag, b))).loops()
                      for b in BUDGETS},
+                cuts=cuts_of(os.path.join(src, "%s-%s.txt" % (name, tag)),
+                             os.path.join(src, "%s-%s-b0.loops" % (name, tag)), sorted(nodes)),
                 stats=dict(nodes=len(nodes), classes=len(size),
                            wide=sum(1 for s in size.values() if s > 1),
                            lscal=m.get("lscal"), lvec=m.get("lvec"), compress=m.get("compress"),

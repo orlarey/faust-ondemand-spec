@@ -278,6 +278,27 @@ pour voir.
   R = 24, et le coût est multiplié par 13. Le temps mesuré augmente de
   6 % : le sens est juste, l'ampleur ne l'est pas.
 
+## Coupe en deux
+
+La barre « Coupe en deux » affiche la meilleure coupure du graphe par échantillon en deux boucles.
+La méthode, sa vérification et les résultats sur le corpus sont dans `../coupures/README.md`.
+
+- Bleu : la première boucle. Orange : la seconde. Gris : hors des boucles (constante, contrôle,
+  entrée).
+- Contour rouge : valeur écrite dans un tampon. Arête rouge : lecture de ce tampon par la seconde
+  boucle.
+- Trois choix : équilibre ≥ 0,25 ; équilibre ≥ 0,40 ; classes entières à équilibre ≥ 0,25.
+
+À d = 1 sans régularisation :
+
+| exemple | équilibre ≥ 0,25 : tampons | classes entières : tampons |
+| :--- | ---: | ---: |
+| banc | 3 | 3 |
+| cascades | 0 (deux parties indépendantes) | 1 |
+| dbmeter | 8 | 8 |
+| DNN | 4 | 5 |
+| phaser | 10 | 16 |
+
 ## Reproduire
 
 ```sh

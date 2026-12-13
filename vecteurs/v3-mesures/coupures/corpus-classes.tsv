@@ -1,0 +1,168 @@
+program	nodes	classes	comps	levels	width	W	values	bigcomp	cands	front	buf_b10	buf_b25	buf_b40	order_b25	order_b40	best_balance	front_points
+examples_ambisonics_fourSourcesToOcto	512	89	89	20	13	852	504	0.150	57	7	20	32	32	32	36	0.498	0.066/12 0.108/20 0.150/24 0.225/28 0.441/32 0.446/36 0.498/44
+examples_ambisonics_oneSourceToStereo	376	51	51	22	7	677	374	0.071	58	7	16	16	38	16	83	0.495	0.037/4 0.078/10 0.292/16 0.402/38 0.477/62 0.484/84 0.495/128
+examples_analysis_FFT	253	41	33	23	5	2576	244	0.342	15	4	17	17	19	17	19	0.453	0.008/1 0.057/3 0.399/17 0.453/19
+examples_analysis_dbmeter	104	13	11	11	1	136	80	0.471	7	1	8	8	-	8	-	0.353	0.353/8
+examples_analysis_spectralLevel	1047	260	72	51	6	1740	397	0.314	28	8	6	25	30	26	30	0.493	0.048/4 0.069/5 0.138/6 0.198/14 0.373/25 0.385/29 0.454/30 0.493/34
+examples_analysis_spectralTiltLab	1852	593	347	155	19	3422	1141	0.160	58	2	1	1	1	3	3	0.499	0.492/1 0.499/3
+examples_analysis_vumeter	22	11	9	9	1	32	16	0.500	6	1	2	2	2	2	2	0.438	0.438/2
+examples_delayEcho_echo	4	4	2	2	1	5	1	0.800	1	1	1	-	-	-	-	0.200	0.200/1
+examples_delayEcho_quadEcho	16	4	2	2	1	20	4	0.800	1	1	4	-	-	-	-	0.200	0.200/4
+examples_delayEcho_smoothDelay	52	41	12	7	3	54	14	0.537	8	2	3	3	3	3	3	0.463	0.037/2 0.463/3
+examples_delayEcho_stereoEcho	8	4	2	2	1	10	2	0.800	1	1	2	-	-	-	-	0.200	0.200/2
+examples_delayEcho_tapiir	98	11	7	6	2	146	42	0.658	9	3	6	6	-	6	-	0.260	0.014/2 0.027/4 0.260/6
+examples_dynamic_compressor	40	36	31	27	3	60	33	0.133	20	4	3	3	3	3	3	0.500	0.067/2 0.400/3 0.400/3 0.500/4
+examples_dynamic_distortion	18	18	18	16	3	33	17	0.242	15	1	1	1	1	1	1	0.485	0.485/1
+examples_dynamic_gateCompressor	1829	564	349	161	19	3374	1139	0.162	58	2	1	1	1	4	4	0.499	0.484/1 0.499/4
+examples_dynamic_noiseGate	60	56	42	40	2	65	44	0.123	24	3	3	3	3	3	3	0.431	0.031/2 0.031/2 0.431/3
+examples_dynamic_volume	2	2	2	2	1	2	1	0.500	1	1	1	1	1	1	1	0.500	0.500/1
+examples_filtering_APF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_BPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_DNN	130	10	10	10	1	183	122	0.219	7	1	5	5	5	5	5	0.475	0.475/5
+examples_filtering_HPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_LPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_bandFilter	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_cryBaby	41	37	33	14	5	51	33	0.196	39	6	3	3	3	4	4	0.490	0.039/1 0.039/1 0.098/2 0.412/3 0.431/4 0.490/5
+examples_filtering_diodeLadder	136	124	69	26	5	244	70	0.406	37	6	3	6	12	9	13	0.500	0.049/2 0.230/3 0.270/6 0.348/8 0.402/12 0.500/13
+examples_filtering_filterBank	1097	648	198	66	6	1636	466	0.112	83	9	7	11	26	17	30	0.495	0.053/6 0.101/7 0.219/8 0.295/11 0.344/12 0.356/17 0.377/22 0.493/26 0.495/36
+examples_filtering_graphicEqLab	2827	1119	473	159	19	4886	1526	0.112	57	6	1	1	12	3	31	0.500	0.356/1 0.405/12 0.417/14 0.461/27 0.492/32 0.500/41
+examples_filtering_highShelf	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_korg35HPF	54	54	37	16	4	87	37	0.253	32	4	2	2	2	4	5	0.494	0.402/2 0.460/4 0.494/6 0.494/6
+examples_filtering_korg35LPF	55	55	40	15	5	87	40	0.207	43	4	2	2	2	4	5	0.494	0.414/2 0.471/4 0.494/6 0.494/6
+examples_filtering_lfBoost	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_lowBoost	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_lowCut	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_lowShelf	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_moogHalfLadder	59	57	39	16	5	93	40	0.280	32	5	2	2	3	4	4	0.495	0.032/1 0.290/2 0.419/3 0.473/4 0.495/5
+examples_filtering_moogLadder	57	53	33	12	5	94	34	0.277	31	4	2	2	3	2	4	0.500	0.383/2 0.415/3 0.436/4 0.500/5
+examples_filtering_moogVCF	214	196	145	39	16	323	150	0.068	91	9	5	7	8	16	18	0.498	0.043/3 0.130/5 0.331/7 0.402/8 0.409/9 0.458/12 0.474/16 0.495/17 0.498/25
+examples_filtering_multibandFilter	20	20	20	20	1	80	19	0.062	19	1	1	1	1	1	1	0.500	0.500/1
+examples_filtering_notch	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_oberheim	54	54	32	14	4	100	33	0.320	42	4	2	2	4	2	5	0.500	0.040/1 0.350/2 0.490/4 0.500/6
+examples_filtering_oberheimBPF	48	48	26	11	4	87	26	0.368	23	5	2	2	4	2	4	0.471	0.046/1 0.310/2 0.356/3 0.437/4 0.471/5
+examples_filtering_oberheimBSF	52	52	30	14	4	95	32	0.337	32	5	2	2	3	2	4	0.495	0.042/1 0.284/2 0.411/3 0.484/4 0.495/5
+examples_filtering_oberheimHPF	49	49	27	12	4	91	27	0.352	26	6	2	2	4	2	4	0.462	0.044/1 0.297/2 0.396/3 0.418/4 0.451/5 0.462/6
+examples_filtering_oberheimLPF	49	49	27	12	4	88	28	0.364	29	5	2	2	4	2	4	0.466	0.045/1 0.398/2 0.455/4 0.466/5 0.466/5
+examples_filtering_parametricEqLab	2295	649	341	119	20	4144	1277	0.199	54	3	1	1	1	4	7	0.483	0.413/1 0.448/7 0.483/8
+examples_filtering_parametricEqualizer	129	112	60	29	4	203	77	0.158	39	8	2	4	10	4	10	0.498	0.015/1 0.217/2 0.286/4 0.305/5 0.365/7 0.384/8 0.448/10 0.498/11
+examples_filtering_peakNotch	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_peakingEQ	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+examples_filtering_sallenKey2ndOrder	46	44	29	13	4	80	30	0.237	36	4	2	2	3	2	3	0.500	0.050/1 0.338/2 0.450/3 0.500/4
+examples_filtering_sallenKey2ndOrderBPF	43	41	26	11	4	74	26	0.257	29	3	2	2	3	2	3	0.500	0.041/1 0.365/2 0.500/3
+examples_filtering_sallenKey2ndOrderHPF	44	42	27	12	4	78	27	0.244	32	5	2	2	2	2	2	0.500	0.038/1 0.449/2 0.487/4 0.487/4 0.500/6
+examples_filtering_sallenKey2ndOrderLPF	45	43	28	13	4	76	29	0.250	30	5	2	2	3	2	4	0.500	0.039/1 0.355/2 0.487/3 0.487/3 0.500/4
+examples_filtering_sallenKeyOnePole	35	35	31	16	3	54	31	0.148	34	1	2	2	2	2	4	0.500	0.500/2
+examples_filtering_sallenKeyOnePoleHPF	35	35	31	16	3	54	31	0.148	34	1	2	2	2	2	4	0.500	0.500/2
+examples_filtering_sallenKeyOnePoleLPF	33	33	29	14	3	51	29	0.157	39	1	2	2	2	2	4	0.490	0.490/2
+examples_filtering_spectralTilt	24	24	14	12	2	34	15	0.265	13	1	1	1	1	1	1	0.500	0.500/1
+examples_filtering_vcfWahLab	2009	720	464	126	22	3648	1255	0.150	59	2	1	1	1	5	5	0.500	0.477/1 0.500/18
+examples_filtering_vocoder	1333	286	80	21	10	1859	270	0.099	57	9	8	17	29	21	33	0.498	0.037/3 0.100/8 0.175/10 0.186/15 0.386/17 0.395/27 0.449/29 0.449/32 0.498/33
+examples_filtering_wahPedal	24	16	11	8	2	24	10	0.583	12	3	1	2	-	2	-	0.292	0.125/1 0.250/2 0.292/3
+examples_generator_filterOsc	22	22	14	8	3	37	13	0.270	15	4	2	3	3	3	3	0.459	0.081/1 0.189/2 0.405/3 0.459/4
+examples_generator_noise	3	3	3	3	1	4	2	0.500	2	1	1	1	1	1	1	0.500	0.500/1
+examples_generator_noiseMetadata	3	3	3	3	1	4	2	0.500	2	1	1	1	1	1	1	0.500	0.500/1
+examples_generator_oteyPianoV1	298	108	43	31	3	411	75	0.399	14	3	6	6	6	6	6	0.499	0.088/1 0.453/6 0.499/7
+examples_generator_oteyPianoV2	248	90	50	40	3	449	80	0.510	10	2	1	2	-	2	-	0.361	0.109/1 0.361/2
+examples_generator_sawtoothLab	683	211	203	42	19	1510	661	0.048	103	7	31	31	43	64	85	0.497	0.048/13 0.087/22 0.272/31 0.338/37 0.413/43 0.475/55 0.497/73
+examples_generator_virtualAnalog	1184	427	411	43	28	2331	1141	0.031	111	7	56	56	62	105	145	0.499	0.092/28 0.299/56 0.359/59 0.414/62 0.472/65 0.478/110 0.499/150
+examples_generator_virtualAnalogLab	2445	883	628	117	30	4394	1690	0.124	72	3	1	1	1	6	6	0.499	0.470/1 0.484/45 0.499/58
+examples_misc_capture	17	17	13	12	2	17	12	0.176	23	2	1	1	1	1	1	0.471	0.471/1 0.471/1
+examples_misc_matrix	72	2	2	2	1	120	64	0.533	1	1	64	64	64	64	64	0.467	0.467/64
+examples_misc_mixer	155	29	25	24	2	217	133	0.295	24	4	2	8	-	8	-	0.373	0.161/2 0.300/8 0.369/16 0.373/17
+examples_misc_statespace	96	17	15	8	3	136	53	0.515	16	4	5	5	-	5	-	0.360	0.037/4 0.294/5 0.353/9 0.360/15
+examples_misc_switcher	2	1	1	1	1	2	0	1.000	0	0	-	-	-	-	-	0.000	
+examples_phasing_flanger	72	44	34	22	3	77	53	0.156	41	4	2	3	3	4	6	0.494	0.052/1 0.182/2 0.403/3 0.494/5
+examples_phasing_phaser	360	71	45	34	4	713	196	0.283	26	6	8	16	24	16	24	0.495	0.049/2 0.102/8 0.111/12 0.282/16 0.380/20 0.495/24
+examples_phasing_phaserFlangerLab	2157	582	349	109	22	4034	1307	0.136	67	5	2	2	2	7	7	0.500	0.432/2 0.434/6 0.449/25 0.496/36 0.500/74
+examples_physicalModeling_djembeMIDI	294	55	26	20	2	341	102	0.587	10	2	1	-	-	-	-	0.238	0.179/1 0.238/20
+examples_physicalModeling_elecGuitarMIDI	276	141	90	25	8	376	178	0.404	48	8	3	3	19	15	27	0.492	0.008/2 0.263/3 0.274/5 0.354/13 0.402/19 0.449/27 0.484/37 0.492/47
+examples_physicalModeling_guitarMIDI	273	139	89	24	8	371	176	0.399	51	8	3	3	19	18	28	0.496	0.005/1 0.267/3 0.270/6 0.364/13 0.407/19 0.450/27 0.488/37 0.496/48
+examples_physicalModeling_karplus	118	78	59	22	6	152	86	0.395	31	8	3	8	15	9	17	0.500	0.086/2 0.197/3 0.230/6 0.303/8 0.355/11 0.401/15 0.441/17 0.500/22
+examples_physicalModeling_modularInterpInstrMIDI	762	158	102	31	8	942	345	0.425	24	2	1	1	1	2	40	0.448	0.400/1 0.448/40
+examples_physicalModeling_nylonGuitarMIDI	273	139	89	24	8	371	176	0.399	51	8	3	3	19	18	28	0.496	0.005/1 0.267/3 0.270/6 0.364/13 0.407/19 0.450/27 0.488/37 0.496/48
+examples_physicalModeling_violin	223	96	54	19	6	296	140	0.473	21	11	12	27	52	27	52	0.470	0.057/1 0.088/10 0.145/12 0.189/19 0.247/25 0.291/27 0.331/37 0.399/45 0.439/52 0.446/55 0.470/58
+examples_reverb_dattorro	100	64	49	16	15	103	67	0.272	55	3	2	2	5	5	6	0.485	0.330/2 0.456/5 0.485/6
+examples_reverb_fdnRev	5096	73	19	12	3	6822	107	0.978	1	1	-	-	-	-	-	0.005	0.005/6
+examples_reverb_freeverb	276	18	9	7	2	366	58	0.842	5	3	26	-	-	-	-	0.131	0.011/1 0.016/3 0.131/26
+examples_reverb_reverbDesigner	5096	73	19	12	3	6822	107	0.978	1	1	-	-	-	-	-	0.005	0.005/6
+examples_reverb_reverbTester	27	13	13	7	3	41	25	0.171	24	3	3	4	4	4	6	0.488	0.049/2 0.146/3 0.488/4
+examples_reverb_springreverb	481	69	18	18	1	856	108	0.690	7	1	8	8	-	8	-	0.271	0.271/8
+examples_reverb_zitaRev	397	83	26	13	4	559	41	0.733	6	2	4	4	-	4	-	0.250	0.004/2 0.250/4
+examples_reverb_zitaRevFDN	274	37	4	3	2	418	16	0.962	1	1	-	-	-	-	-	0.019	0.019/8
+examples_spat_panpot	2	1	1	1	1	2	0	1.000	0	0	-	-	-	-	-	0.000	
+examples_spat_spat	16	2	2	2	1	16	8	0.500	1	1	8	8	8	8	8	0.500	0.500/8
+examples_spat_spcap	8	1	1	1	1	8	0	1.000	0	0	-	-	-	-	-	0.000	
+examples_spat_wfs	84	8	8	7	2	120	76	0.333	7	3	8	8	8	8	8	0.467	0.067/2 0.400/8 0.467/16
+tests_impulse-tests_dsp_APF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_BPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_HPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_LPF	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_bandfilter	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_bells	1091	31	12	8	3	2139	320	0.776	6	2	60	-	-	-	-	0.182	0.122/60 0.182/110
+tests_impulse-tests_dsp_capture	17	17	13	11	2	17	12	0.176	23	2	1	1	1	1	1	0.471	0.471/1 0.471/1
+tests_impulse-tests_dsp_carre_volterra	84	67	65	38	4	138	79	0.116	46	4	1	1	2	1	2	0.500	0.399/1 0.420/2 0.500/3 0.500/3
+tests_impulse-tests_dsp_comb_bug_exp	61	61	51	17	8	72	50	0.083	69	3	2	2	2	4	5	0.500	0.069/1 0.472/2 0.500/5
+tests_impulse-tests_dsp_constant	11	9	9	7	2	14	10	0.214	13	4	1	2	3	2	3	0.500	0.214/1 0.357/2 0.357/2 0.500/3
+tests_impulse-tests_dsp_cubic_distortion	302	134	126	113	5	938	293	0.128	18	9	4	10	14	10	14	0.463	0.077/1 0.097/2 0.148/4 0.199/6 0.247/8 0.299/10 0.350/12 0.409/14 0.463/16
+tests_impulse-tests_dsp_dbmeter	96	12	10	10	1	128	72	0.500	6	1	8	8	-	8	-	0.375	0.375/8
+tests_impulse-tests_dsp_delay-single-value-amount	7	5	5	3	2	7	4	0.286	7	1	0	0	0	1	3	0.429	0.429/0
+tests_impulse-tests_dsp_delays	9	3	3	3	1	9	6	0.333	2	2	3	3	-	3	-	0.333	0.333/3 0.333/3
+tests_impulse-tests_dsp_echo	4	4	2	2	1	5	1	0.800	1	1	1	-	-	-	-	0.200	0.200/1
+tests_impulse-tests_dsp_echo_bug	19	19	17	11	2	19	16	0.158	29	4	1	2	2	2	2	0.474	0.211/1 0.421/2 0.474/3 0.474/3
+tests_impulse-tests_dsp_freeverb	172	19	18	5	5	276	130	0.145	32	6	16	16	40	42	44	0.471	0.007/2 0.355/16 0.406/40 0.442/44 0.449/46 0.471/50
+tests_impulse-tests_dsp_ftz_bounded_rec	18	14	13	11	2	24	13	0.167	19	2	2	2	2	2	2	0.500	0.042/1 0.500/2
+tests_impulse-tests_dsp_gate_compressor	554	269	243	203	6	1323	523	0.091	26	5	1	1	7	2	7	0.499	0.345/1 0.348/2 0.400/4 0.448/7 0.499/10
+tests_impulse-tests_dsp_harpe	285	34	24	19	3	391	193	0.225	19	3	11	11	11	11	11	0.499	0.023/3 0.414/11 0.499/12
+tests_impulse-tests_dsp_highShelf	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_int_rem_sign	22	13	13	11	2	40	17	0.500	18	3	2	2	-	2	-	0.375	0.025/1 0.250/2 0.375/3
+tests_impulse-tests_dsp_karplus	23	23	15	13	2	29	14	0.276	17	5	1	1	1	1	1	0.483	0.448/1 0.483/2 0.483/2 0.483/2 0.483/2
+tests_impulse-tests_dsp_karplus32	215	27	19	17	2	373	112	0.686	7	2	32	32	-	32	-	0.257	0.056/1 0.257/32
+tests_impulse-tests_dsp_lazyselect_sharesums	62	13	11	8	3	124	44	0.516	6	1	8	8	-	8	-	0.323	0.323/8
+tests_impulse-tests_dsp_lfboost	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_logical	57	57	57	6	12	57	51	0.018	53	6	5	5	10	12	12	0.491	0.035/2 0.035/2 0.035/2 0.053/3 0.298/5 0.491/10
+tests_impulse-tests_dsp_lowShelf	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_lowboost	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_lowcut	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_math_simp	28	17	17	4	6	29	15	0.138	46	1	0	0	0	2	6	0.483	0.483/0
+tests_impulse-tests_dsp_matrix	72	2	2	2	1	120	64	0.533	1	1	64	64	64	64	64	0.467	0.467/64
+tests_impulse-tests_dsp_mixer	154	29	25	23	2	216	132	0.296	25	4	2	8	-	8	-	0.380	0.157/2 0.296/8 0.370/16 0.380/17
+tests_impulse-tests_dsp_mono_behind_delay	6	6	3	2	2	6	2	0.667	2	1	1	-	-	-	-	0.167	0.167/1
+tests_impulse-tests_dsp_multibandfilter	20	20	20	20	1	80	19	0.062	19	1	1	1	1	1	1	0.500	0.500/1
+tests_impulse-tests_dsp_neg_int_min	4	4	4	4	1	4	3	0.250	3	1	1	1	1	1	1	0.500	0.500/1
+tests_impulse-tests_dsp_nfc_decoder	820	25	17	12	4	1164	364	0.316	19	6	16	16	32	16	32	0.460	0.002/2 0.002/2 0.290/16 0.306/18 0.443/32 0.460/66
+tests_impulse-tests_dsp_noise	3	3	3	3	1	4	2	0.500	2	1	1	1	1	1	1	0.500	0.500/1
+tests_impulse-tests_dsp_noiseabs	4	4	4	4	1	4	3	0.250	3	1	1	1	1	1	1	0.500	0.500/1
+tests_impulse-tests_dsp_noisemetadata	3	3	3	3	1	4	2	0.500	2	1	1	1	1	1	1	0.500	0.500/1
+tests_impulse-tests_dsp_norm2	8	8	8	2	6	16	2	0.500	15	1	0	0	0	1	2	0.438	0.438/0
+tests_impulse-tests_dsp_norm3	15	11	11	8	3	15	10	0.133	22	3	0	0	1	1	1	0.467	0.333/0 0.467/1 0.467/1
+tests_impulse-tests_dsp_notch	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_panpot	2	1	1	1	1	2	0	1.000	0	0	-	-	-	-	-	0.000	
+tests_impulse-tests_dsp_par_fir_32	1	1	1	1	1	63	0	1.000	0	0	-	-	-	-	-	0.000	
+tests_impulse-tests_dsp_parametric_eq	604	263	256	179	7	1629	590	0.098	29	6	1	1	13	3	13	0.499	0.265/1 0.298/3 0.350/6 0.399/9 0.450/13 0.499/16
+tests_impulse-tests_dsp_peakNotch	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_peakingEQ	2	2	2	2	1	8	1	0.625	1	1	1	1	-	1	-	0.375	0.375/1
+tests_impulse-tests_dsp_phaser_flanger	653	248	217	147	7	1485	540	0.081	33	3	2	2	2	4	4	0.500	0.416/2 0.449/4 0.500/8
+tests_impulse-tests_dsp_pitch_shifter	30	30	28	9	7	40	27	0.300	46	7	1	1	3	1	3	0.500	0.300/1 0.350/2 0.350/2 0.400/3 0.450/5 0.450/5 0.500/6
+tests_impulse-tests_dsp_prefix	5	4	4	2	3	5	1	0.400	5	2	0	0	0	0	0	0.400	0.400/0 0.400/0
+tests_impulse-tests_dsp_priority1	574	318	318	19	64	611	543	0.041	103	6	2	19	19	50	85	0.499	0.108/2 0.123/3 0.196/7 0.460/19 0.493/40 0.499/83
+tests_impulse-tests_dsp_quadecho	16	4	2	2	1	20	4	0.800	1	1	4	-	-	-	-	0.200	0.200/4
+tests_impulse-tests_dsp_remainder_mapp	11	9	9	6	2	42	7	0.571	14	2	0	1	1	1	1	0.429	0.238/0 0.429/1
+tests_impulse-tests_dsp_reverb_designer	1986	55	16	10	3	5116	57	0.987	1	1	-	-	-	-	-	0.006	0.006/5
+tests_impulse-tests_dsp_reverb_tester	23	12	12	7	2	33	21	0.212	17	2	2	2	2	3	4	0.485	0.424/2 0.485/3
+tests_impulse-tests_dsp_round_rint_remainder	18	8	8	6	3	45	11	0.533	7	3	2	3	3	3	3	0.467	0.022/1 0.244/2 0.467/3
+tests_impulse-tests_dsp_select3_fractional_selector	14	9	9	8	2	14	12	0.143	9	2	1	2	2	2	2	0.429	0.214/1 0.429/2
+tests_impulse-tests_dsp_smoothdelay	50	39	10	6	3	52	12	0.558	6	3	3	3	3	3	3	0.404	0.038/2 0.404/3 0.404/3
+tests_impulse-tests_dsp_spat	24	3	3	3	1	24	16	0.333	2	2	8	8	-	8	-	0.333	0.333/8 0.333/8
+tests_impulse-tests_dsp_spectral_level	530	182	182	182	1	1781	529	0.135	15	9	12	23	30	23	30	0.488	0.049/4 0.099/8 0.150/12 0.199/15 0.249/19 0.298/23 0.348/26 0.377/28 0.488/30
+tests_impulse-tests_dsp_spectral_tilt	506	229	227	180	6	1239	499	0.097	27	5	1	1	9	2	9	0.497	0.301/1 0.349/4 0.398/6 0.450/9 0.497/12
+tests_impulse-tests_dsp_stereoecho	8	4	2	2	1	10	2	0.800	1	1	2	-	-	-	-	0.200	0.200/2
+tests_impulse-tests_dsp_switcher	2	1	1	1	1	2	0	1.000	0	0	-	-	-	-	-	0.000	
+tests_impulse-tests_dsp_tapiir	98	11	7	6	2	146	42	0.658	9	3	6	6	-	6	-	0.260	0.014/2 0.027/4 0.260/6
+tests_impulse-tests_dsp_tf_exp	29	27	27	17	2	64	28	0.078	30	2	2	2	2	2	2	0.500	0.062/1 0.500/2
+tests_impulse-tests_dsp_vcf_wah_pedals	695	389	336	160	16	1648	612	0.073	46	2	1	1	1	3	3	0.499	0.475/1 0.499/3
+tests_impulse-tests_dsp_vec_compound_operands	6	6	6	3	4	8	2	0.375	9	2	0	0	1	0	1	0.500	0.375/0 0.500/1
+tests_impulse-tests_dsp_virtual_analog_oscillators	925	550	504	151	26	1978	861	0.061	61	4	1	1	1	4	4	0.500	0.438/1 0.491/4 0.499/21 0.500/29
+tests_impulse-tests_dsp_vocal_impulse_train	11	9	7	7	1	25	8	0.400	5	2	1	1	2	1	2	0.440	0.320/1 0.440/2
+tests_impulse-tests_dsp_volume	3	3	3	3	1	3	2	0.333	2	2	1	1	-	1	-	0.333	0.333/1 0.333/1
+tests_impulse-tests_dsp_vumeter	20	10	8	8	1	30	14	0.533	5	1	2	2	2	2	2	0.400	0.400/2
+tests_impulse-tests_dsp_zita_rev1	331	63	15	8	3	533	57	0.884	6	4	24	-	-	-	-	0.107	0.004/2 0.009/4 0.054/16 0.107/24
