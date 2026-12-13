@@ -72,6 +72,9 @@ footer code { font-size: 12px; }
 .n { cursor: pointer; }
 .halo { opacity: .38; }
 .halo.multi { stroke: var(--ink); stroke-dasharray: 3 2; stroke-width: 1; }
+.halo.over { stroke: var(--red); stroke-width: 2.2; opacity: .75; }
+.info .rum { font-variant-numeric: tabular-nums; }
+.info .bad { color: var(--red); font-weight: 600; }
 .e.inl { stroke-width: .9; opacity: .75; }
 .e.mem { stroke: var(--ink); stroke-width: 2.6; opacity: .62; }
 .e.mem.mix { stroke: var(--red); opacity: .9; }
@@ -127,6 +130,7 @@ svg.dim .e.on { stroke-width: 2; }
   <div><svg width="22" height="16"><rect x="1" y="2" width="20" height="12" rx="3" fill="var(--single)" stroke="var(--ink)" stroke-dasharray="3 2"/></svg><b>Contour pointillé</b> : nœud virtuel ajouté par la régularisation (1 × s, 0 + s).</div>
   <div><svg width="34" height="20"><rect x="1" y="1" width="32" height="18" rx="7" fill="hsl(40 80% 60%)" opacity=".38"/><rect x="7" y="5" width="20" height="10" rx="3" fill="var(--single)" stroke="var(--singlestroke)"/></svg><b>Halo</b> (boucles affichées) : la boucle qui calcule le nœud ; pointillé s’il est recalculé dans plusieurs boucles. En « couleur par boucle », le remplissage passe à la boucle et la classe devient le contour.</div>
   <div><svg width="40" height="16"><path d="M2 8 H38" class="e mem"/></svg><b>Arête épaisse</b> : la valeur sort de sa boucle et passe par un tableau ; <b>arête fine</b> : elle reste dans la boucle (expression substituée, ou même boucle sur les échantillons) ; <b>pointillé fin</b> : lecture d’une valeur lente (constante, contrôle).</div>
+  <div><svg width="34" height="20"><rect x="1" y="1" width="32" height="18" rx="7" fill="hsl(40 80% 60%)" opacity=".75" stroke="var(--red)" stroke-width="2.2"/></svg><b>Halo cerclé de rouge</b> : boucle au-dessus d’un budget RUM (pointe > R, flux > S, ops > 1024). Le panneau donne ses grandeurs RUM ; le coût n’a de sens que comparé à un autre candidat du même programme.</div>
   <div><svg width="52" height="16"><text x="26" y="12" class="why">partage</text></svg><b>Étiquette rouge</b> : pourquoi le tableau est stocké plutôt que substitué (sortie, partage, ligne, entrée, cycle, non simple, budget).</div>
   <div><svg width="52" height="16"><path d="M2 8 H22" class="ol"/><text x="25" y="8" class="o">out</text></svg><b>Rouge à droite</b> : sorties du programme.</div>
 </div>
@@ -159,6 +163,8 @@ function dark() {
 function fill(cls, S) { return S.size[cls] > 1 ? `hsl(${hue(S.rep[cls]).toFixed(0)} ${dark() ? 55 : 70}% ${dark() ? 58 : 66}%)` : "var(--single)"; }
 
 function LP() { const S = D.examples[st.ex].settings[st.set]; return st.loops == null ? null : S.loops[st.loops]; }
+function RUM(lid) { const S = D.examples[st.ex].settings[st.set]; return st.loops == null ? null : S.rum[st.loops][lid]; }
+const fmt = x => Math.round(x).toLocaleString("fr-FR");
 function loopsOfNode(id) {
   const L = LP(); if (!L) return [];
   const a = L.arr[id]; return a == null ? [] : L.info[a].loops;
@@ -275,7 +281,8 @@ function render(keepView) {
     const g = el("g", { class: cl.join(" "), "data-c": c, "data-id": id, "data-l": lps.join(" "), transform: `translate(${n.x} ${n.y})` }, gN);
     if (L && lps.length) {
       el("rect", { x: -n.w / 2 - 6, y: -NH / 2 - 5, width: n.w + 12, height: NH + 10, rx: 8,
-        class: "halo" + (lps.length > 1 ? " multi" : ""), fill: loopFill(lps[0], S), "data-l": lps.join(" ") }, g);
+        class: "halo" + (lps.length > 1 ? " multi" : "") + (lps.some(l => RUM(l) && RUM(l).over.length) ? " over" : ""),
+        fill: loopFill(lps[0], S), "data-l": lps.join(" ") }, g);
     }
     const body = el("rect", { x: -n.w / 2, y: -NH / 2, width: n.w, height: NH, rx: n.leaf ? 11 : 4, class: "body",
       fill: L && st.by === "loop" ? loopFill(lps[0], S) : fill(c, S) }, g);
@@ -328,6 +335,9 @@ function stats(ex, S) {
     const why = {};
     inf.filter(i => i.where === "tile" || i.where === "sample").forEach(i => why[i.why] = (why[i.why] || 0) + 1);
     item(Object.values(why).reduce((x, y) => x + y, 0), "stockés : " + Object.entries(why).sort((x, y) => y[1] - x[1]).map(([k, v]) => `${v} ${WHY[k] || k}`).join(", "));
+    const R = Object.values(S.rum[st.loops]);
+    const over = R.filter(r => r.over.length).length;
+    item(fmt(R.reduce((x, r) => x + r.cost, 0)), `coût RUM par tuile (comparatif seulement)` + (over ? `, ${over} boucle${over > 1 ? "s" : ""} au-dessus du budget` : ""));
   }
 }
 
@@ -403,6 +413,23 @@ function info(id) {
       if (I.where === "tile" || I.where === "sample") t += ` · stocké : ${WHY[I.why] || I.why}`;
       if (rd) t += ` · lu par ${rd}`;
       box.appendChild(h("div", t));
+      const M = D.machine;
+      for (const l of I.loops) {
+        const r = RUM(l);
+        if (!r) continue;
+        const d = h("div", null, "rum");
+        // a tile loop has one body per lane : the means per body ; a sample loop, one body
+        const nb = Math.max(1, r.bodies), q = x => (Math.round(10 * x / nb) / 10).toLocaleString("fr-FR");
+        const per = r.kind === "T" ? `par voie et par vecteur de ${M.VL} échantillons, moyenne de ${r.bodies} corps` : "par échantillon, un corps pour toutes les voies, sans SIMD";
+        d.appendChild(document.createTextNode(`RUM, boucle ${l} : ${r.arrays} tableau${r.arrays > 1 ? "x" : ""}, ${r.lanes} voie${r.lanes > 1 ? "s" : ""} ; ${per} : ` +
+          `${q(r.ops)} ops, ${q(r.loads)} lectures mémoire, ${q(r.slow)} valeurs lentes, ${q(r.calls)} appels ; ${q(r.cycles)} cycles, overR ${q(r.overR)}, pointe `));
+        d.appendChild(h("span", String(r.peak), r.peak > M.R ? "bad" : null));
+        d.appendChild(document.createTextNode(` (R = ${M.R}), `));
+        d.appendChild(h("span", `${r.streams} flux`, r.streams > M.S ? "bad" : null));
+        d.appendChild(document.createTextNode(` (S = ${M.S}) ; coût par tuile ${fmt(r.cost)}`));
+        if (r.over.length) d.appendChild(h("span", " · au-dessus du budget : " + r.over.join(", "), "bad"));
+        box.appendChild(d);
+      }
     }
   }
 }
@@ -513,6 +540,7 @@ function buttons() {
 }
 
 const foot = document.getElementById("foot");
+foot.appendChild(h("div", `Grandeurs RUM : le glouton modelSchedule et le coût de blockCostShadow du backend -lang ocpp -ls (faust-migration, RUM-SPEC.md, CSFUSE.md), recodés dans rum.py et appliqués aux corps des boucles de l’émetteur par tuiles ; machine R = ${D.machine.R}, U = ${D.machine.U}, M = ${D.machine.M}, VL = ${D.machine.VL}, RCALLEE = ${D.machine.RCALLEE}, W_spill = ${D.machine.W_SPILL}, C_L = ${D.machine.C_L}, S = ${D.machine.S}. Sur 91 programmes, le coût ne prédit pas le signe de l’écart de temps entre les budgets 0 et 8 mieux que le hasard.`));
 foot.appendChild(h("div", `Boucles : faust -vsig-cpp -vsig-cpp-fuse-budget <0 | 8> -vsig-cpp-loops, émetteur par tuiles de V_N (la boucle sur les voies est extérieure, les échantillons d’une tuile sont les voies SIMD). Une boucle T<a> calcule le tableau a ; une boucle S<k> est la k-ième boucle sur les échantillons, qui calcule les tableaux d’un cycle.`));
 foot.appendChild(h("div", `Exports : faust -vsig -vsig-d <d> -vsig-reg <none | full,j,d> -vsig-prim-ext -vsig-export, compilateur ${D.compiler}. Disposition en couches de gauche à droite : un opérateur est placé à sa hauteur, une entrée en colonne 0, une constante ou une projection juste avant son premier consommateur ; l’ordre vertical vient de balayages barycentriques. La couleur d’une classe dépend de son plus petit nœud : une classe inchangée garde sa couleur d’un réglage à l’autre.`));
 window.addEventListener("resize", () => render(true));

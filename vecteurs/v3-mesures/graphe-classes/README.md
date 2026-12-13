@@ -182,11 +182,111 @@ identiques, octet pour octet, à ceux d'un binaire compilé depuis 6bce67a
 impulsionnelles) n'a été lancé, puisque le code émis ne change pas.
 Machine : VM Xeon 2,30 GHz AVX-512, 4 cœurs ; clang++ 18.1.3.
 
+## Grandeurs RUM par boucle
+
+Le modèle RUM est celui du backend scalaire `-lang ocpp -ls`
+(`orlarey/faust-migration`, `RUM-SPEC.md` et `CSFUSE.md` ;
+`compiler/generator/compile_scal.cpp`). `rum.py` en recode deux pièces et
+les applique aux boucles de l'émetteur par tuiles :
+- le glouton à trois régimes `modelSchedule`, avec ses scores, sa vivacité,
+  sa pointe et overR ;
+- le coût de l'oracle de fusion `blockCostShadow` :
+  N_iter · (cycles + W_spill · overR) + C_L.
+
+Le port a été fait à la lecture du code C++ ; il n'a pas été confronté au
+C++ sur un même corps.
+
+### Corps d'une boucle
+
+Une itération du corps calcule :
+
+| boucle | itération | corps | itérations par tuile de N échantillons |
+| :--- | :--- | :--- | :--- |
+| `T<a>` | une voie j de a, un vecteur de VL échantillons | un par voie | N / VL par corps |
+| `S<k>` | un échantillon, toutes les voies du cycle | un seul, sans SIMD | N |
+
+Dans un corps, comme dans `blockCostShadow` :
+
+| ce qu'on lit | ce que le modèle en fait |
+| :--- | :--- |
+| valeur calculée dans le corps (le membre, un tableau substitué, un tableau du même cycle) | une op ; une somme ou un produit n-aire, n − 1 ops |
+| constante, contrôle, tableau lent | une op sans dépendance, valeur vivante |
+| tableau stocké hors du corps, lecture par une ligne à retard | un chargement, une place (W_load = 1) |
+| entrée | rien |
+| valeur relue pendant son propre calcul (récursion) | un chargement |
+| fonction de la bibliothèque C, `%` sur des réels | un appel |
+
+Un même nœud n'est calculé qu'une fois par corps : le compilateur C++
+élimine les expressions répétées.
+
+### Machine et budgets
+
+Les mesures de temps ont été faites avec clang++ `-O3 -march=native` sur
+un Xeon AVX-512 ; clang y préfère des vecteurs de 256 bits. D'où la
+machine par défaut :
+
+| paramètre | valeur | source |
+| :--- | ---: | :--- |
+| R | 24 | 32 registres ymm, gardés sous la capacité comme R = 20 sur M1 |
+| U | 4 | RUM |
+| M | 2 | 2 chargements par cycle |
+| VL | 8 | flottants par vecteur de 256 bits |
+| RCALLEE | 0 | x86-64 SysV : aucun registre vectoriel préservé |
+| W_spill, C_L | 4, 20 | `-ls-spill`, `-ls-cl` |
+| S, ops | 12, 1 024 | gardes de l'oracle de fusion |
+
+Une boucle est « au-dessus du budget » si sa pointe dépasse R, ses flux
+(tableaux lus et écrits, lignes) dépassent S, ou un corps dépasse 1 024
+ops. Sur la page, son halo est cerclé de rouge, et le panneau donne ses
+grandeurs : ops, chargements, valeurs lentes, appels, cycles, overR,
+pointe, flux, coût. Pour une boucle de tuile, ce sont des moyennes par
+corps.
+
+### Le coût prédit-il les temps mesurés ?
+
+C'est l'usage différentiel de RUM (`RUM-SPEC.md` §9.1) : l'accord de signe
+sur les paires d'un même programme. Les paires sont les budgets 0 et 8 de
+l'émetteur, mesurés dans `../chaines/fusion-temps-6bce67a.tsv` (VsigTDsp)
+sur les 91 programmes dont le budget 8 change le code. Les exports de ces
+programmes viennent de `exports-corpus.sh` (`faust-vectoriel` 9dc9bd8).
+Résultats dans `rum-corpus.tsv` et `rum-corpus-synthese.txt`.
+
+| seuil sur l'écart mesuré | accord | désaccord | sous le seuil |
+| ---: | ---: | ---: | ---: |
+| 0 | 43 | 48 | 0 |
+| 2 % | 28 | 36 | 27 |
+| 5 % | 14 | 14 | 63 |
+| 10 % | 5 | 7 | 79 |
+
+- **Autres machines.** Avec R = 16 ou 32, ou VL = 16, l'accord à 5 % est
+  de 15 ou 16 sur 28. Le nombre de boucles, pris comme prédicteur,
+  fait 13 sur 28.
+- **Hasard.** Sous l'hypothèse du hasard, 28 paires donnent entre 9 et 19
+  accords dans 95 % des cas.
+- **Corrélation.** Celle des logarithmes des rapports, coût contre temps,
+  est de 0,055.
+- **Bruit.** Le code scalaire, inchangé, varie d'une série à l'autre de
+  2,2 % en médiane et de 6,3 % au 9ᵉ décile. Seule une trentaine de paires
+  est donc décidable.
+
+Le coût RUM ne prédit donc pas le signe de l'écart entre les budgets 0 et
+8 mieux que le hasard. C'est le même verdict que l'étape 0 de CSFUSE pour
+le choix d'un ordonnanceur. Le modèle signale pourtant ce qu'il est fait
+pour voir.
+- **phaser.** À b = 8, des tableaux recalculés entrent dans la boucle du
+  cycle `S40` (61 tableaux, 158 voies). La pointe passe de 29 à 52 pour
+  R = 24, et le coût est multiplié par 13. Le temps mesuré augmente de
+  6 % : le sens est juste, l'ampleur ne l'est pas.
+
 ## Reproduire
 
 ```sh
 ROOT=<faust-vectoriel> ./exports.sh        # exports/*.txt, measures.tsv, status.tsv
 python3 graphe.py exports classes.html     # page autonome : page.html + données
+ROOT=<faust-vectoriel> ./exports-corpus.sh <dossier>   # graphes et boucles du corpus
+python3 rum-corpus.py <dossier> ../chaines/fusion-temps-6bce67a.tsv [R U M VL] \
+    > rum-corpus.tsv 2> rum-corpus-synthese.txt
+python3 rum.py <graphe.txt> <boucles.loops> [R U M VL]   # les boucles d'un programme
 ```
 
 `exports.sh` lance, pour chaque exemple et chaque réglage :

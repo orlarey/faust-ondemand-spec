@@ -1,0 +1,18 @@
+threshold 0.00 : 43 agree, 48 disagree, 0 equal costs, 0 under the threshold (machine R=24 U=4 M=2 VL=8)
+threshold 0.02 : 28 agree, 36 disagree, 0 equal costs, 27 under the threshold (machine R=24 U=4 M=2 VL=8)
+threshold 0.05 : 14 agree, 14 disagree, 0 equal costs, 63 under the threshold (machine R=24 U=4 M=2 VL=8)
+threshold 0.10 : 5 agree, 7 disagree, 0 equal costs, 79 under the threshold (machine R=24 U=4 M=2 VL=8)
+number of loops, threshold 0.02 : 32 agree, 32 disagree, 0 equal
+number of loops, threshold 0.05 : 13 agree, 15 disagree, 0 equal
+threshold 0.00 : 46 agree, 45 disagree, 0 equal costs, 0 under the threshold (machine R=16 U=4 M=2 VL=8)
+threshold 0.02 : 32 agree, 32 disagree, 0 equal costs, 27 under the threshold (machine R=16 U=4 M=2 VL=8)
+threshold 0.05 : 16 agree, 12 disagree, 0 equal costs, 63 under the threshold (machine R=16 U=4 M=2 VL=8)
+threshold 0.10 : 6 agree, 6 disagree, 0 equal costs, 79 under the threshold (machine R=16 U=4 M=2 VL=8)
+threshold 0.00 : 46 agree, 45 disagree, 0 equal costs, 0 under the threshold (machine R=32 U=4 M=2 VL=8)
+threshold 0.02 : 32 agree, 32 disagree, 0 equal costs, 27 under the threshold (machine R=32 U=4 M=2 VL=8)
+threshold 0.05 : 16 agree, 12 disagree, 0 equal costs, 63 under the threshold (machine R=32 U=4 M=2 VL=8)
+threshold 0.10 : 6 agree, 6 disagree, 0 equal costs, 79 under the threshold (machine R=32 U=4 M=2 VL=8)
+threshold 0.00 : 46 agree, 45 disagree, 0 equal costs, 0 under the threshold (machine R=32 U=4 M=2 VL=16)
+threshold 0.02 : 31 agree, 33 disagree, 0 equal costs, 27 under the threshold (machine R=32 U=4 M=2 VL=16)
+threshold 0.05 : 15 agree, 13 disagree, 0 equal costs, 63 under the threshold (machine R=32 U=4 M=2 VL=16)
+threshold 0.10 : 6 agree, 6 disagree, 0 equal costs, 79 under the threshold (machine R=32 U=4 M=2 VL=16)

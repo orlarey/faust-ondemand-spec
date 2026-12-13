@@ -22,6 +22,9 @@ import os
 import sys
 from collections import defaultdict
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import rum  # noqa: E402
+
 EXAMPLES = [
     ("banc", "Banc de quatre résonateurs",
      "process = _ <: par(i, 4, fi.pole(0.9 - 0.1*i) * (i+1)) :> _;",
@@ -301,6 +304,9 @@ def main():
                 mixed=mixed,
                 loops={b: parse_loops(os.path.join(src, "%s-%s-b%s.loops" % (name, tag, b)), groups, nodes)
                        for b in BUDGETS},
+                rum={b: rum.Program(os.path.join(src, "%s-%s.txt" % (name, tag)),
+                                    os.path.join(src, "%s-%s-b%s.loops" % (name, tag, b))).loops()
+                     for b in BUDGETS},
                 stats=dict(nodes=len(nodes), classes=len(size),
                            wide=sum(1 for s in size.values() if s > 1),
                            lscal=m.get("lscal"), lvec=m.get("lvec"), compress=m.get("compress"),
@@ -310,7 +316,7 @@ def main():
     here = os.path.dirname(os.path.abspath(__file__))
     with open(os.path.join(here, "page.html")) as f:
         page = f.read()
-    blob = json.dumps(dict(compiler=compiler, examples=data), separators=(",", ":"))
+    blob = json.dumps(dict(compiler=compiler, examples=data, machine=rum.MACHINE), separators=(",", ":"))
     page = page.replace("/*DATA*/null", blob.replace("</", "<\\/"))
     with open(out, "w") as f:
         f.write(page)
