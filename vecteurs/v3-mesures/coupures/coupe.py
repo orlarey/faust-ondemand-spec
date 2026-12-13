@@ -1,12 +1,24 @@
 #!/usr/bin/env python3
 r"""coupe.py : two per-sample loops cut out of the signal graph of V_N, by minimum cuts.
 
-usage : coupe.py <graph.txt> <loops> [-T 128] [--classes]          one program : its front
-        coupe.py --corpus <dir> <out.tsv> [-T 128] [--classes]      every <name>.txt and
-                                                                     <name>-b0.loops of <dir>
+usage : coupe.py <graph.txt> <loops | -> [-T 128] [--classes]      one program : its front
+        coupe.py --corpus <dir> <out.tsv> [-T 128] [--classes]      every <name>.txt of <dir>,
+                                                                     with <name>-b0.loops if any
 
 The graph is the export of -vsig-export (d = 1, no regularization) ; the loops file
-(-vsig-cpp-loops, budget 0) gives the rate of every node. The per-sample graph keeps the nodes
+(-vsig-cpp-loops, budget 0) gives the rate of every node. Another compiler can write the graph
+alone, in the same format, and pass - for the loops file :
+    n <id> <kind> <key> <acop> <class> <lifted> <value> : <children>
+        kind : Leaf (constant or control), In (input), Proj (value of a recursive group), AC (n-ary
+        sum or product), Prim (any other operation) ; key : the operation, a head and an arity
+        separated by /, then #<type> (SigDelay/2#1, BinOp/3#1, X/sin/1#1, SigIIR/3#1, ACx#1,
+        Const#1...) ; acop and lifted are not read ; class : the vector class, read with --classes
+        only (give each node its own otherwise) ; value : the number of a constant Leaf, g/i for
+        a Proj, - otherwise ; a SigDelay has two children, the delayed signal and the delay
+    g <group> : <the definitions of the recursive group, in order>
+    v <rate> : <ids>      0 constant, 1 once per block, 2 every sample (2 if absent)
+    m <id> <least>        a lower bound of the delay of the SigDelay <id> when it is not a constant
+Without an m line, a delay that is not a constant counts as shorter than T. The per-sample graph keeps the nodes
 computed at every sample : constants, controls and what is computed once per block are left
 out, and so are the inputs (every loop reads them for free). A projection is its definition.
 
@@ -47,7 +59,7 @@ CALLS = {"sin", "cos", "tan", "asin", "acos", "atan", "atan2", "exp", "exp2", "e
 
 
 def parse(graph, loops):
-    nodes, groups = {}, {}
+    nodes, groups, rate, mins = {}, {}, {}, {}
     for line in open(graph):
         head, _, tail = line.partition(":")
         w = head.split()
@@ -58,14 +70,19 @@ def parse(graph, loops):
             nodes[int(w[1])] = dict(kind=w[2], key=w[3], cls=int(w[5]), value=w[7], ch=ch)
         elif w[0] == "g":
             groups[int(w[1])] = ch
-    rate = {}
-    for line in open(loops):
-        head, _, tail = line.partition(":")
-        w = head.split()
-        if w and w[0] == "a":
-            for m in tail.split():
-                rate[int(m)] = int(w[3])
-    return nodes, groups, rate
+        elif w[0] == "v":
+            for m in ch:
+                rate[m] = int(w[1])
+        elif w[0] == "m":
+            mins[int(w[1])] = float(w[2])
+    if loops != "-":
+        for line in open(loops):
+            head, _, tail = line.partition(":")
+            w = head.split()
+            if w and w[0] == "a":
+                for m in tail.split():
+                    rate[int(m)] = int(w[3])
+    return nodes, groups, rate, mins
 
 
 def weight(v):
@@ -85,7 +102,7 @@ def weight(v):
 
 class Graph:
     def __init__(self, graph, loops, T, by_class=False):
-        nodes, groups, rate = parse(graph, loops)
+        nodes, groups, rate, mins = parse(graph, loops)
 
         def resolve(n):
             seen = set()
@@ -108,7 +125,7 @@ class Graph:
             if v["key"].startswith("SigDelay"):
                 x, d = resolve(ch[0]), resolve(ch[1])
                 dn = nodes[d]
-                k = float(dn["value"]) if dn["kind"] == "Leaf" and dn["key"].startswith("Const") else None
+                k = float(dn["value"]) if dn["kind"] == "Leaf" and dn["key"].startswith("Const") else mins.get(n)
                 if (k is None or k < T) and x in ix:
                     preds[ix[n]].add(ix[x])
                 if d in ix:
@@ -348,9 +365,7 @@ def main():
                     "\tbuf_b10\tbuf_b25\tbuf_b40\torder_b25\torder_b40\tbest_balance\tfront_points\n")
             for g in sorted(d.glob("*.txt")):
                 lp = d / (g.name[:-4] + "-b0.loops")
-                if not lp.exists():
-                    continue
-                G = Graph(g, lp, T, by_class)
+                G = Graph(g, lp if lp.exists() else "-", T, by_class)
                 if sum(G.cw) == 0:
                     continue
                 s = summary(G, T)

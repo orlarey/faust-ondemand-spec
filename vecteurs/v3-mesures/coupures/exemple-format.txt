@@ -1,0 +1,14 @@
+n 0 In In#1 -1 0 0 0 :
+n 1 Leaf Const#1 -1 1 0 0.9 :
+n 2 Prim SigIIR/2#1 -1 2 0 - : 0 1
+n 3 Leaf Leaf/SigHSlider#1 -1 3 0 - :
+n 4 Prim SigIntCast/1#0 -1 4 0 - : 3
+n 5 Prim SigDelay/2#1 -1 5 0 - : 2 4
+n 6 Leaf Const#1 -1 6 0 0.8 :
+n 7 Prim SigIIR/2#1 -1 7 0 - : 5 6
+n 8 Prim SigNeg/1#1 -1 8 0 - : 7
+n 9 AC AC+#1 0 9 0 - : 7 8 2
+v 0 : 1 6
+v 1 : 3 4
+m 5 200
+o : 9

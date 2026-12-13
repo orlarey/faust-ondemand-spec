@@ -79,6 +79,29 @@ composantes. Pour chaque paire de germes, il vérifie que la coupe :
 | classes entières | 83 | 5 438 | 0 |
 | nœuds, faute plantée (`--fault` : prix par arc au lieu de prix par valeur) | 67 | 3 876 | 11 |
 
+## Graphe venu d'un autre compilateur
+
+`coupe.py` lit aussi un graphe écrit par un autre compilateur, sans fichier de boucles (`-` à sa
+place). Le format est celui de `-vsig-export`, avec deux sortes de lignes en plus :
+
+`v <variabilité> : <nœuds>`
+: 0 pour une constante, 1 pour un calcul par bloc, 2 pour un calcul par échantillon. Un nœud
+  absent vaut 2.
+
+`m <nœud> <minimum>`
+: une borne inférieure de la durée du retard `<nœud>` quand elle n'est pas une constante. Sans
+  elle, le retard compte comme plus court que T.
+
+La docstring de `coupe.py` décrit le format complet. `exemple-format.txt` est un petit graphe dans
+ce format : deux filtres de part et d'autre d'un retard réglé par un curseur, borné à 200
+échantillons au moins. Avec la ligne `m`, le retard ne contraint plus l'ordre : on obtient 4
+niveaux et une coupure d'équilibre 0,33 pour un tampon. Sans elle, on obtient 5 niveaux et 0,17
+pour un tampon.
+
+```sh
+python3 coupe.py exemple-format.txt -
+```
+
 ## Reproduire
 
 ```sh
