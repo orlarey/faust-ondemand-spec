@@ -67,3 +67,50 @@ Lecture :
    plusieurs tableaux. Ce sont les opérandes d'une classe qui viennent de
    classes différentes. En boucle, ils demandent une table d'indices ou
    une copie ; déroulés, ils ne coûtent rien de plus.
+
+## La profondeur étage par étage, sans régularisation (`profondeur.tsv`)
+
+Trois campagnes de plus, à d = 2, 3 et 4, avec `-vsig-reg none
+-vsig-prim-ext` et le même binaire (fichiers `mesures-D2.tsv` à
+`mesures-D4.tsv`). Pour chacune, 244 programmes sont vectorisés et le
+critère tient. On cherche s'il vaut la peine d'affiner les classes de d = 1
+en descendant progressivement en profondeur.
+
+```
+tests/vectorize/campaign.sh clsD<d> "-vsig-d <d> -vsig-reg none -vsig-prim-ext" $L    # d = 2, 3, 4
+python3 profondeur.py > profondeur.tsv
+```
+
+| d | classes | voies isolées | largeur ≥ 5 | ≥ 9 | ≥ 17 | rassemblements | parfaits | mêlant plusieurs tableaux |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 40 591 | 20,1 % | 66,5 % | 54,2 % | 36,3 % | 63 693 | 72,3 % | 1 241 |
+| 2 | 44 441 | 22,9 % | 63,6 % | 49,7 % | 32,6 % | 71 997 | 75,2 % | 983 |
+| 3 | 46 774 | 24,6 % | 61,6 % | 48,2 % | 31,5 % | 76 391 | 76,5 % | 983 |
+| 4 | 51 517 | 27,8 % | 58,0 % | 43,8 % | 28,5 % | 84 938 | 77,1 % | 1 051 |
+| ∞ | 94 146 | 61,2 % | 27,2 % | 21,1 % | 16,9 % | 164 521 | 88,6 % | 1 650 |
+
+Lecture :
+
+1. **La largeur décroît par paliers réguliers jusqu'à d = 4, puis
+   s'effondre.** Chaque étage retire de 1,5 à 4,5 points à la part des
+   nœuds dans des classes d'au moins 9 voies. Entre d = 4 et d = ∞, cette
+   part passe de 43,8 % à 21,1 %. Les cascades se séparent au-delà de
+   quatre étages.
+2. **Une profondeur uniforme échange mal la largeur contre la
+   régularité.** De d = 1 à d = 4, on perd 10 points de nœuds dans les
+   classes larges et l'on gagne 5 points de rassemblements parfaits. Le
+   meilleur échange est le premier étage : de d = 1 à d = 2, on perd
+   4,5 points de largeur et l'on gagne 2,9 points de régularité. Les
+   rassemblements qui mêlent plusieurs tableaux passent de 1 241 à 983.
+3. **Cela plaide pour un affinage adaptatif, classe par classe, plutôt que
+   pour une profondeur uniforme.** Une profondeur uniforme coupe aussi les
+   classes où la coupe ne rend rien de régulier. Un affinage adaptatif ne
+   couperait que là où la coupe rend les rassemblements parfaits sans trop
+   rétrécir les morceaux. Ces mesures ne disent pas quelle part de la
+   largeur un tel affinage conserverait ; il faut l'implémenter pour le
+   savoir.
+
+Limite : la part de rassemblements parfaits est comptée par
+rassemblement, et non par voie. Un rassemblement d'une classe d'une seule
+voie est toujours parfait, ce qui gonfle la part à d = ∞, où les voies
+isolées dominent.
