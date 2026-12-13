@@ -1,0 +1,49 @@
+178 programs ; loops found : clang 178, g++ 178 ; more than one loop in compute : clang 96, g++ 51
+
+=== 119 programs with at least 20 weighted operations
+clang : loop instructions / weighted operations : median 1.42, p10 0.92, p90 8.42 ; loop / compute instructions : median 0.62, p10 0.31
+  one factor weights [1.14] ; leave-one-out |error| median 0.28, p90 0.86, max 0.92
+      threshold 2000: above 12, predicted above 15, both 11, missed 1, false alarms 4
+      threshold 4400: above 3, predicted above 3, both 3, missed 0, false alarms 0
+  features   weights [1.5, -0.21, -0.08, -0.31, 2.86, 0.44] ; leave-one-out |error| median 0.26, p90 0.87, max 0.94
+      threshold 2000: above 12, predicted above 13, both 12, missed 0, false alarms 1
+      threshold 4400: above 3, predicted above 3, both 3, missed 0, false alarms 0
+gcc : loop instructions / weighted operations : median 1.39, p10 0.82, p90 1.84 ; loop / compute instructions : median 0.45, p10 0.17
+  one factor weights [1.32] ; leave-one-out |error| median 0.21, p90 0.62, max 0.87
+      threshold 2000: above 20, predicted above 17, both 16, missed 4, false alarms 1
+      threshold 4400: above 4, predicted above 6, both 3, missed 1, false alarms 3
+  features   weights [1.03, 3.42, 2.89, 0.54, 1.66, 0.23] ; leave-one-out |error| median 0.15, p90 0.47, max 1.33
+      threshold 2000: above 20, predicted above 17, both 17, missed 3, false alarms 0
+      threshold 4400: above 4, predicted above 4, both 4, missed 0, false alarms 0
+g++ / clang loop instructions : median 1.01, p10 0.14, p90 1.36
+
+=== 51 programs with at least 200 weighted operations
+clang : loop instructions / weighted operations : median 1.11, p10 0.86, p90 1.63 ; loop / compute instructions : median 0.78, p10 0.44
+  one factor weights [1.14] ; leave-one-out |error| median 0.21, p90 0.36, max 0.60
+      threshold 2000: above 12, predicted above 15, both 11, missed 1, false alarms 4
+      threshold 4400: above 3, predicted above 3, both 3, missed 0, false alarms 0
+  features   weights [1.76, 1.35, -1.08, -0.37, 2.95, 0.07] ; leave-one-out |error| median 0.10, p90 0.35, max 0.63
+      threshold 2000: above 12, predicted above 13, both 12, missed 0, false alarms 1
+      threshold 4400: above 3, predicted above 3, both 3, missed 0, false alarms 0
+gcc : loop instructions / weighted operations : median 1.36, p10 0.82, p90 1.70 ; loop / compute instructions : median 0.45, p10 0.35
+  one factor weights [1.32] ; leave-one-out |error| median 0.21, p90 0.60, max 0.81
+      threshold 2000: above 20, predicted above 17, both 16, missed 4, false alarms 1
+      threshold 4400: above 4, predicted above 6, both 3, missed 1, false alarms 3
+  features   weights [1.17, 3.63, 2.46, 0.5, 1.83, 0.04] ; leave-one-out |error| median 0.07, p90 0.29, max 0.48
+      threshold 2000: above 20, predicted above 17, both 17, missed 3, false alarms 0
+      threshold 4400: above 4, predicted above 4, both 4, missed 0, false alarms 0
+g++ / clang loop instructions : median 1.13, p10 0.96, p90 1.40
+
+largest loops (g++ instructions) : program, weighted operations, clang, g++
+  examples_reverb_fdnRev                                       4429   6620   7152
+  examples_reverb_reverbDesigner                               4429   6620   7152
+  examples_filtering_graphicEqLab                              3986   4415   5234
+  tests_impulse-tests_dsp_reverb_designer                      2874   3996   5120
+  examples_filtering_parametricEqLab                           3342   3320   3863
+  examples_generator_virtualAnalogLab                          3789   3500   3842
+  examples_phasing_phaserFlangerLab                            3369   3152   3567
+  examples_filtering_vcfWahLab                                 3029   2975   3398
+  tests_impulse-tests_dsp_bells                                1511   2644   3074
+  examples_analysis_spectralTiltLab                            2759   2616   3047
+  examples_dynamic_gateCompressor                              2849   2632   3029
+  tests_impulse-tests_dsp_spectral_level                       2229   2164   3021
