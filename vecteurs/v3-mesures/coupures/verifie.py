@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 r"""verifie.py <dir> [--fault] [--classes] : checks coupe.py against an exhaustive search.
 
-For every program of <dir> whose per-sample graph has at most 16 components, and for every
+For every program <name>.txt of <dir> (with <name>-b0.loops if any) whose per-sample graph has at most 16 components, and for every
 pair of seeds that coupe.py tries, the cut must be closed upstream, contain the first seed,
 avoid the second, and have the fewest buffers among all such sets, found by enumerating the
 2^m subsets. --fault gives the cut a price per edge (one per reading component) in place of
@@ -31,7 +31,7 @@ def main():
     progs = checks = bad = 0
     for g in sorted(d.glob("*.txt")):
         lp = d / (g.name[:-4] + "-b0.loops")
-        G = coupe.Graph(g, lp, 128, "--classes" in sys.argv)
+        G = coupe.Graph(g, lp if lp.exists() else "-", 128, "--classes" in sys.argv)
         if G.m > 16 or G.m < 2 or sum(G.cw) == 0:
             continue
         true_values = G.values
